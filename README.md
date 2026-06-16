@@ -1,2 +1,5 @@
-# q2b-engine
-A rule-driven automation engine to transform sales configurations into validated Bills of Materials (BOM) using master data cross-referencing.
+### 🚀 Key Features
+- **Quote Ingestion Layer:** Standardizes semi-structured sales input and configuration choices.
+- **Dynamic Rule Engine:** Stores and executes complex engineering/business rules out of code.
+- **Master Data Validation:** Cross-references generated components against active inventory and lifecycle statuses.
+- **Hierarchical BOM Generator:** Compiles multi-level parent-child relationships ready for ERP/production ingestion.
