@@ -1,0 +1,5658 @@
+{
+  "directed": false,
+  "multigraph": false,
+  "graph": {},
+  "nodes": [
+    {
+      "label": "assembler.py",
+      "file_type": "code",
+      "source_file": "assembler.py",
+      "source_location": "L1",
+      "id": "assembler_py",
+      "community": 15,
+      "norm_label": "assembler.py"
+    },
+    {
+      "label": "assemble_final_record()",
+      "file_type": "code",
+      "source_file": "assembler.py",
+      "source_location": "L1",
+      "id": "bomext_assembler_assemble_final_record",
+      "community": 15,
+      "norm_label": "assemble_final_record()"
+    },
+    {
+      "label": "int",
+      "file_type": "code",
+      "source_file": "assembler.py",
+      "source_location": "L1",
+      "id": "assembler_py_int",
+      "community": 15,
+      "norm_label": "int"
+    },
+    {
+      "label": "column_detector.py",
+      "file_type": "code",
+      "source_file": "column_detector.py",
+      "source_location": "L1",
+      "id": "column_detector_py",
+      "community": 5,
+      "norm_label": "column_detector.py"
+    },
+    {
+      "label": "detect_columns()",
+      "file_type": "code",
+      "source_file": "column_detector.py",
+      "source_location": "L3",
+      "id": "bomext_column_detector_detect_columns",
+      "community": 5,
+      "norm_label": "detect_columns()"
+    },
+    {
+      "label": "float",
+      "file_type": "code",
+      "source_file": "column_detector.py",
+      "source_location": "L3",
+      "id": "column_detector_py_float",
+      "community": 5,
+      "norm_label": "float"
+    },
+    {
+      "label": "assign_words_to_columns()",
+      "file_type": "code",
+      "source_file": "column_detector.py",
+      "source_location": "L39",
+      "id": "bomext_column_detector_assign_words_to_columns",
+      "community": 5,
+      "norm_label": "assign_words_to_columns()"
+    },
+    {
+      "label": "int",
+      "file_type": "code",
+      "source_file": "column_detector.py",
+      "source_location": "L39",
+      "id": "column_detector_py_int",
+      "community": 5,
+      "norm_label": "int"
+    },
+    {
+      "label": "adaptive_min_gap()",
+      "file_type": "code",
+      "source_file": "column_detector.py",
+      "source_location": "L72",
+      "id": "bomext_column_detector_adaptive_min_gap",
+      "community": 5,
+      "norm_label": "adaptive_min_gap()"
+    },
+    {
+      "label": "words_to_lines()",
+      "file_type": "code",
+      "source_file": "column_detector.py",
+      "source_location": "L93",
+      "id": "bomext_column_detector_words_to_lines",
+      "community": 5,
+      "norm_label": "words_to_lines()"
+    },
+    {
+      "label": "str",
+      "file_type": "code",
+      "source_file": "column_detector.py",
+      "source_location": "L93",
+      "id": "column_detector_py_str",
+      "community": 5,
+      "norm_label": "str"
+    },
+    {
+      "label": "extractor.component.ts",
+      "file_type": "code",
+      "source_file": "extractor.component.ts",
+      "source_location": "L1",
+      "id": "extractor_component_ts",
+      "community": 1,
+      "norm_label": "extractor.component.ts"
+    },
+    {
+      "label": "ExtractorComponent",
+      "file_type": "code",
+      "source_file": "extractor.component.ts",
+      "source_location": "L1020",
+      "id": "bomext_extractor_component_extractorcomponent",
+      "community": 1,
+      "norm_label": "extractorcomponent"
+    },
+    {
+      "label": ".constructor()",
+      "file_type": "code",
+      "source_file": "extractor.component.ts",
+      "source_location": "L1033",
+      "id": "bomext_extractor_component_extractorcomponent_constructor",
+      "community": 1,
+      "norm_label": ".constructor()"
+    },
+    {
+      "label": ".onDragOver()",
+      "file_type": "code",
+      "source_file": "extractor.component.ts",
+      "source_location": "L1035",
+      "id": "bomext_extractor_component_extractorcomponent_ondragover",
+      "community": 1,
+      "norm_label": ".ondragover()"
+    },
+    {
+      "label": ".onDragLeave()",
+      "file_type": "code",
+      "source_file": "extractor.component.ts",
+      "source_location": "L1040",
+      "id": "bomext_extractor_component_extractorcomponent_ondragleave",
+      "community": 1,
+      "norm_label": ".ondragleave()"
+    },
+    {
+      "label": ".onDrop()",
+      "file_type": "code",
+      "source_file": "extractor.component.ts",
+      "source_location": "L1045",
+      "id": "bomext_extractor_component_extractorcomponent_ondrop",
+      "community": 1,
+      "norm_label": ".ondrop()"
+    },
+    {
+      "label": ".onFileSelected()",
+      "file_type": "code",
+      "source_file": "extractor.component.ts",
+      "source_location": "L1060",
+      "id": "bomext_extractor_component_extractorcomponent_onfileselected",
+      "community": 1,
+      "norm_label": ".onfileselected()"
+    },
+    {
+      "label": ".uploadFile()",
+      "file_type": "code",
+      "source_file": "extractor.component.ts",
+      "source_location": "L1068",
+      "id": "bomext_extractor_component_extractorcomponent_uploadfile",
+      "community": 1,
+      "norm_label": ".uploadfile()"
+    },
+    {
+      "label": ".setActiveTab()",
+      "file_type": "code",
+      "source_file": "extractor.component.ts",
+      "source_location": "L1111",
+      "id": "bomext_extractor_component_extractorcomponent_setactivetab",
+      "community": 1,
+      "norm_label": ".setactivetab()"
+    },
+    {
+      "label": ".finalRecord()",
+      "file_type": "code",
+      "source_file": "extractor.component.ts",
+      "source_location": "L1115",
+      "id": "bomext_extractor_component_extractorcomponent_finalrecord",
+      "community": 1,
+      "norm_label": ".finalrecord()"
+    },
+    {
+      "label": ".verification()",
+      "file_type": "code",
+      "source_file": "extractor.component.ts",
+      "source_location": "L1119",
+      "id": "bomext_extractor_component_extractorcomponent_verification",
+      "community": 1,
+      "norm_label": ".verification()"
+    },
+    {
+      "label": ".rawJson()",
+      "file_type": "code",
+      "source_file": "extractor.component.ts",
+      "source_location": "L1123",
+      "id": "bomext_extractor_component_extractorcomponent_rawjson",
+      "community": 1,
+      "norm_label": ".rawjson()"
+    },
+    {
+      "label": ".hasFields()",
+      "file_type": "code",
+      "source_file": "extractor.component.ts",
+      "source_location": "L1128",
+      "id": "bomext_extractor_component_extractorcomponent_hasfields",
+      "community": 1,
+      "norm_label": ".hasfields()"
+    },
+    {
+      "label": ".getFields()",
+      "file_type": "code",
+      "source_file": "extractor.component.ts",
+      "source_location": "L1133",
+      "id": "bomext_extractor_component_extractorcomponent_getfields",
+      "community": 1,
+      "norm_label": ".getfields()"
+    },
+    {
+      "label": ".hasBullets()",
+      "file_type": "code",
+      "source_file": "extractor.component.ts",
+      "source_location": "L1137",
+      "id": "bomext_extractor_component_extractorcomponent_hasbullets",
+      "community": 1,
+      "norm_label": ".hasbullets()"
+    },
+    {
+      "label": ".getBullets()",
+      "file_type": "code",
+      "source_file": "extractor.component.ts",
+      "source_location": "L1142",
+      "id": "bomext_extractor_component_extractorcomponent_getbullets",
+      "community": 1,
+      "norm_label": ".getbullets()"
+    },
+    {
+      "label": ".hasNotes()",
+      "file_type": "code",
+      "source_file": "extractor.component.ts",
+      "source_location": "L1146",
+      "id": "bomext_extractor_component_extractorcomponent_hasnotes",
+      "community": 1,
+      "norm_label": ".hasnotes()"
+    },
+    {
+      "label": ".getNotes()",
+      "file_type": "code",
+      "source_file": "extractor.component.ts",
+      "source_location": "L1151",
+      "id": "bomext_extractor_component_extractorcomponent_getnotes",
+      "community": 1,
+      "norm_label": ".getnotes()"
+    },
+    {
+      "label": ".formatBytes()",
+      "file_type": "code",
+      "source_file": "extractor.component.ts",
+      "source_location": "L1156",
+      "id": "bomext_extractor_component_extractorcomponent_formatbytes",
+      "community": 1,
+      "norm_label": ".formatbytes()"
+    },
+    {
+      "label": ".copyJson()",
+      "file_type": "code",
+      "source_file": "extractor.component.ts",
+      "source_location": "L1165",
+      "id": "bomext_extractor_component_extractorcomponent_copyjson",
+      "community": 1,
+      "norm_label": ".copyjson()"
+    },
+    {
+      "label": "field_parser.py",
+      "file_type": "code",
+      "source_file": "field_parser.py",
+      "source_location": "L1",
+      "id": "field_parser_py",
+      "community": 0,
+      "norm_label": "field_parser.py"
+    },
+    {
+      "label": "is_noise_line()",
+      "file_type": "code",
+      "source_file": "field_parser.py",
+      "source_location": "L14",
+      "id": "bomext_field_parser_is_noise_line",
+      "community": 0,
+      "norm_label": "is_noise_line()"
+    },
+    {
+      "label": "str",
+      "file_type": "code",
+      "source_file": "field_parser.py",
+      "source_location": "L14",
+      "id": "field_parser_py_str",
+      "community": 0,
+      "norm_label": "str"
+    },
+    {
+      "label": "bool",
+      "file_type": "code",
+      "source_file": "field_parser.py",
+      "source_location": "L14",
+      "id": "field_parser_py_bool",
+      "community": 0,
+      "norm_label": "bool"
+    },
+    {
+      "label": "is_bullet_line()",
+      "file_type": "code",
+      "source_file": "field_parser.py",
+      "source_location": "L28",
+      "id": "bomext_field_parser_is_bullet_line",
+      "community": 0,
+      "norm_label": "is_bullet_line()"
+    },
+    {
+      "label": "parse_label_value_line()",
+      "file_type": "code",
+      "source_file": "field_parser.py",
+      "source_location": "L32",
+      "id": "bomext_field_parser_parse_label_value_line",
+      "community": 0,
+      "norm_label": "parse_label_value_line()"
+    },
+    {
+      "label": "is_section_header()",
+      "file_type": "code",
+      "source_file": "field_parser.py",
+      "source_location": "L39",
+      "id": "bomext_field_parser_is_section_header",
+      "community": 0,
+      "norm_label": "is_section_header()"
+    },
+    {
+      "label": "parse_column_text()",
+      "file_type": "code",
+      "source_file": "field_parser.py",
+      "source_location": "L55",
+      "id": "bomext_field_parser_parse_column_text",
+      "community": 0,
+      "norm_label": "parse_column_text()"
+    },
+    {
+      "label": "int",
+      "file_type": "code",
+      "source_file": "field_parser.py",
+      "source_location": "L55",
+      "id": "field_parser_py_int",
+      "community": 0,
+      "norm_label": "int"
+    },
+    {
+      "label": "line_classifier.py",
+      "file_type": "code",
+      "source_file": "line_classifier.py",
+      "source_location": "L1",
+      "id": "line_classifier_py",
+      "community": 0,
+      "norm_label": "line_classifier.py"
+    },
+    {
+      "label": "is_bullet_prefix()",
+      "file_type": "code",
+      "source_file": "line_classifier.py",
+      "source_location": "L3",
+      "id": "bomext_line_classifier_is_bullet_prefix",
+      "community": 0,
+      "norm_label": "is_bullet_prefix()"
+    },
+    {
+      "label": "str",
+      "file_type": "code",
+      "source_file": "line_classifier.py",
+      "source_location": "L3",
+      "id": "line_classifier_py_str",
+      "community": 0,
+      "norm_label": "str"
+    },
+    {
+      "label": "bool",
+      "file_type": "code",
+      "source_file": "line_classifier.py",
+      "source_location": "L3",
+      "id": "line_classifier_py_bool",
+      "community": 0,
+      "norm_label": "bool"
+    },
+    {
+      "label": "try_field_split()",
+      "file_type": "code",
+      "source_file": "line_classifier.py",
+      "source_location": "L13",
+      "id": "bomext_line_classifier_try_field_split",
+      "community": 0,
+      "norm_label": "try_field_split()"
+    },
+    {
+      "label": "get_noise_signals()",
+      "file_type": "code",
+      "source_file": "line_classifier.py",
+      "source_location": "L41",
+      "id": "bomext_line_classifier_get_noise_signals",
+      "community": 0,
+      "norm_label": "get_noise_signals()"
+    },
+    {
+      "label": "get_noise_signals_full()",
+      "file_type": "code",
+      "source_file": "line_classifier.py",
+      "source_location": "L62",
+      "id": "bomext_line_classifier_get_noise_signals_full",
+      "community": 0,
+      "norm_label": "get_noise_signals_full()"
+    },
+    {
+      "label": "check_section_header()",
+      "file_type": "code",
+      "source_file": "line_classifier.py",
+      "source_location": "L69",
+      "id": "bomext_line_classifier_check_section_header",
+      "community": 0,
+      "norm_label": "check_section_header()"
+    },
+    {
+      "label": "float",
+      "file_type": "code",
+      "source_file": "line_classifier.py",
+      "source_location": "L69",
+      "id": "line_classifier_py_float",
+      "community": 0,
+      "norm_label": "float"
+    },
+    {
+      "label": "classify_line()",
+      "file_type": "code",
+      "source_file": "line_classifier.py",
+      "source_location": "L112",
+      "id": "bomext_line_classifier_classify_line",
+      "community": 0,
+      "norm_label": "classify_line()"
+    },
+    {
+      "label": "int",
+      "file_type": "code",
+      "source_file": "line_classifier.py",
+      "source_location": "L112",
+      "id": "line_classifier_py_int",
+      "community": 0,
+      "norm_label": "int"
+    },
+    {
+      "label": "main.py",
+      "file_type": "code",
+      "source_file": "main.py",
+      "source_location": "L1",
+      "id": "main_py",
+      "community": 13,
+      "norm_label": "main.py"
+    },
+    {
+      "label": "health()",
+      "file_type": "code",
+      "source_file": "main.py",
+      "source_location": "L19",
+      "id": "bomext_main_health",
+      "community": 13,
+      "norm_label": "health()"
+    },
+    {
+      "label": "extract()",
+      "file_type": "code",
+      "source_file": "main.py",
+      "source_location": "L23",
+      "id": "bomext_main_extract",
+      "community": 13,
+      "norm_label": "extract()"
+    },
+    {
+      "label": "UploadFile",
+      "file_type": "code",
+      "source_file": "main.py",
+      "source_location": "L23",
+      "id": "uploadfile",
+      "community": 13,
+      "norm_label": "uploadfile"
+    },
+    {
+      "label": "metadata_extractor.py",
+      "file_type": "code",
+      "source_file": "metadata_extractor.py",
+      "source_location": "L1",
+      "id": "metadata_extractor_py",
+      "community": 5,
+      "norm_label": "metadata_extractor.py"
+    },
+    {
+      "label": "extract_metadata()",
+      "file_type": "code",
+      "source_file": "metadata_extractor.py",
+      "source_location": "L5",
+      "id": "bomext_metadata_extractor_extract_metadata",
+      "community": 5,
+      "norm_label": "extract_metadata()"
+    },
+    {
+      "label": "int",
+      "file_type": "code",
+      "source_file": "metadata_extractor.py",
+      "source_location": "L5",
+      "id": "metadata_extractor_py_int",
+      "community": 5,
+      "norm_label": "int"
+    },
+    {
+      "label": "str",
+      "file_type": "code",
+      "source_file": "metadata_extractor.py",
+      "source_location": "L5",
+      "id": "metadata_extractor_py_str",
+      "community": 5,
+      "norm_label": "str"
+    },
+    {
+      "label": "page_classifier.py",
+      "file_type": "code",
+      "source_file": "page_classifier.py",
+      "source_location": "L1",
+      "id": "page_classifier_py",
+      "community": 5,
+      "norm_label": "page_classifier.py"
+    },
+    {
+      "label": "classify_page()",
+      "file_type": "code",
+      "source_file": "page_classifier.py",
+      "source_location": "L4",
+      "id": "bomext_page_classifier_classify_page",
+      "community": 5,
+      "norm_label": "classify_page()"
+    },
+    {
+      "label": "int",
+      "file_type": "code",
+      "source_file": "page_classifier.py",
+      "source_location": "L4",
+      "id": "page_classifier_py_int",
+      "community": 5,
+      "norm_label": "int"
+    },
+    {
+      "label": "str",
+      "file_type": "code",
+      "source_file": "page_classifier.py",
+      "source_location": "L4",
+      "id": "page_classifier_py_str",
+      "community": 5,
+      "norm_label": "str"
+    },
+    {
+      "label": "float",
+      "file_type": "code",
+      "source_file": "page_classifier.py",
+      "source_location": "L4",
+      "id": "page_classifier_py_float",
+      "community": 5,
+      "norm_label": "float"
+    },
+    {
+      "label": "pdf_utils.py",
+      "file_type": "code",
+      "source_file": "pdf_utils.py",
+      "source_location": "L1",
+      "id": "pdf_utils_py",
+      "community": 12,
+      "norm_label": "pdf_utils.py"
+    },
+    {
+      "label": "extract_page_text()",
+      "file_type": "code",
+      "source_file": "pdf_utils.py",
+      "source_location": "L3",
+      "id": "bomext_pdf_utils_extract_page_text",
+      "community": 12,
+      "norm_label": "extract_page_text()"
+    },
+    {
+      "label": "str",
+      "file_type": "code",
+      "source_file": "pdf_utils.py",
+      "source_location": "L3",
+      "id": "pdf_utils_py_str",
+      "community": 12,
+      "norm_label": "str"
+    },
+    {
+      "label": "extract_words_with_positions()",
+      "file_type": "code",
+      "source_file": "pdf_utils.py",
+      "source_location": "L11",
+      "id": "bomext_pdf_utils_extract_words_with_positions",
+      "community": 12,
+      "norm_label": "extract_words_with_positions()"
+    },
+    {
+      "label": "int",
+      "file_type": "code",
+      "source_file": "pdf_utils.py",
+      "source_location": "L11",
+      "id": "pdf_utils_py_int",
+      "community": 12,
+      "norm_label": "int"
+    },
+    {
+      "label": "detect_columns()",
+      "file_type": "code",
+      "source_file": "pdf_utils.py",
+      "source_location": "L16",
+      "id": "bomext_pdf_utils_detect_columns",
+      "community": 12,
+      "norm_label": "detect_columns()"
+    },
+    {
+      "label": "float",
+      "file_type": "code",
+      "source_file": "pdf_utils.py",
+      "source_location": "L16",
+      "id": "pdf_utils_py_float",
+      "community": 12,
+      "norm_label": "float"
+    },
+    {
+      "label": "split_words_by_columns()",
+      "file_type": "code",
+      "source_file": "pdf_utils.py",
+      "source_location": "L58",
+      "id": "bomext_pdf_utils_split_words_by_columns",
+      "community": 12,
+      "norm_label": "split_words_by_columns()"
+    },
+    {
+      "label": "words_to_lines()",
+      "file_type": "code",
+      "source_file": "pdf_utils.py",
+      "source_location": "L67",
+      "id": "bomext_pdf_utils_words_to_lines",
+      "community": 12,
+      "norm_label": "words_to_lines()"
+    },
+    {
+      "label": "pipeline.py",
+      "file_type": "code",
+      "source_file": "pipeline.py",
+      "source_location": "L1",
+      "id": "pipeline_py",
+      "community": 13,
+      "norm_label": "pipeline.py"
+    },
+    {
+      "label": "run_pipeline()",
+      "file_type": "code",
+      "source_file": "pipeline.py",
+      "source_location": "L11",
+      "id": "bomext_pipeline_run_pipeline",
+      "community": 13,
+      "norm_label": "run_pipeline()"
+    },
+    {
+      "label": "str",
+      "file_type": "code",
+      "source_file": "pipeline.py",
+      "source_location": "L11",
+      "id": "pipeline_py_str",
+      "community": 13,
+      "norm_label": "str"
+    },
+    {
+      "label": "section_merger.py",
+      "file_type": "code",
+      "source_file": "section_merger.py",
+      "source_location": "L1",
+      "id": "section_merger_py",
+      "community": 19,
+      "norm_label": "section_merger.py"
+    },
+    {
+      "label": "merge_sections()",
+      "file_type": "code",
+      "source_file": "section_merger.py",
+      "source_location": "L3",
+      "id": "bomext_section_merger_merge_sections",
+      "community": 19,
+      "norm_label": "merge_sections()"
+    },
+    {
+      "label": "test_fixes.py",
+      "file_type": "code",
+      "source_file": "test_fixes.py",
+      "source_location": "L1",
+      "id": "test_fixes_py",
+      "community": 0,
+      "norm_label": "test_fixes.py"
+    },
+    {
+      "label": "run_tests()",
+      "file_type": "code",
+      "source_file": "test_fixes.py",
+      "source_location": "L9",
+      "id": "bomext_test_fixes_run_tests",
+      "community": 0,
+      "norm_label": "run_tests()"
+    },
+    {
+      "label": "verifier.py",
+      "file_type": "code",
+      "source_file": "verifier.py",
+      "source_location": "L1",
+      "id": "verifier_py",
+      "community": 0,
+      "norm_label": "verifier.py"
+    },
+    {
+      "label": "verify_extraction()",
+      "file_type": "code",
+      "source_file": "verifier.py",
+      "source_location": "L6",
+      "id": "bomext_verifier_verify_extraction",
+      "community": 0,
+      "norm_label": "verify_extraction()"
+    },
+    {
+      "label": "angular.json",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L1",
+      "id": "frontend_angular_json",
+      "community": 10,
+      "norm_label": "angular.json"
+    },
+    {
+      "label": "$schema",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L2",
+      "id": "frontend_angular_schema",
+      "community": 10,
+      "norm_label": "$schema"
+    },
+    {
+      "label": "version",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L3",
+      "id": "frontend_angular_version",
+      "community": 10,
+      "norm_label": "version"
+    },
+    {
+      "label": "newProjectRoot",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L4",
+      "id": "frontend_angular_newprojectroot",
+      "community": 10,
+      "norm_label": "newprojectroot"
+    },
+    {
+      "label": "projects",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L5",
+      "id": "frontend_angular_projects",
+      "community": 10,
+      "norm_label": "projects"
+    },
+    {
+      "label": "frontend",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L6",
+      "id": "frontend_angular_projects_frontend",
+      "community": 10,
+      "norm_label": "frontend"
+    },
+    {
+      "label": "projectType",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L7",
+      "id": "frontend_angular_frontend_projecttype",
+      "community": 10,
+      "norm_label": "projecttype"
+    },
+    {
+      "label": "schematics",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L8",
+      "id": "frontend_angular_frontend_schematics",
+      "community": 10,
+      "norm_label": "schematics"
+    },
+    {
+      "label": "root",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L9",
+      "id": "frontend_angular_frontend_root",
+      "community": 10,
+      "norm_label": "root"
+    },
+    {
+      "label": "sourceRoot",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L10",
+      "id": "frontend_angular_frontend_sourceroot",
+      "community": 10,
+      "norm_label": "sourceroot"
+    },
+    {
+      "label": "prefix",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L11",
+      "id": "frontend_angular_frontend_prefix",
+      "community": 10,
+      "norm_label": "prefix"
+    },
+    {
+      "label": "architect",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L12",
+      "id": "frontend_angular_frontend_architect",
+      "community": 2,
+      "norm_label": "architect"
+    },
+    {
+      "label": "build",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L13",
+      "id": "frontend_angular_architect_build",
+      "community": 2,
+      "norm_label": "build"
+    },
+    {
+      "label": "builder",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L14",
+      "id": "frontend_angular_build_builder",
+      "community": 2,
+      "norm_label": "builder"
+    },
+    {
+      "label": "options",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L15",
+      "id": "frontend_angular_build_options",
+      "community": 4,
+      "norm_label": "options"
+    },
+    {
+      "label": "outputPath",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L16",
+      "id": "frontend_angular_options_outputpath",
+      "community": 4,
+      "norm_label": "outputpath"
+    },
+    {
+      "label": "index",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L17",
+      "id": "frontend_angular_options_index",
+      "community": 4,
+      "norm_label": "index"
+    },
+    {
+      "label": "browser",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L18",
+      "id": "frontend_angular_options_browser",
+      "community": 4,
+      "norm_label": "browser"
+    },
+    {
+      "label": "polyfills",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L19",
+      "id": "frontend_angular_options_polyfills",
+      "community": 4,
+      "norm_label": "polyfills"
+    },
+    {
+      "label": "tsConfig",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L22",
+      "id": "frontend_angular_options_tsconfig",
+      "community": 4,
+      "norm_label": "tsconfig"
+    },
+    {
+      "label": "assets",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L23",
+      "id": "frontend_angular_options_assets",
+      "community": 4,
+      "norm_label": "assets"
+    },
+    {
+      "label": "styles",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L29",
+      "id": "frontend_angular_options_styles",
+      "community": 4,
+      "norm_label": "styles"
+    },
+    {
+      "label": "scripts",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L32",
+      "id": "frontend_angular_options_scripts",
+      "community": 4,
+      "norm_label": "scripts"
+    },
+    {
+      "label": "server",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L33",
+      "id": "frontend_angular_options_server",
+      "community": 4,
+      "norm_label": "server"
+    },
+    {
+      "label": "outputMode",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L34",
+      "id": "frontend_angular_options_outputmode",
+      "community": 4,
+      "norm_label": "outputmode"
+    },
+    {
+      "label": "security",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L35",
+      "id": "frontend_angular_options_security",
+      "community": 4,
+      "norm_label": "security"
+    },
+    {
+      "label": "allowedHosts",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L36",
+      "id": "frontend_angular_security_allowedhosts",
+      "community": 4,
+      "norm_label": "allowedhosts"
+    },
+    {
+      "label": "ssr",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L38",
+      "id": "frontend_angular_options_ssr",
+      "community": 4,
+      "norm_label": "ssr"
+    },
+    {
+      "label": "entry",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L39",
+      "id": "frontend_angular_ssr_entry",
+      "community": 4,
+      "norm_label": "entry"
+    },
+    {
+      "label": "configurations",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L42",
+      "id": "frontend_angular_build_configurations",
+      "community": 2,
+      "norm_label": "configurations"
+    },
+    {
+      "label": "production",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L43",
+      "id": "frontend_angular_configurations_production",
+      "community": 2,
+      "norm_label": "production"
+    },
+    {
+      "label": "budgets",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L44",
+      "id": "frontend_angular_production_budgets",
+      "community": 2,
+      "norm_label": "budgets"
+    },
+    {
+      "label": "outputHashing",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L56",
+      "id": "frontend_angular_production_outputhashing",
+      "community": 2,
+      "norm_label": "outputhashing"
+    },
+    {
+      "label": "development",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L58",
+      "id": "frontend_angular_configurations_development",
+      "community": 2,
+      "norm_label": "development"
+    },
+    {
+      "label": "optimization",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L59",
+      "id": "frontend_angular_development_optimization",
+      "community": 2,
+      "norm_label": "optimization"
+    },
+    {
+      "label": "extractLicenses",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L60",
+      "id": "frontend_angular_development_extractlicenses",
+      "community": 2,
+      "norm_label": "extractlicenses"
+    },
+    {
+      "label": "sourceMap",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L61",
+      "id": "frontend_angular_development_sourcemap",
+      "community": 2,
+      "norm_label": "sourcemap"
+    },
+    {
+      "label": "defaultConfiguration",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L64",
+      "id": "frontend_angular_build_defaultconfiguration",
+      "community": 2,
+      "norm_label": "defaultconfiguration"
+    },
+    {
+      "label": "serve",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L66",
+      "id": "frontend_angular_architect_serve",
+      "community": 2,
+      "norm_label": "serve"
+    },
+    {
+      "label": "builder",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L67",
+      "id": "frontend_angular_serve_builder",
+      "community": 2,
+      "norm_label": "builder"
+    },
+    {
+      "label": "configurations",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L68",
+      "id": "frontend_angular_serve_configurations",
+      "community": 2,
+      "norm_label": "configurations"
+    },
+    {
+      "label": "buildTarget",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L70",
+      "id": "frontend_angular_production_buildtarget",
+      "community": 2,
+      "norm_label": "buildtarget"
+    },
+    {
+      "label": "buildTarget",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L73",
+      "id": "frontend_angular_development_buildtarget",
+      "community": 2,
+      "norm_label": "buildtarget"
+    },
+    {
+      "label": "defaultConfiguration",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L76",
+      "id": "frontend_angular_serve_defaultconfiguration",
+      "community": 2,
+      "norm_label": "defaultconfiguration"
+    },
+    {
+      "label": "extract-i18n",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L78",
+      "id": "frontend_angular_architect_extract_i18n",
+      "community": 2,
+      "norm_label": "extract-i18n"
+    },
+    {
+      "label": "builder",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L79",
+      "id": "frontend_angular_extract_i18n_builder",
+      "community": 2,
+      "norm_label": "builder"
+    },
+    {
+      "label": "test",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L81",
+      "id": "frontend_angular_architect_test",
+      "community": 4,
+      "norm_label": "test"
+    },
+    {
+      "label": "builder",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L82",
+      "id": "frontend_angular_test_builder",
+      "community": 4,
+      "norm_label": "builder"
+    },
+    {
+      "label": "options",
+      "file_type": "code",
+      "source_file": "frontend/angular.json",
+      "source_location": "L83",
+      "id": "frontend_angular_test_options",
+      "community": 4,
+      "norm_label": "options"
+    },
+    {
+      "label": "package.json",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L1",
+      "id": "frontend_package_json",
+      "community": 8,
+      "norm_label": "package.json"
+    },
+    {
+      "label": "name",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L2",
+      "id": "frontend_package_name",
+      "community": 8,
+      "norm_label": "name"
+    },
+    {
+      "label": "version",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L3",
+      "id": "frontend_package_version",
+      "community": 8,
+      "norm_label": "version"
+    },
+    {
+      "label": "scripts",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L4",
+      "id": "frontend_package_scripts",
+      "community": 8,
+      "norm_label": "scripts"
+    },
+    {
+      "label": "ng",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L5",
+      "id": "frontend_package_scripts_ng",
+      "community": 8,
+      "norm_label": "ng"
+    },
+    {
+      "label": "start",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L6",
+      "id": "frontend_package_scripts_start",
+      "community": 8,
+      "norm_label": "start"
+    },
+    {
+      "label": "build",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L7",
+      "id": "frontend_package_scripts_build",
+      "community": 8,
+      "norm_label": "build"
+    },
+    {
+      "label": "watch",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L8",
+      "id": "frontend_package_scripts_watch",
+      "community": 8,
+      "norm_label": "watch"
+    },
+    {
+      "label": "test",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L9",
+      "id": "frontend_package_scripts_test",
+      "community": 8,
+      "norm_label": "test"
+    },
+    {
+      "label": "serve:ssr:frontend",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L10",
+      "id": "frontend_package_scripts_serve_ssr_frontend",
+      "community": 8,
+      "norm_label": "serve:ssr:frontend"
+    },
+    {
+      "label": "private",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L12",
+      "id": "frontend_package_private",
+      "community": 8,
+      "norm_label": "private"
+    },
+    {
+      "label": "dependencies",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L13",
+      "id": "frontend_package_dependencies",
+      "community": 7,
+      "norm_label": "dependencies"
+    },
+    {
+      "label": "@angular/common",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L14",
+      "id": "frontend_package_dependencies_angular_common",
+      "community": 7,
+      "norm_label": "@angular/common"
+    },
+    {
+      "label": "@angular/compiler",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L15",
+      "id": "frontend_package_dependencies_angular_compiler",
+      "community": 7,
+      "norm_label": "@angular/compiler"
+    },
+    {
+      "label": "@angular/core",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L16",
+      "id": "frontend_package_dependencies_angular_core",
+      "community": 7,
+      "norm_label": "@angular/core"
+    },
+    {
+      "label": "@angular/forms",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L17",
+      "id": "frontend_package_dependencies_angular_forms",
+      "community": 7,
+      "norm_label": "@angular/forms"
+    },
+    {
+      "label": "@angular/platform-browser",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L18",
+      "id": "frontend_package_dependencies_angular_platform_browser",
+      "community": 7,
+      "norm_label": "@angular/platform-browser"
+    },
+    {
+      "label": "@angular/platform-browser-dynamic",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L19",
+      "id": "frontend_package_dependencies_angular_platform_browser_dynamic",
+      "community": 7,
+      "norm_label": "@angular/platform-browser-dynamic"
+    },
+    {
+      "label": "@angular/platform-server",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L20",
+      "id": "frontend_package_dependencies_angular_platform_server",
+      "community": 7,
+      "norm_label": "@angular/platform-server"
+    },
+    {
+      "label": "@angular/router",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L21",
+      "id": "frontend_package_dependencies_angular_router",
+      "community": 7,
+      "norm_label": "@angular/router"
+    },
+    {
+      "label": "@angular/ssr",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L22",
+      "id": "frontend_package_dependencies_angular_ssr",
+      "community": 7,
+      "norm_label": "@angular/ssr"
+    },
+    {
+      "label": "express",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L23",
+      "id": "frontend_package_dependencies_express",
+      "community": 7,
+      "norm_label": "express"
+    },
+    {
+      "label": "rxjs",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L24",
+      "id": "frontend_package_dependencies_rxjs",
+      "community": 7,
+      "norm_label": "rxjs"
+    },
+    {
+      "label": "tslib",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L25",
+      "id": "frontend_package_dependencies_tslib",
+      "community": 7,
+      "norm_label": "tslib"
+    },
+    {
+      "label": "zone.js",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L26",
+      "id": "frontend_package_dependencies_zone_js",
+      "community": 7,
+      "norm_label": "zone.js"
+    },
+    {
+      "label": "devDependencies",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L28",
+      "id": "frontend_package_devdependencies",
+      "community": 8,
+      "norm_label": "devdependencies"
+    },
+    {
+      "label": "@angular-devkit/build-angular",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L29",
+      "id": "frontend_package_devdependencies_angular_devkit_build_angular",
+      "community": 8,
+      "norm_label": "@angular-devkit/build-angular"
+    },
+    {
+      "label": "@angular/cli",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L30",
+      "id": "frontend_package_devdependencies_angular_cli",
+      "community": 8,
+      "norm_label": "@angular/cli"
+    },
+    {
+      "label": "@angular/compiler-cli",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L31",
+      "id": "frontend_package_devdependencies_angular_compiler_cli",
+      "community": 8,
+      "norm_label": "@angular/compiler-cli"
+    },
+    {
+      "label": "@types/express",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L32",
+      "id": "frontend_package_devdependencies_types_express",
+      "community": 8,
+      "norm_label": "@types/express"
+    },
+    {
+      "label": "@types/jasmine",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L33",
+      "id": "frontend_package_devdependencies_types_jasmine",
+      "community": 8,
+      "norm_label": "@types/jasmine"
+    },
+    {
+      "label": "@types/node",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L34",
+      "id": "frontend_package_devdependencies_types_node",
+      "community": 8,
+      "norm_label": "@types/node"
+    },
+    {
+      "label": "jasmine-core",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L35",
+      "id": "frontend_package_devdependencies_jasmine_core",
+      "community": 8,
+      "norm_label": "jasmine-core"
+    },
+    {
+      "label": "karma",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L36",
+      "id": "frontend_package_devdependencies_karma",
+      "community": 8,
+      "norm_label": "karma"
+    },
+    {
+      "label": "karma-chrome-launcher",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L37",
+      "id": "frontend_package_devdependencies_karma_chrome_launcher",
+      "community": 8,
+      "norm_label": "karma-chrome-launcher"
+    },
+    {
+      "label": "karma-coverage",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L38",
+      "id": "frontend_package_devdependencies_karma_coverage",
+      "community": 8,
+      "norm_label": "karma-coverage"
+    },
+    {
+      "label": "karma-jasmine",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L39",
+      "id": "frontend_package_devdependencies_karma_jasmine",
+      "community": 8,
+      "norm_label": "karma-jasmine"
+    },
+    {
+      "label": "karma-jasmine-html-reporter",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L40",
+      "id": "frontend_package_devdependencies_karma_jasmine_html_reporter",
+      "community": 8,
+      "norm_label": "karma-jasmine-html-reporter"
+    },
+    {
+      "label": "typescript",
+      "file_type": "code",
+      "source_file": "frontend/package.json",
+      "source_location": "L41",
+      "id": "frontend_package_devdependencies_typescript",
+      "community": 8,
+      "norm_label": "typescript"
+    },
+    {
+      "label": "tsconfig.app.json",
+      "file_type": "code",
+      "source_file": "frontend/tsconfig.app.json",
+      "source_location": "L1",
+      "id": "frontend_tsconfig_app_json",
+      "community": 20,
+      "norm_label": "tsconfig.app.json"
+    },
+    {
+      "label": "tsconfig.json",
+      "file_type": "code",
+      "source_file": "frontend/tsconfig.json",
+      "source_location": "L1",
+      "id": "frontend_tsconfig_json",
+      "community": 21,
+      "norm_label": "tsconfig.json"
+    },
+    {
+      "label": "tsconfig.spec.json",
+      "file_type": "code",
+      "source_file": "frontend/tsconfig.spec.json",
+      "source_location": "L1",
+      "id": "frontend_tsconfig_spec_json",
+      "community": 22,
+      "norm_label": "tsconfig.spec.json"
+    },
+    {
+      "label": "extensions.json",
+      "file_type": "code",
+      "source_file": "frontend/.vscode/extensions.json",
+      "source_location": "L1",
+      "id": "frontend_vscode_extensions_json",
+      "community": 18,
+      "norm_label": "extensions.json"
+    },
+    {
+      "label": "recommendations",
+      "file_type": "code",
+      "source_file": "frontend/.vscode/extensions.json",
+      "source_location": "L3",
+      "id": "vscode_extensions_recommendations",
+      "community": 18,
+      "norm_label": "recommendations"
+    },
+    {
+      "label": "launch.json",
+      "file_type": "code",
+      "source_file": "frontend/.vscode/launch.json",
+      "source_location": "L1",
+      "id": "frontend_vscode_launch_json",
+      "community": 17,
+      "norm_label": "launch.json"
+    },
+    {
+      "label": "version",
+      "file_type": "code",
+      "source_file": "frontend/.vscode/launch.json",
+      "source_location": "L3",
+      "id": "vscode_launch_version",
+      "community": 17,
+      "norm_label": "version"
+    },
+    {
+      "label": "configurations",
+      "file_type": "code",
+      "source_file": "frontend/.vscode/launch.json",
+      "source_location": "L4",
+      "id": "vscode_launch_configurations",
+      "community": 17,
+      "norm_label": "configurations"
+    },
+    {
+      "label": "tasks.json",
+      "file_type": "code",
+      "source_file": "frontend/.vscode/tasks.json",
+      "source_location": "L1",
+      "id": "frontend_vscode_tasks_json",
+      "community": 16,
+      "norm_label": "tasks.json"
+    },
+    {
+      "label": "version",
+      "file_type": "code",
+      "source_file": "frontend/.vscode/tasks.json",
+      "source_location": "L3",
+      "id": "vscode_tasks_version",
+      "community": 16,
+      "norm_label": "version"
+    },
+    {
+      "label": "tasks",
+      "file_type": "code",
+      "source_file": "frontend/.vscode/tasks.json",
+      "source_location": "L4",
+      "id": "vscode_tasks_tasks",
+      "community": 16,
+      "norm_label": "tasks"
+    },
+    {
+      "label": "main.server.ts",
+      "file_type": "code",
+      "source_file": "frontend/src/main.server.ts",
+      "source_location": "L1",
+      "id": "frontend_src_main_server_ts",
+      "community": 6,
+      "norm_label": "main.server.ts"
+    },
+    {
+      "label": "bootstrap()",
+      "file_type": "code",
+      "source_file": "frontend/src/main.server.ts",
+      "source_location": "L5",
+      "id": "src_main_server_bootstrap",
+      "community": 6,
+      "norm_label": "bootstrap()"
+    },
+    {
+      "label": "main.ts",
+      "file_type": "code",
+      "source_file": "frontend/src/main.ts",
+      "source_location": "L1",
+      "id": "frontend_src_main_ts",
+      "community": 6,
+      "norm_label": "main.ts"
+    },
+    {
+      "label": "server.ts",
+      "file_type": "code",
+      "source_file": "frontend/src/server.ts",
+      "source_location": "L1",
+      "id": "frontend_src_server_ts",
+      "community": 14,
+      "norm_label": "server.ts"
+    },
+    {
+      "label": "serverDistFolder",
+      "file_type": "code",
+      "source_file": "frontend/src/server.ts",
+      "source_location": "L11",
+      "id": "src_server_serverdistfolder",
+      "community": 14,
+      "norm_label": "serverdistfolder"
+    },
+    {
+      "label": "browserDistFolder",
+      "file_type": "code",
+      "source_file": "frontend/src/server.ts",
+      "source_location": "L12",
+      "id": "src_server_browserdistfolder",
+      "community": 14,
+      "norm_label": "browserdistfolder"
+    },
+    {
+      "label": "app",
+      "file_type": "code",
+      "source_file": "frontend/src/server.ts",
+      "source_location": "L14",
+      "id": "src_server_app",
+      "community": 14,
+      "norm_label": "app"
+    },
+    {
+      "label": "angularApp",
+      "file_type": "code",
+      "source_file": "frontend/src/server.ts",
+      "source_location": "L15",
+      "id": "src_server_angularapp",
+      "community": 14,
+      "norm_label": "angularapp"
+    },
+    {
+      "label": "reqHandler",
+      "file_type": "code",
+      "source_file": "frontend/src/server.ts",
+      "source_location": "L66",
+      "id": "src_server_reqhandler",
+      "community": 14,
+      "norm_label": "reqhandler"
+    },
+    {
+      "label": "app.component.spec.ts",
+      "file_type": "code",
+      "source_file": "frontend/src/app/app.component.spec.ts",
+      "source_location": "L1",
+      "id": "frontend_src_app_app_component_spec_ts",
+      "community": 6,
+      "norm_label": "app.component.spec.ts"
+    },
+    {
+      "label": "fixture",
+      "file_type": "code",
+      "source_file": "frontend/src/app/app.component.spec.ts",
+      "source_location": "L12",
+      "id": "app_app_component_spec_fixture",
+      "community": 6,
+      "norm_label": "fixture"
+    },
+    {
+      "label": "compiled",
+      "file_type": "code",
+      "source_file": "frontend/src/app/app.component.spec.ts",
+      "source_location": "L26",
+      "id": "app_app_component_spec_compiled",
+      "community": 6,
+      "norm_label": "compiled"
+    },
+    {
+      "label": "app.component.ts",
+      "file_type": "code",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L1",
+      "id": "frontend_src_app_app_component_ts",
+      "community": 6,
+      "norm_label": "app.component.ts"
+    },
+    {
+      "label": "AppComponent",
+      "file_type": "code",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L13",
+      "id": "app_app_component_appcomponent",
+      "community": 6,
+      "norm_label": "appcomponent"
+    },
+    {
+      "label": "res",
+      "file_type": "code",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L51",
+      "id": "app_app_component_res",
+      "community": 6,
+      "norm_label": "res"
+    },
+    {
+      "label": "query",
+      "file_type": "code",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L53",
+      "id": "app_app_component_query",
+      "community": 6,
+      "norm_label": "query"
+    },
+    {
+      "label": "entries",
+      "file_type": "code",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L55",
+      "id": "app_app_component_entries",
+      "community": 6,
+      "norm_label": "entries"
+    },
+    {
+      "label": ".onDragOver()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L74",
+      "id": "app_app_component_appcomponent_ondragover",
+      "community": 6,
+      "norm_label": ".ondragover()"
+    },
+    {
+      "label": ".onDragLeave()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L80",
+      "id": "app_app_component_appcomponent_ondragleave",
+      "community": 6,
+      "norm_label": ".ondragleave()"
+    },
+    {
+      "label": ".onDrop()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L86",
+      "id": "app_app_component_appcomponent_ondrop",
+      "community": 6,
+      "norm_label": ".ondrop()"
+    },
+    {
+      "label": ".onFileSelected()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L101",
+      "id": "app_app_component_appcomponent_onfileselected",
+      "community": 6,
+      "norm_label": ".onfileselected()"
+    },
+    {
+      "label": ".extract()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L109",
+      "id": "app_app_component_appcomponent_extract",
+      "community": 6,
+      "norm_label": ".extract()"
+    },
+    {
+      "label": ".startLoadingMessages()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L143",
+      "id": "app_app_component_appcomponent_startloadingmessages",
+      "community": 6,
+      "norm_label": ".startloadingmessages()"
+    },
+    {
+      "label": ".stopLoadingMessages()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L152",
+      "id": "app_app_component_appcomponent_stoploadingmessages",
+      "community": 6,
+      "norm_label": ".stoploadingmessages()"
+    },
+    {
+      "label": ".reset()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L160",
+      "id": "app_app_component_appcomponent_reset",
+      "community": 6,
+      "norm_label": ".reset()"
+    },
+    {
+      "label": ".toggleSection()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L171",
+      "id": "app_app_component_appcomponent_togglesection",
+      "community": 6,
+      "norm_label": ".togglesection()"
+    },
+    {
+      "label": ".toggleAll()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L181",
+      "id": "app_app_component_appcomponent_toggleall",
+      "community": 6,
+      "norm_label": ".toggleall()"
+    },
+    {
+      "label": ".toggleVerificationSection()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L192",
+      "id": "app_app_component_appcomponent_toggleverificationsection",
+      "community": 6,
+      "norm_label": ".toggleverificationsection()"
+    },
+    {
+      "label": ".downloadJson()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L201",
+      "id": "app_app_component_appcomponent_downloadjson",
+      "community": 6,
+      "norm_label": ".downloadjson()"
+    },
+    {
+      "label": ".copyToClipboard()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L211",
+      "id": "app_app_component_appcomponent_copytoclipboard",
+      "community": 6,
+      "norm_label": ".copytoclipboard()"
+    },
+    {
+      "label": ".formatBytes()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L218",
+      "id": "app_app_component_appcomponent_formatbytes",
+      "community": 6,
+      "norm_label": ".formatbytes()"
+    },
+    {
+      "label": ".formatMetadataValue()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L227",
+      "id": "app_app_component_appcomponent_formatmetadatavalue",
+      "community": 6,
+      "norm_label": ".formatmetadatavalue()"
+    },
+    {
+      "label": ".getMetadataEntries()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L239",
+      "id": "app_app_component_appcomponent_getmetadataentries",
+      "community": 6,
+      "norm_label": ".getmetadataentries()"
+    },
+    {
+      "label": ".getPageClassesEntries()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L249",
+      "id": "app_app_component_appcomponent_getpageclassesentries",
+      "community": 6,
+      "norm_label": ".getpageclassesentries()"
+    },
+    {
+      "label": ".getDuplicateCount()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L254",
+      "id": "app_app_component_appcomponent_getduplicatecount",
+      "community": 6,
+      "norm_label": ".getduplicatecount()"
+    },
+    {
+      "label": ".getDuplicateEntries()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L259",
+      "id": "app_app_component_appcomponent_getduplicateentries",
+      "community": 6,
+      "norm_label": ".getduplicateentries()"
+    },
+    {
+      "label": ".getDuplicateFieldsSummaryEntries()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L264",
+      "id": "app_app_component_appcomponent_getduplicatefieldssummaryentries",
+      "community": 6,
+      "norm_label": ".getduplicatefieldssummaryentries()"
+    },
+    {
+      "label": "app.config.server.ts",
+      "file_type": "code",
+      "source_file": "frontend/src/app/app.config.server.ts",
+      "source_location": "L1",
+      "id": "frontend_src_app_app_config_server_ts",
+      "community": 6,
+      "norm_label": "app.config.server.ts"
+    },
+    {
+      "label": "serverConfig",
+      "file_type": "code",
+      "source_file": "frontend/src/app/app.config.server.ts",
+      "source_location": "L7",
+      "id": "app_app_config_server_serverconfig",
+      "community": 6,
+      "norm_label": "serverconfig"
+    },
+    {
+      "label": "config",
+      "file_type": "code",
+      "source_file": "frontend/src/app/app.config.server.ts",
+      "source_location": "L14",
+      "id": "app_app_config_server_config",
+      "community": 6,
+      "norm_label": "config"
+    },
+    {
+      "label": "app.config.ts",
+      "file_type": "code",
+      "source_file": "frontend/src/app/app.config.ts",
+      "source_location": "L1",
+      "id": "frontend_src_app_app_config_ts",
+      "community": 6,
+      "norm_label": "app.config.ts"
+    },
+    {
+      "label": "appConfig",
+      "file_type": "code",
+      "source_file": "frontend/src/app/app.config.ts",
+      "source_location": "L5",
+      "id": "app_app_config_appconfig",
+      "community": 6,
+      "norm_label": "appconfig"
+    },
+    {
+      "label": "app.routes.server.ts",
+      "file_type": "code",
+      "source_file": "frontend/src/app/app.routes.server.ts",
+      "source_location": "L1",
+      "id": "frontend_src_app_app_routes_server_ts",
+      "community": 6,
+      "norm_label": "app.routes.server.ts"
+    },
+    {
+      "label": "serverRoutes",
+      "file_type": "code",
+      "source_file": "frontend/src/app/app.routes.server.ts",
+      "source_location": "L3",
+      "id": "app_app_routes_server_serverroutes",
+      "community": 6,
+      "norm_label": "serverroutes"
+    },
+    {
+      "label": "extractor.component.ts",
+      "file_type": "code",
+      "source_file": "frontend/src/app/extractor.component.ts",
+      "source_location": "L1",
+      "id": "frontend_src_app_extractor_component_ts",
+      "community": 6,
+      "norm_label": "extractor.component.ts"
+    },
+    {
+      "label": "ExtractorComponent",
+      "file_type": "code",
+      "source_file": "frontend/src/app/extractor.component.ts",
+      "source_location": "L1020",
+      "id": "app_extractor_component_extractorcomponent",
+      "community": 3,
+      "norm_label": "extractorcomponent"
+    },
+    {
+      "label": ".constructor()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/extractor.component.ts",
+      "source_location": "L1033",
+      "id": "app_extractor_component_extractorcomponent_constructor",
+      "community": 3,
+      "norm_label": ".constructor()"
+    },
+    {
+      "label": ".onDragOver()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/extractor.component.ts",
+      "source_location": "L1035",
+      "id": "app_extractor_component_extractorcomponent_ondragover",
+      "community": 3,
+      "norm_label": ".ondragover()"
+    },
+    {
+      "label": ".onDragLeave()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/extractor.component.ts",
+      "source_location": "L1040",
+      "id": "app_extractor_component_extractorcomponent_ondragleave",
+      "community": 3,
+      "norm_label": ".ondragleave()"
+    },
+    {
+      "label": ".onDrop()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/extractor.component.ts",
+      "source_location": "L1045",
+      "id": "app_extractor_component_extractorcomponent_ondrop",
+      "community": 3,
+      "norm_label": ".ondrop()"
+    },
+    {
+      "label": ".onFileSelected()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/extractor.component.ts",
+      "source_location": "L1060",
+      "id": "app_extractor_component_extractorcomponent_onfileselected",
+      "community": 3,
+      "norm_label": ".onfileselected()"
+    },
+    {
+      "label": ".uploadFile()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/extractor.component.ts",
+      "source_location": "L1068",
+      "id": "app_extractor_component_extractorcomponent_uploadfile",
+      "community": 3,
+      "norm_label": ".uploadfile()"
+    },
+    {
+      "label": ".setActiveTab()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/extractor.component.ts",
+      "source_location": "L1111",
+      "id": "app_extractor_component_extractorcomponent_setactivetab",
+      "community": 3,
+      "norm_label": ".setactivetab()"
+    },
+    {
+      "label": ".finalRecord()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/extractor.component.ts",
+      "source_location": "L1115",
+      "id": "app_extractor_component_extractorcomponent_finalrecord",
+      "community": 3,
+      "norm_label": ".finalrecord()"
+    },
+    {
+      "label": ".verification()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/extractor.component.ts",
+      "source_location": "L1119",
+      "id": "app_extractor_component_extractorcomponent_verification",
+      "community": 3,
+      "norm_label": ".verification()"
+    },
+    {
+      "label": ".rawJson()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/extractor.component.ts",
+      "source_location": "L1123",
+      "id": "app_extractor_component_extractorcomponent_rawjson",
+      "community": 3,
+      "norm_label": ".rawjson()"
+    },
+    {
+      "label": ".hasFields()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/extractor.component.ts",
+      "source_location": "L1128",
+      "id": "app_extractor_component_extractorcomponent_hasfields",
+      "community": 3,
+      "norm_label": ".hasfields()"
+    },
+    {
+      "label": ".getFields()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/extractor.component.ts",
+      "source_location": "L1133",
+      "id": "app_extractor_component_extractorcomponent_getfields",
+      "community": 3,
+      "norm_label": ".getfields()"
+    },
+    {
+      "label": ".hasBullets()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/extractor.component.ts",
+      "source_location": "L1137",
+      "id": "app_extractor_component_extractorcomponent_hasbullets",
+      "community": 3,
+      "norm_label": ".hasbullets()"
+    },
+    {
+      "label": ".getBullets()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/extractor.component.ts",
+      "source_location": "L1142",
+      "id": "app_extractor_component_extractorcomponent_getbullets",
+      "community": 3,
+      "norm_label": ".getbullets()"
+    },
+    {
+      "label": ".hasNotes()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/extractor.component.ts",
+      "source_location": "L1146",
+      "id": "app_extractor_component_extractorcomponent_hasnotes",
+      "community": 3,
+      "norm_label": ".hasnotes()"
+    },
+    {
+      "label": ".getNotes()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/extractor.component.ts",
+      "source_location": "L1151",
+      "id": "app_extractor_component_extractorcomponent_getnotes",
+      "community": 3,
+      "norm_label": ".getnotes()"
+    },
+    {
+      "label": ".formatBytes()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/extractor.component.ts",
+      "source_location": "L1156",
+      "id": "app_extractor_component_extractorcomponent_formatbytes",
+      "community": 3,
+      "norm_label": ".formatbytes()"
+    },
+    {
+      "label": ".copyJson()",
+      "file_type": "code",
+      "source_file": "frontend/src/app/extractor.component.ts",
+      "source_location": "L1165",
+      "id": "app_extractor_component_extractorcomponent_copyjson",
+      "community": 3,
+      "norm_label": ".copyjson()"
+    },
+    {
+      "label": "README.md",
+      "file_type": "document",
+      "source_file": "frontend/README.md",
+      "source_location": "L1",
+      "id": "frontend_readme_md",
+      "community": 9,
+      "norm_label": "readme.md"
+    },
+    {
+      "label": "Frontend",
+      "file_type": "document",
+      "source_file": "frontend/README.md",
+      "source_location": "L1",
+      "id": "frontend_readme_frontend",
+      "community": 9,
+      "norm_label": "frontend"
+    },
+    {
+      "label": "Development server",
+      "file_type": "document",
+      "source_file": "frontend/README.md",
+      "source_location": "L5",
+      "id": "frontend_readme_development_server",
+      "community": 9,
+      "norm_label": "development server"
+    },
+    {
+      "label": "code:bash (ng serve)",
+      "file_type": "document",
+      "source_file": "frontend/README.md",
+      "source_location": "L9",
+      "id": "frontend_readme_codeblock_1",
+      "community": 9,
+      "norm_label": "code:bash (ng serve)"
+    },
+    {
+      "label": "Code scaffolding",
+      "file_type": "document",
+      "source_file": "frontend/README.md",
+      "source_location": "L15",
+      "id": "frontend_readme_code_scaffolding",
+      "community": 9,
+      "norm_label": "code scaffolding"
+    },
+    {
+      "label": "code:bash (ng generate component component-name)",
+      "file_type": "document",
+      "source_file": "frontend/README.md",
+      "source_location": "L19",
+      "id": "frontend_readme_codeblock_2",
+      "community": 9,
+      "norm_label": "code:bash (ng generate component component-name)"
+    },
+    {
+      "label": "code:bash (ng generate --help)",
+      "file_type": "document",
+      "source_file": "frontend/README.md",
+      "source_location": "L25",
+      "id": "frontend_readme_codeblock_3",
+      "community": 9,
+      "norm_label": "code:bash (ng generate --help)"
+    },
+    {
+      "label": "Building",
+      "file_type": "document",
+      "source_file": "frontend/README.md",
+      "source_location": "L29",
+      "id": "frontend_readme_building",
+      "community": 9,
+      "norm_label": "building"
+    },
+    {
+      "label": "code:bash (ng build)",
+      "file_type": "document",
+      "source_file": "frontend/README.md",
+      "source_location": "L33",
+      "id": "frontend_readme_codeblock_4",
+      "community": 9,
+      "norm_label": "code:bash (ng build)"
+    },
+    {
+      "label": "Running unit tests",
+      "file_type": "document",
+      "source_file": "frontend/README.md",
+      "source_location": "L39",
+      "id": "frontend_readme_running_unit_tests",
+      "community": 9,
+      "norm_label": "running unit tests"
+    },
+    {
+      "label": "code:bash (ng test)",
+      "file_type": "document",
+      "source_file": "frontend/README.md",
+      "source_location": "L43",
+      "id": "frontend_readme_codeblock_5",
+      "community": 9,
+      "norm_label": "code:bash (ng test)"
+    },
+    {
+      "label": "Running end-to-end tests",
+      "file_type": "document",
+      "source_file": "frontend/README.md",
+      "source_location": "L47",
+      "id": "frontend_readme_running_end_to_end_tests",
+      "community": 9,
+      "norm_label": "running end-to-end tests"
+    },
+    {
+      "label": "code:bash (ng e2e)",
+      "file_type": "document",
+      "source_file": "frontend/README.md",
+      "source_location": "L51",
+      "id": "frontend_readme_codeblock_6",
+      "community": 9,
+      "norm_label": "code:bash (ng e2e)"
+    },
+    {
+      "label": "Additional Resources",
+      "file_type": "document",
+      "source_file": "frontend/README.md",
+      "source_location": "L57",
+      "id": "frontend_readme_additional_resources",
+      "community": 9,
+      "norm_label": "additional resources"
+    }
+  ],
+  "links": [
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "assembler.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "assembler_py",
+      "target": "bomext_assembler_assemble_final_record"
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "assembler.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_assembler_assemble_final_record",
+      "target": "assembler_py_int"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "column_detector.py",
+      "source_location": "L72",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "column_detector_py",
+      "target": "bomext_column_detector_adaptive_min_gap"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "column_detector.py",
+      "source_location": "L39",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "column_detector_py",
+      "target": "bomext_column_detector_assign_words_to_columns"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "column_detector.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "column_detector_py",
+      "target": "bomext_column_detector_detect_columns"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "column_detector.py",
+      "source_location": "L93",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "column_detector_py",
+      "target": "bomext_column_detector_words_to_lines"
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "column_detector.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_column_detector_detect_columns",
+      "target": "column_detector_py_float"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "page_classifier.py",
+      "source_location": "L89",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_page_classifier_classify_page",
+      "target": "bomext_column_detector_detect_columns"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "page_classifier.py",
+      "source_location": "L85",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "page_classifier_py",
+      "target": "bomext_column_detector_detect_columns"
+    },
+    {
+      "relation": "references",
+      "context": "return_type",
+      "confidence": "EXTRACTED",
+      "source_file": "column_detector.py",
+      "source_location": "L72",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_column_detector_adaptive_min_gap",
+      "target": "column_detector_py_float"
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "column_detector.py",
+      "source_location": "L93",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_column_detector_words_to_lines",
+      "target": "column_detector_py_float"
+    },
+    {
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "column_detector.py",
+      "source_location": "L39",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_column_detector_assign_words_to_columns",
+      "target": "column_detector_py_int"
+    },
+    {
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "column_detector.py",
+      "source_location": "L93",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_column_detector_words_to_lines",
+      "target": "column_detector_py_str"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "metadata_extractor.py",
+      "source_location": "L41",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_metadata_extractor_extract_metadata",
+      "target": "bomext_column_detector_words_to_lines"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "page_classifier.py",
+      "source_location": "L93",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_page_classifier_classify_page",
+      "target": "bomext_column_detector_words_to_lines"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "metadata_extractor.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "metadata_extractor_py",
+      "target": "bomext_column_detector_words_to_lines"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "page_classifier.py",
+      "source_location": "L85",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "page_classifier_py",
+      "target": "bomext_column_detector_words_to_lines"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "extractor.component.ts",
+      "source_location": "L1020",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "extractor_component_ts",
+      "target": "bomext_extractor_component_extractorcomponent"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "extractor.component.ts",
+      "source_location": "L1033",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_extractor_component_extractorcomponent",
+      "target": "bomext_extractor_component_extractorcomponent_constructor"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "extractor.component.ts",
+      "source_location": "L1165",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_extractor_component_extractorcomponent",
+      "target": "bomext_extractor_component_extractorcomponent_copyjson"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "extractor.component.ts",
+      "source_location": "L1115",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_extractor_component_extractorcomponent",
+      "target": "bomext_extractor_component_extractorcomponent_finalrecord"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "extractor.component.ts",
+      "source_location": "L1156",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_extractor_component_extractorcomponent",
+      "target": "bomext_extractor_component_extractorcomponent_formatbytes"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "extractor.component.ts",
+      "source_location": "L1142",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_extractor_component_extractorcomponent",
+      "target": "bomext_extractor_component_extractorcomponent_getbullets"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "extractor.component.ts",
+      "source_location": "L1133",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_extractor_component_extractorcomponent",
+      "target": "bomext_extractor_component_extractorcomponent_getfields"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "extractor.component.ts",
+      "source_location": "L1151",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_extractor_component_extractorcomponent",
+      "target": "bomext_extractor_component_extractorcomponent_getnotes"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "extractor.component.ts",
+      "source_location": "L1137",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_extractor_component_extractorcomponent",
+      "target": "bomext_extractor_component_extractorcomponent_hasbullets"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "extractor.component.ts",
+      "source_location": "L1128",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_extractor_component_extractorcomponent",
+      "target": "bomext_extractor_component_extractorcomponent_hasfields"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "extractor.component.ts",
+      "source_location": "L1146",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_extractor_component_extractorcomponent",
+      "target": "bomext_extractor_component_extractorcomponent_hasnotes"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "extractor.component.ts",
+      "source_location": "L1040",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_extractor_component_extractorcomponent",
+      "target": "bomext_extractor_component_extractorcomponent_ondragleave"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "extractor.component.ts",
+      "source_location": "L1035",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_extractor_component_extractorcomponent",
+      "target": "bomext_extractor_component_extractorcomponent_ondragover"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "extractor.component.ts",
+      "source_location": "L1045",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_extractor_component_extractorcomponent",
+      "target": "bomext_extractor_component_extractorcomponent_ondrop"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "extractor.component.ts",
+      "source_location": "L1060",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_extractor_component_extractorcomponent",
+      "target": "bomext_extractor_component_extractorcomponent_onfileselected"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "extractor.component.ts",
+      "source_location": "L1123",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_extractor_component_extractorcomponent",
+      "target": "bomext_extractor_component_extractorcomponent_rawjson"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "extractor.component.ts",
+      "source_location": "L1111",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_extractor_component_extractorcomponent",
+      "target": "bomext_extractor_component_extractorcomponent_setactivetab"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "extractor.component.ts",
+      "source_location": "L1068",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_extractor_component_extractorcomponent",
+      "target": "bomext_extractor_component_extractorcomponent_uploadfile"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "extractor.component.ts",
+      "source_location": "L1119",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_extractor_component_extractorcomponent",
+      "target": "bomext_extractor_component_extractorcomponent_verification"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "extractor.component.ts",
+      "source_location": "L1053",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_extractor_component_extractorcomponent_ondrop",
+      "target": "bomext_extractor_component_extractorcomponent_uploadfile"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "extractor.component.ts",
+      "source_location": "L1064",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_extractor_component_extractorcomponent_onfileselected",
+      "target": "bomext_extractor_component_extractorcomponent_uploadfile"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "field_parser.py",
+      "source_location": "L28",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "field_parser_py",
+      "target": "bomext_field_parser_is_bullet_line"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "field_parser.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "field_parser_py",
+      "target": "bomext_field_parser_is_noise_line"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "field_parser.py",
+      "source_location": "L39",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "field_parser_py",
+      "target": "bomext_field_parser_is_section_header"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "field_parser.py",
+      "source_location": "L55",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "field_parser_py",
+      "target": "bomext_field_parser_parse_column_text"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "field_parser.py",
+      "source_location": "L32",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "field_parser_py",
+      "target": "bomext_field_parser_parse_label_value_line"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "field_parser.py",
+      "source_location": "L51",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "field_parser_py",
+      "target": "bomext_line_classifier_check_section_header"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "field_parser.py",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "field_parser_py",
+      "target": "bomext_line_classifier_classify_line"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "field_parser.py",
+      "source_location": "L15",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "field_parser_py",
+      "target": "bomext_line_classifier_get_noise_signals"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "field_parser.py",
+      "source_location": "L29",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "field_parser_py",
+      "target": "bomext_line_classifier_is_bullet_prefix"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "field_parser.py",
+      "source_location": "L33",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "field_parser_py",
+      "target": "bomext_line_classifier_try_field_split"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "field_parser.py",
+      "source_location": "L16",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_field_parser_is_noise_line",
+      "target": "bomext_line_classifier_get_noise_signals"
+    },
+    {
+      "relation": "references",
+      "context": "return_type",
+      "confidence": "EXTRACTED",
+      "source_file": "field_parser.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_field_parser_is_noise_line",
+      "target": "field_parser_py_bool"
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "field_parser.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_field_parser_is_noise_line",
+      "target": "field_parser_py_str"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "field_parser.py",
+      "source_location": "L75",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_field_parser_parse_column_text",
+      "target": "bomext_field_parser_is_noise_line"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "verifier.py",
+      "source_location": "L54",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_verifier_verify_extraction",
+      "target": "bomext_field_parser_is_noise_line"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "verifier.py",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "verifier_py",
+      "target": "bomext_field_parser_is_noise_line"
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "field_parser.py",
+      "source_location": "L28",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_field_parser_is_bullet_line",
+      "target": "field_parser_py_str"
+    },
+    {
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "field_parser.py",
+      "source_location": "L39",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_field_parser_is_section_header",
+      "target": "field_parser_py_str"
+    },
+    {
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "field_parser.py",
+      "source_location": "L55",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_field_parser_parse_column_text",
+      "target": "field_parser_py_str"
+    },
+    {
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "field_parser.py",
+      "source_location": "L32",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_field_parser_parse_label_value_line",
+      "target": "field_parser_py_str"
+    },
+    {
+      "relation": "references",
+      "context": "return_type",
+      "confidence": "EXTRACTED",
+      "source_file": "field_parser.py",
+      "source_location": "L28",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_field_parser_is_bullet_line",
+      "target": "field_parser_py_bool"
+    },
+    {
+      "relation": "references",
+      "context": "return_type",
+      "confidence": "EXTRACTED",
+      "source_file": "field_parser.py",
+      "source_location": "L39",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_field_parser_is_section_header",
+      "target": "field_parser_py_bool"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "field_parser.py",
+      "source_location": "L30",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_field_parser_is_bullet_line",
+      "target": "bomext_line_classifier_is_bullet_prefix"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "field_parser.py",
+      "source_location": "L141",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_field_parser_parse_column_text",
+      "target": "bomext_field_parser_is_bullet_line"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "field_parser.py",
+      "source_location": "L143",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_field_parser_parse_column_text",
+      "target": "bomext_field_parser_parse_label_value_line"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "field_parser.py",
+      "source_location": "L34",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_field_parser_parse_label_value_line",
+      "target": "bomext_line_classifier_try_field_split"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test_fixes.py",
+      "source_location": "L79",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_test_fixes_run_tests",
+      "target": "bomext_field_parser_parse_label_value_line"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "test_fixes.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_fixes_py",
+      "target": "bomext_field_parser_parse_label_value_line"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "field_parser.py",
+      "source_location": "L52",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_field_parser_is_section_header",
+      "target": "bomext_line_classifier_check_section_header"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "field_parser.py",
+      "source_location": "L94",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_field_parser_parse_column_text",
+      "target": "bomext_field_parser_is_section_header"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "field_parser.py",
+      "source_location": "L79",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_field_parser_parse_column_text",
+      "target": "bomext_line_classifier_classify_line"
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "field_parser.py",
+      "source_location": "L55",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_field_parser_parse_column_text",
+      "target": "field_parser_py_int"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test_fixes.py",
+      "source_location": "L20",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_test_fixes_run_tests",
+      "target": "bomext_field_parser_parse_column_text"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "verifier.py",
+      "source_location": "L49",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_verifier_verify_extraction",
+      "target": "bomext_field_parser_parse_column_text"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "test_fixes.py",
+      "source_location": "L7",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_fixes_py",
+      "target": "bomext_field_parser_parse_column_text"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "verifier.py",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "verifier_py",
+      "target": "bomext_field_parser_parse_column_text"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "line_classifier.py",
+      "source_location": "L69",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "line_classifier_py",
+      "target": "bomext_line_classifier_check_section_header"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "line_classifier.py",
+      "source_location": "L112",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "line_classifier_py",
+      "target": "bomext_line_classifier_classify_line"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "line_classifier.py",
+      "source_location": "L41",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "line_classifier_py",
+      "target": "bomext_line_classifier_get_noise_signals"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "line_classifier.py",
+      "source_location": "L62",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "line_classifier_py",
+      "target": "bomext_line_classifier_get_noise_signals_full"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "line_classifier.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "line_classifier_py",
+      "target": "bomext_line_classifier_is_bullet_prefix"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "line_classifier.py",
+      "source_location": "L13",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "line_classifier_py",
+      "target": "bomext_line_classifier_try_field_split"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "line_classifier.py",
+      "source_location": "L75",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_line_classifier_check_section_header",
+      "target": "bomext_line_classifier_is_bullet_prefix"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "line_classifier.py",
+      "source_location": "L167",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_line_classifier_classify_line",
+      "target": "bomext_line_classifier_is_bullet_prefix"
+    },
+    {
+      "relation": "references",
+      "context": "return_type",
+      "confidence": "EXTRACTED",
+      "source_file": "line_classifier.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_line_classifier_is_bullet_prefix",
+      "target": "line_classifier_py_bool"
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "line_classifier.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_line_classifier_is_bullet_prefix",
+      "target": "line_classifier_py_str"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "line_classifier.py",
+      "source_location": "L20",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_line_classifier_try_field_split",
+      "target": "bomext_line_classifier_is_bullet_prefix"
+    },
+    {
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "line_classifier.py",
+      "source_location": "L69",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_line_classifier_check_section_header",
+      "target": "line_classifier_py_str"
+    },
+    {
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "line_classifier.py",
+      "source_location": "L112",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_line_classifier_classify_line",
+      "target": "line_classifier_py_str"
+    },
+    {
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "line_classifier.py",
+      "source_location": "L41",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_line_classifier_get_noise_signals",
+      "target": "line_classifier_py_str"
+    },
+    {
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "line_classifier.py",
+      "source_location": "L62",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_line_classifier_get_noise_signals_full",
+      "target": "line_classifier_py_str"
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "line_classifier.py",
+      "source_location": "L13",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_line_classifier_try_field_split",
+      "target": "line_classifier_py_str"
+    },
+    {
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "line_classifier.py",
+      "source_location": "L69",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_line_classifier_check_section_header",
+      "target": "line_classifier_py_bool"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "line_classifier.py",
+      "source_location": "L73",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_line_classifier_check_section_header",
+      "target": "bomext_line_classifier_try_field_split"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "line_classifier.py",
+      "source_location": "L132",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_line_classifier_classify_line",
+      "target": "bomext_line_classifier_try_field_split"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "line_classifier.py",
+      "source_location": "L63",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_line_classifier_get_noise_signals_full",
+      "target": "bomext_line_classifier_get_noise_signals"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "line_classifier.py",
+      "source_location": "L77",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_line_classifier_check_section_header",
+      "target": "bomext_line_classifier_get_noise_signals_full"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "line_classifier.py",
+      "source_location": "L114",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_line_classifier_classify_line",
+      "target": "bomext_line_classifier_get_noise_signals_full"
+    },
+    {
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "line_classifier.py",
+      "source_location": "L69",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_line_classifier_check_section_header",
+      "target": "line_classifier_py_float"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "line_classifier.py",
+      "source_location": "L140",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_line_classifier_classify_line",
+      "target": "bomext_line_classifier_check_section_header"
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "line_classifier.py",
+      "source_location": "L112",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_line_classifier_classify_line",
+      "target": "line_classifier_py_int"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "metadata_extractor.py",
+      "source_location": "L58",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_metadata_extractor_extract_metadata",
+      "target": "bomext_line_classifier_classify_line"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "page_classifier.py",
+      "source_location": "L61",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_page_classifier_classify_page",
+      "target": "bomext_line_classifier_classify_line"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "metadata_extractor.py",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "metadata_extractor_py",
+      "target": "bomext_line_classifier_classify_line"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "page_classifier.py",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "page_classifier_py",
+      "target": "bomext_line_classifier_classify_line"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "main.py",
+      "source_location": "L23",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "main_py",
+      "target": "bomext_main_extract"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "main.py",
+      "source_location": "L19",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "main_py",
+      "target": "bomext_main_health"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "main.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "main_py",
+      "target": "bomext_pipeline_run_pipeline"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "main.py",
+      "source_location": "L32",
+      "weight": 1.0,
+      "source": "bomext_main_extract",
+      "target": "bomext_pipeline_run_pipeline"
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "main.py",
+      "source_location": "L23",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_main_extract",
+      "target": "uploadfile"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "metadata_extractor.py",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "metadata_extractor_py",
+      "target": "bomext_metadata_extractor_extract_metadata"
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "metadata_extractor.py",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_metadata_extractor_extract_metadata",
+      "target": "metadata_extractor_py_int"
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "metadata_extractor.py",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_metadata_extractor_extract_metadata",
+      "target": "metadata_extractor_py_str"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "page_classifier.py",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "page_classifier_py",
+      "target": "bomext_page_classifier_classify_page"
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "page_classifier.py",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_page_classifier_classify_page",
+      "target": "page_classifier_py_float"
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "page_classifier.py",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_page_classifier_classify_page",
+      "target": "page_classifier_py_int"
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "page_classifier.py",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_page_classifier_classify_page",
+      "target": "page_classifier_py_str"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "verifier.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "verifier_py",
+      "target": "bomext_page_classifier_classify_page"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "pdf_utils.py",
+      "source_location": "L16",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "pdf_utils_py",
+      "target": "bomext_pdf_utils_detect_columns"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "pdf_utils.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "pdf_utils_py",
+      "target": "bomext_pdf_utils_extract_page_text"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "pdf_utils.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "pdf_utils_py",
+      "target": "bomext_pdf_utils_extract_words_with_positions"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "pdf_utils.py",
+      "source_location": "L58",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "pdf_utils_py",
+      "target": "bomext_pdf_utils_split_words_by_columns"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "pdf_utils.py",
+      "source_location": "L67",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "pdf_utils_py",
+      "target": "bomext_pdf_utils_words_to_lines"
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "pdf_utils.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_pdf_utils_extract_page_text",
+      "target": "pdf_utils_py_str"
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "pdf_utils.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_pdf_utils_extract_words_with_positions",
+      "target": "pdf_utils_py_str"
+    },
+    {
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "pdf_utils.py",
+      "source_location": "L67",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_pdf_utils_words_to_lines",
+      "target": "pdf_utils_py_str"
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "pdf_utils.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_pdf_utils_extract_words_with_positions",
+      "target": "pdf_utils_py_int"
+    },
+    {
+      "relation": "references",
+      "context": "generic_arg",
+      "confidence": "EXTRACTED",
+      "source_file": "pdf_utils.py",
+      "source_location": "L58",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_pdf_utils_split_words_by_columns",
+      "target": "pdf_utils_py_int"
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "pdf_utils.py",
+      "source_location": "L16",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_pdf_utils_detect_columns",
+      "target": "pdf_utils_py_float"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "pipeline.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "pipeline_py",
+      "target": "bomext_pipeline_run_pipeline"
+    },
+    {
+      "relation": "references",
+      "context": "parameter_type",
+      "confidence": "EXTRACTED",
+      "source_file": "pipeline.py",
+      "source_location": "L11",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "bomext_pipeline_run_pipeline",
+      "target": "pipeline_py_str"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "section_merger.py",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "section_merger_py",
+      "target": "bomext_section_merger_merge_sections"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test_fixes.py",
+      "source_location": "L9",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_fixes_py",
+      "target": "bomext_test_fixes_run_tests"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "verifier.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "verifier_py",
+      "target": "bomext_verifier_verify_extraction"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_json",
+      "target": "frontend_angular_newprojectroot"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_json",
+      "target": "frontend_angular_projects"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_json",
+      "target": "frontend_angular_schema"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_json",
+      "target": "frontend_angular_version"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L6",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_projects",
+      "target": "frontend_angular_projects_frontend"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L12",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_projects_frontend",
+      "target": "frontend_angular_frontend_architect"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L11",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_projects_frontend",
+      "target": "frontend_angular_frontend_prefix"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L7",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_projects_frontend",
+      "target": "frontend_angular_frontend_projecttype"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L9",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_projects_frontend",
+      "target": "frontend_angular_frontend_root"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L8",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_projects_frontend",
+      "target": "frontend_angular_frontend_schematics"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L10",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_projects_frontend",
+      "target": "frontend_angular_frontend_sourceroot"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L13",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_frontend_architect",
+      "target": "frontend_angular_architect_build"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L78",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_frontend_architect",
+      "target": "frontend_angular_architect_extract_i18n"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L66",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_frontend_architect",
+      "target": "frontend_angular_architect_serve"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L81",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_frontend_architect",
+      "target": "frontend_angular_architect_test"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L14",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_architect_build",
+      "target": "frontend_angular_build_builder"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L42",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_architect_build",
+      "target": "frontend_angular_build_configurations"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L64",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_architect_build",
+      "target": "frontend_angular_build_defaultconfiguration"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L15",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_architect_build",
+      "target": "frontend_angular_build_options"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L23",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_build_options",
+      "target": "frontend_angular_options_assets"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L18",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_build_options",
+      "target": "frontend_angular_options_browser"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L17",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_build_options",
+      "target": "frontend_angular_options_index"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L34",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_build_options",
+      "target": "frontend_angular_options_outputmode"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L16",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_build_options",
+      "target": "frontend_angular_options_outputpath"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L19",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_build_options",
+      "target": "frontend_angular_options_polyfills"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L32",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_build_options",
+      "target": "frontend_angular_options_scripts"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L35",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_build_options",
+      "target": "frontend_angular_options_security"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L33",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_build_options",
+      "target": "frontend_angular_options_server"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L38",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_build_options",
+      "target": "frontend_angular_options_ssr"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L29",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_build_options",
+      "target": "frontend_angular_options_styles"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L22",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_build_options",
+      "target": "frontend_angular_options_tsconfig"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L84",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_test_options",
+      "target": "frontend_angular_options_polyfills"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L88",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_test_options",
+      "target": "frontend_angular_options_tsconfig"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L89",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_test_options",
+      "target": "frontend_angular_options_assets"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L95",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_test_options",
+      "target": "frontend_angular_options_styles"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L98",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_test_options",
+      "target": "frontend_angular_options_scripts"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L36",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_options_security",
+      "target": "frontend_angular_security_allowedhosts"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L39",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_options_ssr",
+      "target": "frontend_angular_ssr_entry"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L58",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_build_configurations",
+      "target": "frontend_angular_configurations_development"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L43",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_build_configurations",
+      "target": "frontend_angular_configurations_production"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L44",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_configurations_production",
+      "target": "frontend_angular_production_budgets"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L70",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_configurations_production",
+      "target": "frontend_angular_production_buildtarget"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L56",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_configurations_production",
+      "target": "frontend_angular_production_outputhashing"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L69",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_serve_configurations",
+      "target": "frontend_angular_configurations_production"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L73",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_configurations_development",
+      "target": "frontend_angular_development_buildtarget"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L60",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_configurations_development",
+      "target": "frontend_angular_development_extractlicenses"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L59",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_configurations_development",
+      "target": "frontend_angular_development_optimization"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L61",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_configurations_development",
+      "target": "frontend_angular_development_sourcemap"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L72",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_serve_configurations",
+      "target": "frontend_angular_configurations_development"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L67",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_architect_serve",
+      "target": "frontend_angular_serve_builder"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L68",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_architect_serve",
+      "target": "frontend_angular_serve_configurations"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L76",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_architect_serve",
+      "target": "frontend_angular_serve_defaultconfiguration"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L79",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_architect_extract_i18n",
+      "target": "frontend_angular_extract_i18n_builder"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L82",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_architect_test",
+      "target": "frontend_angular_test_builder"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/angular.json",
+      "source_location": "L83",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_angular_architect_test",
+      "target": "frontend_angular_test_options"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L13",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_package_json",
+      "target": "frontend_package_dependencies"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L28",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_package_json",
+      "target": "frontend_package_devdependencies"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_package_json",
+      "target": "frontend_package_name"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L12",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_package_json",
+      "target": "frontend_package_private"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_package_json",
+      "target": "frontend_package_scripts"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_package_json",
+      "target": "frontend_package_version"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L7",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_package_scripts",
+      "target": "frontend_package_scripts_build"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_package_scripts",
+      "target": "frontend_package_scripts_ng"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L10",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_package_scripts",
+      "target": "frontend_package_scripts_serve_ssr_frontend"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L6",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_package_scripts",
+      "target": "frontend_package_scripts_start"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L9",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_package_scripts",
+      "target": "frontend_package_scripts_test"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L8",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_package_scripts",
+      "target": "frontend_package_scripts_watch"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L14",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_package_dependencies",
+      "target": "frontend_package_dependencies_angular_common"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L15",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_package_dependencies",
+      "target": "frontend_package_dependencies_angular_compiler"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L16",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_package_dependencies",
+      "target": "frontend_package_dependencies_angular_core"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L17",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_package_dependencies",
+      "target": "frontend_package_dependencies_angular_forms"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L18",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_package_dependencies",
+      "target": "frontend_package_dependencies_angular_platform_browser"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L19",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_package_dependencies",
+      "target": "frontend_package_dependencies_angular_platform_browser_dynamic"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L20",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_package_dependencies",
+      "target": "frontend_package_dependencies_angular_platform_server"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L21",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_package_dependencies",
+      "target": "frontend_package_dependencies_angular_router"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L22",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_package_dependencies",
+      "target": "frontend_package_dependencies_angular_ssr"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L23",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_package_dependencies",
+      "target": "frontend_package_dependencies_express"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L24",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_package_dependencies",
+      "target": "frontend_package_dependencies_rxjs"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L25",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_package_dependencies",
+      "target": "frontend_package_dependencies_tslib"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L26",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_package_dependencies",
+      "target": "frontend_package_dependencies_zone_js"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L30",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_package_devdependencies",
+      "target": "frontend_package_devdependencies_angular_cli"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L31",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_package_devdependencies",
+      "target": "frontend_package_devdependencies_angular_compiler_cli"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L29",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_package_devdependencies",
+      "target": "frontend_package_devdependencies_angular_devkit_build_angular"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L35",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_package_devdependencies",
+      "target": "frontend_package_devdependencies_jasmine_core"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L36",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_package_devdependencies",
+      "target": "frontend_package_devdependencies_karma"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L37",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_package_devdependencies",
+      "target": "frontend_package_devdependencies_karma_chrome_launcher"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L38",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_package_devdependencies",
+      "target": "frontend_package_devdependencies_karma_coverage"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L39",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_package_devdependencies",
+      "target": "frontend_package_devdependencies_karma_jasmine"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L40",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_package_devdependencies",
+      "target": "frontend_package_devdependencies_karma_jasmine_html_reporter"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L32",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_package_devdependencies",
+      "target": "frontend_package_devdependencies_types_express"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L33",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_package_devdependencies",
+      "target": "frontend_package_devdependencies_types_jasmine"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L34",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_package_devdependencies",
+      "target": "frontend_package_devdependencies_types_node"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/package.json",
+      "source_location": "L41",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_package_devdependencies",
+      "target": "frontend_package_devdependencies_typescript"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/.vscode/extensions.json",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_vscode_extensions_json",
+      "target": "vscode_extensions_recommendations"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/.vscode/launch.json",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_vscode_launch_json",
+      "target": "vscode_launch_configurations"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/.vscode/launch.json",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_vscode_launch_json",
+      "target": "vscode_launch_version"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/.vscode/tasks.json",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_vscode_tasks_json",
+      "target": "vscode_tasks_tasks"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/.vscode/tasks.json",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_vscode_tasks_json",
+      "target": "vscode_tasks_version"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/main.server.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_main_server_ts",
+      "target": "app_app_component_appcomponent"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/main.server.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_main_server_ts",
+      "target": "app_app_config_server_config"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/main.server.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_main_server_ts",
+      "target": "frontend_src_app_app_component_ts"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/main.server.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_main_server_ts",
+      "target": "frontend_src_app_app_config_server_ts"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/main.server.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_main_server_ts",
+      "target": "src_main_server_bootstrap"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/main.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_main_ts",
+      "target": "app_app_component_appcomponent"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/main.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_main_ts",
+      "target": "app_app_config_appconfig"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/main.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_main_ts",
+      "target": "frontend_src_app_app_component_ts"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/main.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_main_ts",
+      "target": "frontend_src_app_app_config_ts"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/server.ts",
+      "source_location": "L15",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_server_ts",
+      "target": "src_server_angularapp"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/server.ts",
+      "source_location": "L14",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_server_ts",
+      "target": "src_server_app"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/server.ts",
+      "source_location": "L12",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_server_ts",
+      "target": "src_server_browserdistfolder"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/server.ts",
+      "source_location": "L66",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_server_ts",
+      "target": "src_server_reqhandler"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/server.ts",
+      "source_location": "L11",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_server_ts",
+      "target": "src_server_serverdistfolder"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.component.spec.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_app_app_component_spec_ts",
+      "target": "app_app_component_appcomponent"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.component.spec.ts",
+      "source_location": "L26",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_app_app_component_spec_ts",
+      "target": "app_app_component_spec_compiled"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.component.spec.ts",
+      "source_location": "L24",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_app_app_component_spec_ts",
+      "target": "app_app_component_spec_fixture"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.component.spec.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_app_app_component_spec_ts",
+      "target": "frontend_src_app_app_component_ts"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L10",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_app_app_component_ts",
+      "target": "app_app_component_appcomponent"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L55",
+      "weight": 1.0,
+      "source": "frontend_src_app_app_component_ts",
+      "target": "app_app_component_entries",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L53",
+      "weight": 1.0,
+      "source": "frontend_src_app_app_component_ts",
+      "target": "app_app_component_query",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L69",
+      "weight": 1.0,
+      "source": "frontend_src_app_app_component_ts",
+      "target": "app_app_component_res",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_app_app_component_ts",
+      "target": "app_extractor_component_extractorcomponent"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_app_app_component_ts",
+      "target": "frontend_src_app_extractor_component_ts"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L211",
+      "weight": 1.0,
+      "source": "app_app_component_appcomponent",
+      "target": "app_app_component_appcomponent_copytoclipboard",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L201",
+      "weight": 1.0,
+      "source": "app_app_component_appcomponent",
+      "target": "app_app_component_appcomponent_downloadjson",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L109",
+      "weight": 1.0,
+      "source": "app_app_component_appcomponent",
+      "target": "app_app_component_appcomponent_extract",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L218",
+      "weight": 1.0,
+      "source": "app_app_component_appcomponent",
+      "target": "app_app_component_appcomponent_formatbytes",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L227",
+      "weight": 1.0,
+      "source": "app_app_component_appcomponent",
+      "target": "app_app_component_appcomponent_formatmetadatavalue",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L254",
+      "weight": 1.0,
+      "source": "app_app_component_appcomponent",
+      "target": "app_app_component_appcomponent_getduplicatecount",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L259",
+      "weight": 1.0,
+      "source": "app_app_component_appcomponent",
+      "target": "app_app_component_appcomponent_getduplicateentries",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L264",
+      "weight": 1.0,
+      "source": "app_app_component_appcomponent",
+      "target": "app_app_component_appcomponent_getduplicatefieldssummaryentries",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L239",
+      "weight": 1.0,
+      "source": "app_app_component_appcomponent",
+      "target": "app_app_component_appcomponent_getmetadataentries",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L249",
+      "weight": 1.0,
+      "source": "app_app_component_appcomponent",
+      "target": "app_app_component_appcomponent_getpageclassesentries",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L80",
+      "weight": 1.0,
+      "source": "app_app_component_appcomponent",
+      "target": "app_app_component_appcomponent_ondragleave",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L74",
+      "weight": 1.0,
+      "source": "app_app_component_appcomponent",
+      "target": "app_app_component_appcomponent_ondragover",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L86",
+      "weight": 1.0,
+      "source": "app_app_component_appcomponent",
+      "target": "app_app_component_appcomponent_ondrop",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L101",
+      "weight": 1.0,
+      "source": "app_app_component_appcomponent",
+      "target": "app_app_component_appcomponent_onfileselected",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L160",
+      "weight": 1.0,
+      "source": "app_app_component_appcomponent",
+      "target": "app_app_component_appcomponent_reset",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L143",
+      "weight": 1.0,
+      "source": "app_app_component_appcomponent",
+      "target": "app_app_component_appcomponent_startloadingmessages",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L152",
+      "weight": 1.0,
+      "source": "app_app_component_appcomponent",
+      "target": "app_app_component_appcomponent_stoploadingmessages",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L181",
+      "weight": 1.0,
+      "source": "app_app_component_appcomponent",
+      "target": "app_app_component_appcomponent_toggleall",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L171",
+      "weight": 1.0,
+      "source": "app_app_component_appcomponent",
+      "target": "app_app_component_appcomponent_togglesection",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L192",
+      "weight": 1.0,
+      "source": "app_app_component_appcomponent",
+      "target": "app_app_component_appcomponent_toggleverificationsection",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L261",
+      "weight": 1.0,
+      "source": "app_app_component_appcomponent_getduplicateentries",
+      "target": "app_app_component_entries",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L266",
+      "weight": 1.0,
+      "source": "app_app_component_appcomponent_getduplicatefieldssummaryentries",
+      "target": "app_app_component_entries",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L241",
+      "weight": 1.0,
+      "source": "app_app_component_appcomponent_getmetadataentries",
+      "target": "app_app_component_entries",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L251",
+      "weight": 1.0,
+      "source": "app_app_component_appcomponent_getpageclassesentries",
+      "target": "app_app_component_entries",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.component.ts",
+      "source_location": "L116",
+      "weight": 1.0,
+      "source": "app_app_component_appcomponent_extract",
+      "target": "app_app_component_appcomponent_startloadingmessages",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.config.server.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_app_app_config_server_ts",
+      "target": "app_app_config_appconfig"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.config.server.ts",
+      "source_location": "L14",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_app_app_config_server_ts",
+      "target": "app_app_config_server_config"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.config.server.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_app_app_config_server_ts",
+      "target": "app_app_config_server_serverconfig"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.config.server.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_app_app_config_server_ts",
+      "target": "app_app_routes_server_serverroutes"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.config.server.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_app_app_config_server_ts",
+      "target": "frontend_src_app_app_config_ts"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.config.server.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_app_app_config_server_ts",
+      "target": "frontend_src_app_app_routes_server_ts"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.config.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_app_app_config_ts",
+      "target": "app_app_config_appconfig"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/app.routes.server.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_app_app_routes_server_ts",
+      "target": "app_app_routes_server_serverroutes"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/extractor.component.ts",
+      "source_location": "L1020",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_src_app_extractor_component_ts",
+      "target": "app_extractor_component_extractorcomponent"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/extractor.component.ts",
+      "source_location": "L1033",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_extractor_component_extractorcomponent",
+      "target": "app_extractor_component_extractorcomponent_constructor"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/extractor.component.ts",
+      "source_location": "L1165",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_extractor_component_extractorcomponent",
+      "target": "app_extractor_component_extractorcomponent_copyjson"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/extractor.component.ts",
+      "source_location": "L1115",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_extractor_component_extractorcomponent",
+      "target": "app_extractor_component_extractorcomponent_finalrecord"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/extractor.component.ts",
+      "source_location": "L1156",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_extractor_component_extractorcomponent",
+      "target": "app_extractor_component_extractorcomponent_formatbytes"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/extractor.component.ts",
+      "source_location": "L1142",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_extractor_component_extractorcomponent",
+      "target": "app_extractor_component_extractorcomponent_getbullets"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/extractor.component.ts",
+      "source_location": "L1133",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_extractor_component_extractorcomponent",
+      "target": "app_extractor_component_extractorcomponent_getfields"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/extractor.component.ts",
+      "source_location": "L1151",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_extractor_component_extractorcomponent",
+      "target": "app_extractor_component_extractorcomponent_getnotes"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/extractor.component.ts",
+      "source_location": "L1137",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_extractor_component_extractorcomponent",
+      "target": "app_extractor_component_extractorcomponent_hasbullets"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/extractor.component.ts",
+      "source_location": "L1128",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_extractor_component_extractorcomponent",
+      "target": "app_extractor_component_extractorcomponent_hasfields"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/extractor.component.ts",
+      "source_location": "L1146",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_extractor_component_extractorcomponent",
+      "target": "app_extractor_component_extractorcomponent_hasnotes"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/extractor.component.ts",
+      "source_location": "L1040",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_extractor_component_extractorcomponent",
+      "target": "app_extractor_component_extractorcomponent_ondragleave"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/extractor.component.ts",
+      "source_location": "L1035",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_extractor_component_extractorcomponent",
+      "target": "app_extractor_component_extractorcomponent_ondragover"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/extractor.component.ts",
+      "source_location": "L1045",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_extractor_component_extractorcomponent",
+      "target": "app_extractor_component_extractorcomponent_ondrop"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/extractor.component.ts",
+      "source_location": "L1060",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_extractor_component_extractorcomponent",
+      "target": "app_extractor_component_extractorcomponent_onfileselected"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/extractor.component.ts",
+      "source_location": "L1123",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_extractor_component_extractorcomponent",
+      "target": "app_extractor_component_extractorcomponent_rawjson"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/extractor.component.ts",
+      "source_location": "L1111",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_extractor_component_extractorcomponent",
+      "target": "app_extractor_component_extractorcomponent_setactivetab"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/extractor.component.ts",
+      "source_location": "L1068",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_extractor_component_extractorcomponent",
+      "target": "app_extractor_component_extractorcomponent_uploadfile"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/extractor.component.ts",
+      "source_location": "L1119",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_extractor_component_extractorcomponent",
+      "target": "app_extractor_component_extractorcomponent_verification"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/extractor.component.ts",
+      "source_location": "L1053",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_extractor_component_extractorcomponent_ondrop",
+      "target": "app_extractor_component_extractorcomponent_uploadfile"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/src/app/extractor.component.ts",
+      "source_location": "L1064",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "app_extractor_component_extractorcomponent_onfileselected",
+      "target": "app_extractor_component_extractorcomponent_uploadfile"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/README.md",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_readme_md",
+      "target": "frontend_readme_frontend"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/README.md",
+      "source_location": "L57",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_readme_frontend",
+      "target": "frontend_readme_additional_resources"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/README.md",
+      "source_location": "L29",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_readme_frontend",
+      "target": "frontend_readme_building"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/README.md",
+      "source_location": "L15",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_readme_frontend",
+      "target": "frontend_readme_code_scaffolding"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/README.md",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_readme_frontend",
+      "target": "frontend_readme_development_server"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/README.md",
+      "source_location": "L47",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_readme_frontend",
+      "target": "frontend_readme_running_end_to_end_tests"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/README.md",
+      "source_location": "L39",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_readme_frontend",
+      "target": "frontend_readme_running_unit_tests"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/README.md",
+      "source_location": "L9",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_readme_development_server",
+      "target": "frontend_readme_codeblock_1"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/README.md",
+      "source_location": "L19",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_readme_code_scaffolding",
+      "target": "frontend_readme_codeblock_2"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/README.md",
+      "source_location": "L25",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_readme_code_scaffolding",
+      "target": "frontend_readme_codeblock_3"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/README.md",
+      "source_location": "L33",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_readme_building",
+      "target": "frontend_readme_codeblock_4"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/README.md",
+      "source_location": "L43",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_readme_running_unit_tests",
+      "target": "frontend_readme_codeblock_5"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "frontend/README.md",
+      "source_location": "L51",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "frontend_readme_running_end_to_end_tests",
+      "target": "frontend_readme_codeblock_6"
+    }
+  ],
+  "hyperedges": []
+}
