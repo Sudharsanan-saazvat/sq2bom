@@ -18,7 +18,7 @@ public class BomPattern {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
- 
+
     @ManyToOne
     @JoinColumn(name = "unit_family_id", nullable = false)
     private UnitFamily unitFamily;

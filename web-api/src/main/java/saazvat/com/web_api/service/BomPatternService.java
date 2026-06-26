@@ -62,7 +62,7 @@ public class BomPatternService {
 
     // ✅ Update
     public BomPatternDto.Response update(UUID id, BomPatternDto.Request request) {
- 
+
         BomPattern entity = repository.findByIdAndIsDeletedFalse(id)
                 .orElseThrow(() -> new RuntimeException("BOM Pattern not found with id: " + id));
         UnitFamily unitFamily = unitFamilyRepository.findById(request.getUnitFamilyId())
