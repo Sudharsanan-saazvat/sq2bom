@@ -18,12 +18,14 @@ public class BomPattern {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
+ 
+    @ManyToOne
+    @JoinColumn(name = "unit_family_id", nullable = false)
+    private UnitFamily unitFamily;
 
-    @Column(name = "unit_family_id", nullable = false)
-    private UUID unitFamilyId;
-
-    @Column(name = "misys_part_set_id", nullable = false)
-    private UUID misysPartSetId;
+    @ManyToOne
+    @JoinColumn(name = "bom_config_id", nullable = false)
+    private BomConfig bomConfig;
 
     @Column(name = "is_active")
     @Builder.Default

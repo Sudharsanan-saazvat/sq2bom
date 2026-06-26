@@ -1,8 +1,13 @@
 package saazvat.com.web_api.service;
 
 import saazvat.com.web_api.dto.BomPatternDto;
+import saazvat.com.web_api.model.BomConfig;
 import saazvat.com.web_api.model.BomPattern;
+import saazvat.com.web_api.model.UnitFamily;
+import saazvat.com.web_api.repository.BomConfigRepository;
 import saazvat.com.web_api.repository.BomPatternRepository;
+import saazvat.com.web_api.repository.UnitFamilyRepository;
+
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -13,17 +18,25 @@ import java.util.UUID;
 public class BomPatternService {
 
     private final BomPatternRepository repository;
+    private final UnitFamilyRepository unitFamilyRepository;
+    private final BomConfigRepository bomConfigRepository;
 
-    public BomPatternService(BomPatternRepository repository) {
+    public BomPatternService(BomPatternRepository repository, UnitFamilyRepository unitFamilyRepository, BomConfigRepository bomConfigRepository) {
         this.repository = repository;
+        this.unitFamilyRepository = unitFamilyRepository;
+        this.bomConfigRepository = bomConfigRepository;
     }
 
     // ✅ Create
     public BomPatternDto.Response create(BomPatternDto.Request request) {
+        UnitFamily unitFamily = unitFamilyRepository.findById(request.getUnitFamilyId())
+                .orElseThrow(() -> new RuntimeException("Unit Family not found with id: " + request.getUnitFamilyId()));    
 
+        BomConfig bomConfig = bomConfigRepository.findById(request.getBomConfigId())
+                .orElseThrow(() -> new RuntimeException("BOM Config not found with id: " + request.getBomConfigId()));  
         BomPattern entity = BomPattern.builder()
-                .unitFamilyId(request.getUnitFamilyId())
-                .misysPartSetId(request.getMisysPartSetId())
+                .unitFamily(unitFamily)
+                .bomConfig(bomConfig)
                 .createdBy(request.getRequestedBy())
                 .build();
 
@@ -49,12 +62,15 @@ public class BomPatternService {
 
     // ✅ Update
     public BomPatternDto.Response update(UUID id, BomPatternDto.Request request) {
-
+ 
         BomPattern entity = repository.findByIdAndIsDeletedFalse(id)
                 .orElseThrow(() -> new RuntimeException("BOM Pattern not found with id: " + id));
-
-        entity.setUnitFamilyId(request.getUnitFamilyId());
-        entity.setMisysPartSetId(request.getMisysPartSetId());
+        UnitFamily unitFamily = unitFamilyRepository.findById(request.getUnitFamilyId())
+                .orElseThrow(() -> new RuntimeException("Unit Family not found with id: " + request.getUnitFamilyId()));
+        BomConfig bomConfig = bomConfigRepository.findById(request.getBomConfigId())
+                .orElseThrow(() -> new RuntimeException("BOM Config not found with id: " + request.getBomConfigId()));
+        entity.setUnitFamily(unitFamily);
+        entity.setBomConfig(bomConfig);
         entity.setModifiedBy(request.getRequestedBy());
 
         return mapToDTO(repository.save(entity));
@@ -76,8 +92,8 @@ public class BomPatternService {
     private BomPatternDto.Response mapToDTO(BomPattern entity) {
         return BomPatternDto.Response.builder()
                 .id(entity.getId())
-                .unitFamilyId(entity.getUnitFamilyId())
-                .misysPartSetId(entity.getMisysPartSetId())
+                .unitFamilyId(entity.getUnitFamily() != null ? entity.getUnitFamily().getId() : null)
+                .bomConfigId(entity.getBomConfig() != null ? entity.getBomConfig().getId() : null)
                 .isActive(entity.isActive())
                 .isDeleted(entity.isDeleted())
                 .createdBy(entity.getCreatedBy())

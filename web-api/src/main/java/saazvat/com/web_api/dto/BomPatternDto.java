@@ -11,7 +11,7 @@ public class BomPatternDto {
     @Builder
     public static class Request {
         private UUID unitFamilyId;
-        private UUID misysPartSetId;
+        private UUID bomConfigId;
         private String requestedBy;
     }
 
@@ -22,7 +22,7 @@ public class BomPatternDto {
     public static class Response {
         private UUID id;
         private UUID unitFamilyId;
-        private UUID misysPartSetId;
+        private UUID bomConfigId;
         private boolean isActive;
         private boolean isDeleted;
         private String createdBy;

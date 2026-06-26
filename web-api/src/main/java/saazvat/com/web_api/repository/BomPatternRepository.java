@@ -15,5 +15,5 @@ public interface BomPatternRepository extends JpaRepository<BomPattern, UUID> {
 
     List<BomPattern> findByUnitFamilyIdAndIsDeletedFalse(UUID unitFamilyId);
 
-    List<BomPattern> findByMisysPartSetIdAndIsDeletedFalse(UUID misysPartSetId);
+    List<BomPattern> findByBomConfigIdAndIsDeletedFalse(UUID bomConfigId);
 }

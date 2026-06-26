@@ -7,7 +7,7 @@ import java.util.UUID;
 import saazvat.com.web_api.enums.Uom;
 
 @Entity
-@Table(name = "misys_part_set")
+@Table(name = "bom_configs")
 @Getter
 @Setter
 @NoArgsConstructor
