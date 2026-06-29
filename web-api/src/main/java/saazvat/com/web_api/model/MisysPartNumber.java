@@ -22,6 +22,9 @@ public class MisysPartNumber {
     @Column(nullable = false)
     private String name;
 
+    @Column(name = "part_number", nullable = false, unique = true)
+    private String partNumber;
+
     private String description;
 
     @Column(name = "is_active")
