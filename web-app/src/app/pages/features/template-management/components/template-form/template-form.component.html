@@ -1,0 +1,110 @@
+<div class="flex gap-4 h-[calc(100vh-7rem)]">
+  <!-- Left: Template List panel (Image 3/4) -->
+  <div class="w-72 shrink-0 hidden lg:block">
+    <app-template-list />
+  </div>
+
+  <!-- Right: Template Details + Tabs -->
+  <div class="flex-1 flex flex-col min-w-0 gap-4">
+    <!-- Header -->
+    <div class="bg-white rounded-lg border border-slate-200 p-5">
+      <div class="flex items-start justify-between gap-3 flex-wrap">
+        <div class="flex items-center gap-2">
+          <h2 class="text-lg font-semibold text-slate-800">Template Details</h2>
+          <span class="px-2 py-0.5 rounded-full text-[11px] font-medium"
+                [class.bg-green-100]="template().status === 'ACTIVE'"
+                [class.text-green-600]="template().status === 'ACTIVE'"
+                [class.bg-slate-100]="template().status !== 'ACTIVE'"
+                [class.text-slate-500]="template().status !== 'ACTIVE'">
+            {{ template().status }}
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button type="button" class="border border-slate-200 text-slate-600 text-sm font-medium rounded-md px-4 py-1.5 hover:bg-slate-50" (click)="cancel()">
+            Cancel
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
+        <div class="md:col-span-1">
+          <label class="text-xs font-medium text-slate-500">Template Name *</label>
+          <input type="text" class="mt-1 w-full text-sm border border-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
+                 [ngModel]="template().name" (ngModelChange)="updateField('name', $event)" placeholder="New Service Agreement" />
+        </div>
+        <div class="md:col-span-2">
+          <label class="text-xs font-medium text-slate-500">Description</label>
+          <input type="text" class="mt-1 w-full text-sm border border-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
+                 [ngModel]="template().description" (ngModelChange)="updateField('description', $event)"
+                 placeholder="Upload your PDF to begin configuration..." />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4 items-end">
+        <div>
+          <label class="text-xs font-medium text-slate-500">Document Type *</label>
+          <select class="mt-1 w-full text-sm border border-slate-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
+                  [ngModel]="template().documentType" (ngModelChange)="updateField('documentType', $event)">
+            @for (dt of documentTypes; track dt) {
+              <option [value]="dt">{{ dt }}</option>
+            }
+          </select>
+        </div>
+        <div>
+          <label class="text-xs font-medium text-slate-500">Version</label>
+          <input type="number" class="mt-1 w-full text-sm border border-slate-200 rounded-md px-3 py-2 bg-slate-50 focus:outline-none"
+                 [ngModel]="template().version" (ngModelChange)="updateField('version', $event)" />
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="text-xs font-medium text-slate-500">Default Template</span>
+          <button type="button"
+                  class="w-10 h-5 rounded-full relative transition-colors cursor-pointer"
+                  [class.bg-blue-600]="template().isDefault"
+                  [class.bg-slate-200]="!template().isDefault"
+                  (click)="updateField('isDefault', !template().isDefault)">
+            <span class="absolute top-0.5 w-4 h-4 bg-white rounded-full transition-all shadow-sm"
+                  [style.left.px]="template().isDefault ? 22 : 1"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="bg-white rounded-lg border border-slate-200 px-5 pt-3 flex items-center gap-6">
+      <button type="button" class="text-sm pb-3 border-b-2 transition-colors"
+              [class.border-blue-600]="activeTab() === 'pdf'" [class.text-blue-600]="activeTab() === 'pdf'"
+              [class.border-transparent]="activeTab() !== 'pdf'" [class.text-slate-400]="activeTab() !== 'pdf'"
+              (click)="setTab('pdf')">
+        PDF Preview &amp; Field Selection
+      </button>
+      <button type="button" class="text-sm pb-3 border-b-2 transition-colors"
+              [class.border-blue-600]="activeTab() === 'fields'" [class.text-blue-600]="activeTab() === 'fields'"
+              [class.border-transparent]="activeTab() !== 'fields'" [class.text-slate-400]="activeTab() !== 'fields'"
+              (click)="setTab('fields')">
+        Field Configuration
+      </button>
+      <button type="button" class="text-sm pb-3 border-b-2 transition-colors"
+              [class.border-blue-600]="activeTab() === 'review'" [class.text-blue-600]="activeTab() === 'review'"
+              [class.border-transparent]="activeTab() !== 'review'" [class.text-slate-400]="activeTab() !== 'review'"
+              (click)="setTab('review')">
+        Review &amp; Save
+      </button>
+    </div>
+
+    <!-- Tab content -->
+    <div class="flex-1 min-h-0">
+      @switch (activeTab()) {
+        @case ('pdf') {
+          <app-pdf-field-selection [template]="template()" (templateChange)="onTemplateChange($event)" />
+        }
+        @case ('fields') {
+          <app-field-configuration [template]="template()" (templateChange)="onTemplateChange($event)" />
+        }
+        @case ('review') {
+          <app-review-save [template]="template()" (save)="saveTemplate()" (back)="setTab('pdf')" />
+        }
+      }
+    </div>
+  </div>
+</div>
