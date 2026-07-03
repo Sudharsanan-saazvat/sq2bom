@@ -54,3 +54,18 @@ export interface DocTemplate {
   updatedAt:     string;
   fields:        TemplateField[];
 }
+
+
+// ADD these optional fields to your TemplateField interface in template.model.ts
+// These store scroll-stable pixel positions so boxes never drift on scroll.
+
+// In your existing TemplateField interface, add:
+export interface TemplateField {
+  // ... your existing fields ...
+
+  // Scroll-stable px from .pdf-host top-left (set at draw time, used for rendering)
+  pxLeft?:   number;
+  pxTop?:    number;
+  pxWidth?:  number;
+  pxHeight?: number;
+}
