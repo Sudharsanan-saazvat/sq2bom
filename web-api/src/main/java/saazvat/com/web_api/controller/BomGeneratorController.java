@@ -9,7 +9,7 @@ import saazvat.com.web_api.service.MisysPartGenerationEngine;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/v1/bom-generator")
+@RequestMapping("/api/bom-generator")
 @RequiredArgsConstructor
 @CrossOrigin(origins = "*")
 public class BomGeneratorController {

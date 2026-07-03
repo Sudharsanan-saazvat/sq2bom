@@ -12,6 +12,7 @@ public class BomPatternDto {
     public static class Request {
         private UUID unitFamilyId;
         private UUID bomConfigId;
+        private UUID misysPartNumberId;
         private String requestedBy;
     }
 
@@ -23,6 +24,7 @@ public class BomPatternDto {
         private UUID id;
         private UUID unitFamilyId;
         private UUID bomConfigId;
+        private UUID misysPartNumberId;
         private boolean isActive;
         private boolean isDeleted;
         private String createdBy;
@@ -31,5 +33,6 @@ public class BomPatternDto {
         private String createdOn;
         private String modifiedOn;
         private String deletedOn;
+      
     }
 }

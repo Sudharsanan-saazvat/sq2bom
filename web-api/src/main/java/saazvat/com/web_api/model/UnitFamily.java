@@ -21,16 +21,16 @@ public class UnitFamily {
     private UUID id;
 
     @Column(name = "model_id", nullable = false)
-    private UUID modelId;
+    private Model model;
 
     @Column(name = "size_id", nullable = false)
-    private UUID sizeId;
+    private Size size;
 
     @Enumerated(EnumType.STRING)
     private Refrigerant refrigerant;
 
     @Column(name = "power_supply_id", nullable = false)
-    private UUID powerSupplyId;
+    private PowerSupply powerSupply;
 
     @Column(name = "is_active")
     @Builder.Default
