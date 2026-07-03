@@ -20,16 +20,19 @@ public class UnitFamily {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    @Column(name = "model_id", nullable = false)
+    @ManyToOne
+    @JoinColumn(name = "model_id", nullable = false)
     private Model model;
 
-    @Column(name = "size_id", nullable = false)
+    @ManyToOne
+    @JoinColumn(name = "size_id", nullable = false)
     private Size size;
 
     @Enumerated(EnumType.STRING)
     private Refrigerant refrigerant;
 
-    @Column(name = "power_supply_id", nullable = false)
+    @ManyToOne
+    @JoinColumn(name = "power_supply_id", nullable = false)
     private PowerSupply powerSupply;
 
     @Column(name = "is_active")
