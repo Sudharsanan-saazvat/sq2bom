@@ -1,0 +1,255 @@
+{
+  "fields": {
+    "Chilled Water Options": {
+      "type": "string",
+      "required": false,
+      "aliases": [
+        "Chilled Water Options"
+      ]
+    },
+    "Coil Coatings": {
+      "type": "string",
+      "required": false,
+      "aliases": [
+        "Coil Coatings"
+      ]
+    },
+    "Condensate Management Options": {
+      "type": "string",
+      "required": false,
+      "aliases": [
+        "Condensate Management Options"
+      ]
+    },
+    "Control Sequence": {
+      "type": "string",
+      "required": false,
+      "aliases": [
+        "Control Sequence"
+      ]
+    },
+    "Control Valve": {
+      "type": "string",
+      "required": false,
+      "aliases": [
+        "Control Valve",
+        "Valve Type"
+      ]
+    },
+    "Cooling Capacity": {
+      "type": "string",
+      "required": false,
+      "aliases": [
+        "Cooling Capacity",
+        "Capacity"
+      ]
+    },
+    "Cooling Capacity Control": {
+      "type": "string",
+      "required": false,
+      "aliases": [
+        "Cooling Capacity Control",
+        "Capacity Control"
+      ]
+    },
+    "Cooling Coil Data": {
+      "type": "string",
+      "required": false,
+      "aliases": [
+        "Cooling Coil Data"
+      ]
+    },
+    "Cooling Configuration": {
+      "type": "string",
+      "required": false,
+      "aliases": [
+        "Cooling Configuration",
+        "Configuration"
+      ]
+    },
+    "Date": {
+      "type": "string",
+      "required": false,
+      "aliases": [
+        "Date",
+        "Quote Date"
+      ]
+    },
+    "Dimensions": {
+      "type": "string",
+      "required": false,
+      "aliases": [
+        "Dimensions",
+        "Unit Dimensions"
+      ]
+    },
+    "ESP / TSP": {
+      "type": "string",
+      "required": false,
+      "aliases": [
+        "ESP / TSP",
+        "Static Pressure"
+      ]
+    },
+    "EWT / LWT": {
+      "type": "string",
+      "required": false,
+      "aliases": [
+        "EWT / LWT",
+        "Water Temperatures"
+      ]
+    },
+    "Equipment Detail": {
+      "type": "string",
+      "required": true,
+      "validation_regex": "^MC[A-Za-z0-9*\\-|]{10,}$",
+      "aliases": [
+        "Equipment Detail",
+        "Evap Model",
+        "Qty (1)",
+        "Evap Model",
+        "Model Number"
+      ]
+    },
+    "Fan Type": {
+      "type": "string",
+      "required": false,
+      "aliases": [
+        "Fan Type",
+        "Qty (1)",
+        "Fan Type"
+      ]
+    },
+    "Filter": {
+      "type": "string",
+      "required": false,
+      "aliases": [
+        "Filter",
+        "Filter Type",
+        "Air Filtration Data"
+      ]
+    },
+    "GPM @ Ft Hd": {
+      "type": "string",
+      "required": false,
+      "aliases": [
+        "GPM @ Ft Hd",
+        "Water Flow Rate"
+      ]
+    },
+    "Gross Capacity": {
+      "type": "string",
+      "required": false,
+      "aliases": [
+        "Gross Capacity",
+        "Gross Cooling Capacity"
+      ]
+    },
+    "Main Power": {
+      "type": "string",
+      "required": false,
+      "validation_regex": "^\\d{3}/\\d+/\\d+$",
+      "aliases": [
+        "Main Power",
+        "Unit Power",
+        "Power"
+      ]
+    },
+    "Model Family": {
+      "type": "string",
+      "required": true,
+      "aliases": [
+        "Model Family",
+        "Family"
+      ]
+    },
+    "Motor kW / FLA": {
+      "type": "string",
+      "required": false,
+      "aliases": [
+        "Motor kW / FLA",
+        "Fan Motor FLA"
+      ]
+    },
+    "Net Capacity": {
+      "type": "string",
+      "required": false,
+      "aliases": [
+        "Net Capacity",
+        "Net Cooling Capacity"
+      ]
+    },
+    "Power Options": {
+      "type": "string",
+      "required": false,
+      "aliases": [
+        "Power Options"
+      ]
+    },
+    "Project": {
+      "type": "string",
+      "required": false,
+      "aliases": [
+        "Project",
+        "Project Name"
+      ]
+    },
+    "Rep": {
+      "type": "string",
+      "required": false,
+      "aliases": [
+        "Rep",
+        "Representative"
+      ]
+    },
+    "Select Standard Design Features": {
+      "type": "string",
+      "required": false,
+      "aliases": [
+        "Select Standard Design Features"
+      ]
+    },
+    "Tag": {
+      "type": "string",
+      "required": false,
+      "validation_regex": "^[A-Za-z0-9]+~?\\d*-\\d+-\\d+$",
+      "aliases": [
+        "Unit Tag",
+        "Tag",
+        "Item Tag"
+      ]
+    },
+    "Total Airflow Rate": {
+      "type": "string",
+      "required": false,
+      "aliases": [
+        "Total Airflow Rate",
+        "Airflow Rate",
+        "Airflow"
+      ]
+    },
+    "Unit Nameplate": {
+      "type": "string",
+      "required": false,
+      "aliases": [
+        "Unit Nameplate",
+        "Nameplate Data"
+      ]
+    },
+    "Unit Weight": {
+      "type": "string",
+      "required": false,
+      "aliases": [
+        "Unit Weight",
+        "Weight"
+      ]
+    },
+    "Control Type": {
+      "type": "string",
+      "required": false,
+      "aliases": [
+        "Control Type"
+      ]
+    }
+  }
+}
