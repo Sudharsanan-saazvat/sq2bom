@@ -1,0 +1,8 @@
+ngx-extended-pdf-viewer .page {
+  position: relative !important;
+}
+
+.cursor-crosshair {
+  cursor: crosshair;
+}
+
