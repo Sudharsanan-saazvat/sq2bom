@@ -1,0 +1,323 @@
+<!-- pdf-field-selection.component.html (FINAL FIX) -->
+<!--
+  KEY ARCHITECTURE:
+  
+  .scroll-container  (overflow-auto — THE only scrollable element)
+    └── .pdf-host  (position: relative, height: auto — grows with PDF)
+          ├── ngx-extended-pdf-viewer  (renders PDF pages)
+          ├── .draw-overlay  (absolute inset-0, captures mouse in draw mode)
+          ├── field-box divs (absolute, positioned with px from host top-left)
+          ├── draw-preview div (absolute, px from host top-left)
+          └── popup div (absolute, px from host top-left)
+
+  ALL overlays use `position: absolute; left: Npx; top: Npx` where N is
+  measured from the .pdf-host top-left corner INCLUDING scroll offset.
+  This makes them SCROLL-STABLE — they don't move when the user scrolls.
+-->
+<div class="flex gap-4 h-full">
+
+  <!-- ═══════════════════════════════════════════════════ CENTER PANEL ═══ -->
+  <div class="flex-1 bg-white rounded-lg border border-slate-200 flex flex-col min-w-0 overflow-hidden">
+
+    <!-- Upload state -->
+    @if (!fileUrl()) {
+      <div class="flex-1 flex items-center justify-center p-10">
+        <div class="w-full max-w-md border-2 border-dashed rounded-xl text-center py-16 px-6 transition-colors"
+             [class.border-blue-400]="isDragging()"
+             [class.bg-blue-50]="isDragging()"
+             [class.border-slate-200]="!isDragging()"
+             (dragover)="onDragOver($event)"
+             (dragleave)="onDragLeave()"
+             (drop)="onDrop($event)">
+          <div class="w-12 h-12 mx-auto rounded-full bg-blue-50 flex items-center justify-center mb-3">
+            <svg width="22" height="22" fill="none" stroke="#3b82f6" stroke-width="1.8" viewBox="0 0 24 24">
+              <path d="M12 16V4m0 0L8 8m4-4 4 4"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+            </svg>
+          </div>
+          <p class="text-sm font-semibold text-slate-700">Drag and drop your PDF here</p>
+          <p class="text-xs text-slate-400 mt-1">Sales Quote, Submittal Sheet, or any structured PDF</p>
+          <label class="inline-block mt-5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-lg px-5 py-2 cursor-pointer transition-colors">
+            Browse file
+            <input type="file" accept="application/pdf" class="hidden" (change)="onFileSelected($event)" />
+          </label>
+        </div>
+      </div>
+
+    } @else {
+
+      <!-- File info bar -->
+      <div class="flex items-center justify-between px-4 py-2 border-b border-slate-100 bg-slate-50/70 shrink-0 text-xs">
+        <div class="flex items-center gap-2 min-w-0">
+          <svg width="13" height="13" fill="none" stroke="#ef4444" stroke-width="1.8" viewBox="0 0 24 24">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14,2 14,8 20,8"/>
+          </svg>
+          <span class="text-slate-600 truncate max-w-xs">{{ template.fileName }}</span>
+          <span class="text-slate-300">•</span>
+          <span class="text-slate-400">{{ template.fileSizeLabel }}</span>
+          @if (extractorLoading()) {
+            <span class="flex items-center gap-1 text-amber-600 bg-amber-50 border border-amber-200 rounded-full px-2 py-0.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>Indexing text…
+            </span>
+          } @else if (extractorReady()) {
+            <span class="flex items-center gap-1 text-green-600 bg-green-50 border border-green-200 rounded-full px-2 py-0.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>Text ready
+            </span>
+          }
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <button type="button" class="text-blue-600 hover:text-blue-700 font-medium" (click)="addFieldManually()">+ Add field</button>
+          <button type="button" class="text-slate-400 hover:text-red-500" (click)="clearAllFields()">Clear all</button>
+        </div>
+      </div>
+
+      <!--
+        THE SCROLL CONTAINER — only this element scrolls.
+        pdf-host sits inside it and grows to full PDF height.
+      -->
+      <div #scrollContainer
+           class="flex-1 overflow-auto bg-slate-100">
+
+        <!--
+          .pdf-host — position: relative, the coordinate origin for ALL overlays.
+          height: auto so it grows as the PDF renders more pages.
+          All field boxes, draw preview, and popup use:
+            position: absolute; left: Npx; top: Npx
+          where N is measured from the TOP-LEFT of .pdf-host INCLUDING scroll.
+          This means they NEVER move when the user scrolls.
+        -->
+        <div #pdfHost
+             class="relative bg-white shadow-sm"
+             style="width: 92%; max-width: 960px; margin: 1rem auto; min-height: 400px;">
+
+          <!-- Layer 1: PDF viewer (pointer-events off in draw mode) -->
+          <div [style.pointer-events]="drawModeActive() ? 'none' : 'auto'">
+            <ngx-extended-pdf-viewer
+              [src]="fileUrl()!"
+              [showToolbar]="true"
+              [showSidebarButton]="false"
+              [showFindButton]="false"
+              [showPagingButtons]="true"
+              [showZoomButtons]="true"
+              [showPresentationModeButton]="false"
+              [showOpenFileButton]="false"
+              [showPrintButton]="false"
+              [showDownloadButton]="false"
+              [showSecondaryToolbarButton]="false"
+              [showRotateButton]="false"
+              [showHandToolButton]="false"
+              [showSpreadButton]="false"
+              [showPropertiesButton]="false"
+              [showBorders]="false"
+              [textLayer]="true"
+              [zoom]="'page-width'"
+              height="100%"
+              style="display:block; width:100%;"
+              (pdfLoaded)="onPdfLoaded($event)"
+              (pageChange)="onPageChange($event)">
+            </ngx-extended-pdf-viewer>
+          </div>
+
+          <!-- Layer 2: Draw capture overlay (covers entire host when drawing) -->
+          <div class="absolute inset-0"
+               [class.cursor-crosshair]="drawModeActive()"
+               [style.z-index]="drawModeActive() ? 10 : -1"
+               [style.pointer-events]="drawModeActive() ? 'all' : 'none'"
+               (mousedown)="startDraw($event)"
+               (mousemove)="moveDraw($event)"
+               (mouseup)="endDraw($event)"
+               (mouseleave)="onOverlayMouseLeave($event)">
+          </div>
+
+          <!-- Layer 3: Saved field boxes — SCROLL-STABLE px positioning -->
+          @for (f of template.fields; track f.id) {
+            @if (f.page === currentPage()) {
+              @let box = fieldPxBox(f);
+              <div class="absolute pointer-events-auto group"
+                   [style.left.px]="box.left"
+                   [style.top.px]="box.top"
+                   [style.width.px]="box.width"
+                   [style.height.px]="box.height"
+                   style="z-index: 20;"
+                   [style.border]="'2px solid ' + f.color"
+                   [style.backgroundColor]="f.color + '22'"
+                   [class.outline]="selectedField()?.id === f.id"
+                   [class.outline-2]="selectedField()?.id === f.id"
+                   [class.outline-offset-1]="selectedField()?.id === f.id"
+                   (click)="selectField(f)">
+
+                <!-- Label badge above the box -->
+                <span class="absolute text-[10px] text-white font-semibold px-1.5 py-0.5 rounded-t-sm leading-none whitespace-nowrap"
+                      style="top: -20px; left: 0;"
+                      [style.backgroundColor]="f.color">
+                  {{ f.order }}. {{ f.name }}
+                </span>
+
+                <!-- Remove button -->
+                <button type="button"
+                        class="absolute w-5 h-5 rounded-full bg-white border border-slate-200 shadow
+                               flex items-center justify-center text-[10px] text-slate-400
+                               opacity-0 group-hover:opacity-100 hover:text-red-500 hover:border-red-300 transition-all"
+                        style="top: -10px; right: -10px;"
+                        (click)="$event.stopPropagation(); removeField(f)">✕</button>
+              </div>
+            }
+          }
+
+          <!-- Layer 4: Live draw preview — SCROLL-STABLE px -->
+          @if (drawBox()) {
+            @let db = drawBox()!;
+            <div class="absolute pointer-events-none border-2 border-dashed border-blue-500 bg-blue-500/10 rounded-sm"
+                 style="z-index: 30;"
+                 [style.left.px]="db.left"
+                 [style.top.px]="db.top"
+                 [style.width.px]="db.width"
+                 [style.height.px]="db.height">
+            </div>
+          }
+
+          <!-- Extraction spinner -->
+          @if (extracting()) {
+            <div class="absolute inset-0 flex items-center justify-center pointer-events-none" style="z-index: 35;">
+              <div class="bg-white border border-slate-200 rounded-xl px-4 py-3 flex items-center gap-2.5 shadow-md">
+                <svg class="animate-spin" width="16" height="16" fill="none" stroke="#3b82f6" stroke-width="2" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10" stroke-opacity="0.2"/><path d="M12 2a10 10 0 0 1 10 10"/>
+                </svg>
+                <span class="text-xs text-slate-600 font-medium">Extracting text…</span>
+              </div>
+            </div>
+          }
+
+          <!-- Layer 5: Field name popup — SCROLL-STABLE px, appears below drawn box -->
+          @if (pendingBox()) {
+            @let pb = pendingBox()!;
+            <div class="absolute bg-white border border-slate-200 rounded-xl shadow-xl p-4 w-72"
+                 style="z-index: 40;"
+                 [style.left.px]="popupLeft(pb)"
+                 [style.top.px]="pb.top + pb.height + 8">
+
+              <div class="flex items-center gap-2 mb-3">
+                <span class="w-3 h-3 rounded-sm shrink-0" [style.backgroundColor]="nextColor()"></span>
+                <p class="text-xs font-semibold text-slate-700">Name this field</p>
+              </div>
+
+              <label class="text-[10px] font-medium text-slate-400 uppercase tracking-wide">Field name</label>
+              <input #nameInputEl
+                     type="text"
+                     class="mt-1 w-full text-sm border border-slate-200 rounded-lg px-2.5 py-1.5
+                            focus:outline-none focus:ring-2 focus:ring-blue-500/40"
+                     placeholder="e.g. Model Family"
+                     [value]="pendingName()"
+                     (input)="pendingName.set($any($event.target).value)"
+                     (keydown.enter)="confirmField()"
+                     (keydown.escape)="cancelField()" />
+
+              @if (pendingValue()) {
+                <div class="mt-2.5 rounded-lg bg-slate-50 border border-slate-100 px-2.5 py-2">
+                  <p class="text-[10px] font-medium text-slate-400 uppercase tracking-wide mb-0.5">Extracted value</p>
+                  <p class="text-xs text-slate-700 font-medium leading-snug">{{ pendingValue() }}</p>
+                </div>
+              } @else {
+                <div class="mt-2.5 rounded-lg bg-amber-50 border border-amber-100 px-2.5 py-2">
+                  <p class="text-xs text-amber-600">No text detected. Try drawing a larger box.</p>
+                </div>
+              }
+
+              <div class="flex gap-2 mt-3">
+                <button type="button"
+                        class="flex-1 text-xs bg-blue-600 hover:bg-blue-700 text-white rounded-lg py-1.5 font-semibold transition-colors"
+                        (click)="confirmField()">Save field</button>
+                <button type="button"
+                        class="text-xs text-slate-400 hover:text-slate-600 px-3 rounded-lg border border-slate-200 transition-colors"
+                        (click)="cancelField()">Cancel</button>
+              </div>
+            </div>
+          }
+
+        </div><!-- /.pdf-host -->
+      </div><!-- /.scroll-container -->
+
+      <!-- Bottom toolbar -->
+      <div class="flex items-center justify-between px-4 py-2.5 border-t border-slate-100 bg-white shrink-0">
+        <button type="button"
+                class="flex items-center gap-2 text-sm font-medium rounded-lg px-3.5 py-1.5 border transition-all select-none"
+                [class.bg-blue-600]="drawModeActive()"    [class.text-white]="drawModeActive()"
+                [class.border-blue-600]="drawModeActive()" [class.bg-white]="!drawModeActive()"
+                [class.text-slate-600]="!drawModeActive()" [class.border-slate-200]="!drawModeActive()"
+                [disabled]="!pageRendered()"
+                (click)="toggleDrawMode()">
+          <svg width="13" height="13" fill="none" [attr.stroke]="drawModeActive() ? '#fff' : '#64748b'" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="3"/>
+          </svg>
+          @if (!pageRendered()) { Loading PDF… }
+          @else if (drawModeActive()) { Drawing — drag to mark a field }
+          @else { Mark field on PDF }
+        </button>
+        <span class="text-xs text-slate-400">
+          {{ template.fields.length }} {{ template.fields.length === 1 ? 'field' : 'fields' }} on page {{ currentPage() }}
+        </span>
+      </div>
+    }
+  </div><!-- /center panel -->
+
+  <!-- RIGHT PANEL — field list -->
+  @if (fileUrl()) {
+    <div class="w-64 bg-white rounded-lg border border-slate-200 flex flex-col shrink-0">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-100 shrink-0">
+        <div class="flex items-center gap-2">
+          <span class="text-sm font-semibold text-slate-700">Fields</span>
+          <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-blue-600 text-white text-[10px] font-bold">
+            {{ template.fields.length }}
+          </span>
+        </div>
+        @if (template.fields.length > 0) {
+          <button type="button" class="text-xs text-slate-400 hover:text-red-500 transition-colors" (click)="clearAllFields()">Clear all</button>
+        }
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-3 space-y-1.5">
+        @for (f of template.fields; track f.id) {
+          <div class="group flex items-start gap-2.5 rounded-lg px-3 py-2.5 border cursor-pointer transition-all"
+               [class.border-blue-200]="selectedField()?.id === f.id"
+               [class.bg-blue-50]="selectedField()?.id === f.id"
+               [class.border-slate-100]="selectedField()?.id !== f.id"
+               (click)="selectField(f)">
+            <span class="mt-0.5 w-5 h-5 rounded-full shrink-0 flex items-center justify-center text-[10px] text-white font-bold"
+                  [style.backgroundColor]="f.color">{{ f.order }}</span>
+            <div class="min-w-0 flex-1">
+              <p class="text-xs font-semibold text-slate-700 truncate">{{ f.name }}</p>
+              @if (f.sampleValue) {
+                <p class="text-[10px] text-slate-400 truncate mt-0.5">{{ f.sampleValue }}</p>
+              } @else {
+                <p class="text-[10px] text-slate-300 mt-0.5 italic">No value extracted</p>
+              }
+            </div>
+            <button type="button"
+                    class="mt-0.5 opacity-0 group-hover:opacity-100 text-slate-300 hover:text-red-500 transition-all text-xs shrink-0"
+                    (click)="$event.stopPropagation(); removeField(f)" title="Remove">✕</button>
+          </div>
+        }
+        @if (template.fields.length === 0) {
+          <div class="text-center py-10 px-3">
+            <div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center mx-auto mb-2.5">
+              <svg width="16" height="16" fill="none" stroke="#94a3b8" stroke-width="1.6" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="3"/>
+              </svg>
+            </div>
+            <p class="text-xs text-slate-400 leading-relaxed">Click "Mark field on PDF" then drag over a value to capture it.</p>
+          </div>
+        }
+      </div>
+
+      <div class="p-3 border-t border-slate-100 shrink-0">
+        <button type="button"
+                class="w-full text-xs border border-dashed border-slate-200 text-slate-500
+                       hover:border-blue-400 hover:text-blue-600 rounded-lg py-2 transition-colors"
+                (click)="addFieldManually()">+ Add field without marking</button>
+      </div>
+    </div>
+  }
+
+</div>

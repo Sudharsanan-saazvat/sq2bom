@@ -1,0 +1,127 @@
+<!-- template-form.component.html — NO template list sidebar, full width -->
+<div class="flex flex-col h-full">
+
+  <!-- Header -->
+  <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-white shrink-0">
+    <div class="flex items-center gap-2">
+      <h2 class="text-base font-semibold text-slate-800">Template Details</h2>
+      <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-green-100 text-green-700 uppercase tracking-wide">
+        {{ template().status }}
+      </span>
+    </div>
+    <button type="button"
+            class="text-sm text-slate-500 hover:text-slate-700 transition-colors"
+            (click)="cancel()">Cancel</button>
+  </div>
+
+  <!-- Form fields row -->
+  <div class="px-6 pt-4 pb-3 bg-white border-b border-slate-100 shrink-0">
+    <div class="grid grid-cols-4 gap-4 items-end">
+
+      <!-- Template Name -->
+      <div>
+        <label class="text-xs font-medium text-slate-500">Template Name *</label>
+        <input type="text"
+               class="mt-1 w-full text-sm border border-slate-200 rounded-lg px-3 py-2
+                      focus:outline-none focus:ring-2 focus:ring-blue-500/30"
+               placeholder="e.g. Sales Quote Template"
+               [ngModel]="template().name"
+               (ngModelChange)="onNameChange($event)" />
+      </div>
+
+      <!-- Description -->
+      <div>
+        <label class="text-xs font-medium text-slate-500">Description</label>
+        <input type="text"
+               class="mt-1 w-full text-sm border border-slate-200 rounded-lg px-3 py-2
+                      focus:outline-none focus:ring-2 focus:ring-blue-500/30"
+               placeholder="Short description..."
+               [ngModel]="template().description"
+               (ngModelChange)="onDescriptionChange($event)" />
+      </div>
+
+      <!-- Document Type -->
+      <div>
+        <label class="text-xs font-medium text-slate-500">Document Type *</label>
+        <select class="mt-1 w-full text-sm border border-slate-200 rounded-lg px-3 py-2
+                       focus:outline-none focus:ring-2 focus:ring-blue-500/30 bg-white"
+                [ngModel]="template().documentType"
+                (ngModelChange)="onDocTypeChange($event)">
+          @for (dt of documentTypes; track dt) {
+            <option [value]="dt">{{ dt }}</option>
+          }
+        </select>
+      </div>
+
+      <!-- Version + Default toggle -->
+      <div class="flex gap-3 items-end">
+        <div class="flex-1">
+          <label class="text-xs font-medium text-slate-500">Version</label>
+          <input type="number" min="1"
+                 class="mt-1 w-full text-sm border border-slate-200 rounded-lg px-3 py-2
+                        focus:outline-none focus:ring-2 focus:ring-blue-500/30"
+                 [ngModel]="template().version"
+                 (ngModelChange)="onVersionChange($event)" />
+        </div>
+        <div class="flex items-center gap-2 pb-2 shrink-0">
+          <span class="text-xs font-medium text-slate-500 whitespace-nowrap">Default Template</span>
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input type="checkbox" class="sr-only peer"
+                   [checked]="template().isDefault"
+                   (change)="onDefaultToggle($any($event.target).checked)" />
+            <div class="w-9 h-5 bg-slate-200 rounded-full peer
+                        peer-checked:bg-blue-600 transition-colors
+                        after:content-[''] after:absolute after:top-[2px] after:left-[2px]
+                        after:bg-white after:rounded-full after:h-4 after:w-4
+                        after:transition-all peer-checked:after:translate-x-4"></div>
+          </label>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="flex gap-0 border-b border-slate-100 bg-white px-6 shrink-0">
+    @for (tab of ([
+      { key: 'pdf',    label: 'PDF Preview & Field Selection' },
+      { key: 'fields', label: 'Field Configuration' },
+      { key: 'review', label: 'Review & Save' }
+    ]); track tab.key) {
+      <button type="button"
+              class="px-4 py-3 text-sm font-medium border-b-2 transition-colors"
+              [class.border-blue-600]="activeTab() === tab.key"
+              [class.text-blue-600]="activeTab() === tab.key"
+              [class.border-transparent]="activeTab() !== tab.key"
+              [class.text-slate-500]="activeTab() !== tab.key"
+              (click)="setTab($any(tab.key))">
+        {{ tab.label }}
+      </button>
+    }
+  </div>
+
+  <!-- Tab content — fills remaining height -->
+  <div class="flex-1 overflow-hidden p-4 bg-slate-50">
+
+    @if (activeTab() === 'pdf') {
+      <app-pdf-field-selection
+        class="block h-full"
+        [template]="template()"
+        (templateChange)="onTemplateChange($event)" />
+    }
+
+    @if (activeTab() === 'fields') {
+      <app-field-configuration
+        [template]="template()"
+        (templateChange)="onTemplateChange($event)" />
+    }
+
+    @if (activeTab() === 'review') {
+      <app-review-save
+        [template]="template()"
+        (save)="saveTemplate()"
+        (back)="setTab('fields')" />
+    }
+
+  </div>
+</div>

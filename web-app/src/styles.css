@@ -1,0 +1,36 @@
+@import 'tailwindcss';
+
+:root {
+  --app-blue-900: #06265a;
+  --app-blue-700: #0b54c7;
+  --app-blue-600: #0d62d8;
+  --app-green-700: #13813a;
+  --app-ink: #081d45;
+  --app-muted: #65728a;
+  --app-border: #d8e0ee;
+  --app-surface: #f6f8fc;
+  --app-card: #ffffff;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background: var(--app-surface);
+  color: var(--app-ink);
+  margin: 0;
+  min-height: 100%;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
