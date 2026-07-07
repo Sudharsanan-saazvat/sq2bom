@@ -1,18 +1,19 @@
 import os
 import sys
 import logging
+import json
+import yaml
+import requests
 from flask import Flask, request, jsonify, send_file
 from flask_cors import CORS
 import tempfile
-import json
-import yaml
 
 # Ensure imports work
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 from pipeline import ExtractionPipeline
 
 app = Flask(__name__)
-CORS(app)  # Enable CORS for all routes (Angular integration)
+CORS(app)  # Enable CORS for all routes
 
 # Logging configuration
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
@@ -20,126 +21,159 @@ logger = logging.getLogger(__name__)
 
 # Settings file check
 SETTINGS_PATH = "pdf_extractor/config/settings.yaml"
-SCHEMA_PATH = "pdf_extractor/config/field_schema.json"
-
-# Track the last processed PDF path for re-processing when schema changes
-LAST_UPLOADED_PDF = None
 
 @app.route("/api/upload", methods=["POST"])
 def upload_pdf():
     """
-    Receives PDF via file upload, runs the extraction pipeline, 
-    and returns page classification and extracted key-values.
+    Receives PDF via file upload or file_path, runs the extraction pipeline,
+    and POSTs results to webhook_url if provided.
     """
-    global LAST_UPLOADED_PDF
-    if "file" not in request.files:
-        return jsonify({"error": "No file part in the request"}), 400
-        
-    file = request.files["file"]
-    if file.filename == "":
-        return jsonify({"error": "No file selected for uploading"}), 400
-        
-    if not file.filename.lower().endswith(".pdf"):
-        return jsonify({"error": "Only PDF files are supported"}), 400
-
     try:
-        # Save file to a stable location under output/ to allow re-processing
-        output_dir = "output"
-        os.makedirs(output_dir, exist_ok=True)
-        temp_path = os.path.join(output_dir, "last_uploaded.pdf")
-        
-        file.save(temp_path)
-        LAST_UPLOADED_PDF = temp_path
-        logger.info(f"Saved uploaded file to {temp_path}")
+        # Check if file is uploaded directly
+        if "file" in request.files:
+            file = request.files["file"]
+            if file.filename == "" or not file.filename.lower().endswith(".pdf"):
+                return jsonify({"error": "Invalid PDF file"}), 400
+            
+            # Save uploaded file
+            output_dir = "output"
+            os.makedirs(output_dir, exist_ok=True)
+            temp_path = os.path.join(output_dir, "last_uploaded.pdf")
+            file.save(temp_path)
+            input_pdf = temp_path
+            document_id = request.form.get("document_id")
+            
+        # Check if file_path is provided
+        elif request.json and "file_path" in request.json:
+            input_pdf = request.json["file_path"]
+            document_id = request.json.get("document_id")
+        else:
+            return jsonify({"error": "No file or file_path provided"}), 400
+
+        # Get webhook URL and schema version
+        webhook_url = request.form.get("webhook_url") or (request.json.get("webhook_url") if request.json else None)
+        schema_version = request.form.get("schema_version") or (request.json.get("schema_version") if request.json else "1.0")
+
+        logger.info(f"Processing PDF: {input_pdf}")
 
         # Instantiate pipeline and override input_pdf
         pipeline = ExtractionPipeline(settings_path=SETTINGS_PATH)
-        pipeline.input_pdf = temp_path
+        pipeline.input_pdf = input_pdf
         
         # Run extraction
         logger.info("Running extraction pipeline...")
         extracted_data = pipeline.run()
         
+        # Prepare webhook payload - convert to JSON strings for Java
+        webhook_payload = {
+            "documentId": int(document_id) if document_id else None,
+            "manifest": json.dumps(extracted_data.get("manifest", [])),
+            "extractedData": json.dumps(extracted_data),
+            "schemaVersion": schema_version,
+            "processedAt": extracted_data.get("metadata", {}).get("extraction_timestamp"),
+            "status": "SUCCESS",
+            "errorMessage": None
+        }
+
+        # Send to webhook if URL provided
+        if webhook_url:
+            try:
+                logger.info(f"Sending extraction results to webhook: {webhook_url}")
+                response = requests.post(
+                    webhook_url,
+                    json=webhook_payload,
+                    headers={"Content-Type": "application/json"},
+                    timeout=30
+                )
+                
+                if response.status_code in [200, 202]:
+                    logger.info(f"Webhook call successful for document: {document_id}")
+                else:
+                    logger.error(f"Webhook returned status {response.status_code}: {response.text}")
+                    
+            except requests.exceptions.RequestException as e:
+                logger.error(f"Failed to call webhook: {e}")
+        
+        # Return extraction data
         return jsonify(extracted_data)
         
     except Exception as e:
         logger.exception("Pipeline extraction failed")
+        
+        # Send error to webhook if provided
+        webhook_url = request.form.get("webhook_url") or (request.json.get("webhook_url") if request.json else None)
+        document_id = request.form.get("document_id") or (request.json.get("document_id") if request.json else None)
+        
+        if webhook_url and document_id:
+            try:
+                error_payload = {
+                    "documentId": int(document_id),
+                    "manifest": [],
+                    "extractedData": None,
+                    "schemaVersion": "1.0",
+                    "processedAt": None,
+                    "status": "FAILED",
+                    "errorMessage": str(e)
+                }
+                requests.post(webhook_url, json=error_payload, timeout=10)
+            except:
+                pass
+        
         return jsonify({"error": str(e)}), 500
 
 @app.route("/api/schema", methods=["GET"])
 def get_schema():
-    """
-    Returns the current field schema configuration.
-    """
+    """Returns the current field schema configuration."""
     try:
-        with open(SCHEMA_PATH, "r") as f:
+        schema_path = "pdf_extractor/config/field_schema.json"
+        with open(schema_path, "r", encoding="utf-8") as f:
             schema = json.load(f)
         return jsonify(schema)
     except Exception as e:
+        logger.error(f"Failed to load schema: {e}")
         return jsonify({"error": f"Failed to load schema: {str(e)}"}), 500
 
 @app.route("/api/schema", methods=["POST"])
 def update_schema():
-    """
-    Updates the field schema configuration and dynamically re-processes
-    the last uploaded PDF (if available) with the new schema rules.
-    """
-    global LAST_UPLOADED_PDF
-    data = request.get_json()
-    if not data or "fields" not in data:
-        return jsonify({"error": "Invalid schema data structure"}), 400
-        
+    """Updates the field schema configuration and optionally reprocesses a file."""
     try:
-        # Write updated schema configuration to file
-        with open(SCHEMA_PATH, "w") as f:
+        data = request.get_json()
+        if not data or "fields" not in data:
+            return jsonify({"error": "Invalid schema data structure"}), 400
+        
+        # Write updated schema to file
+        schema_path = "pdf_extractor/config/field_schema.json"
+        with open(schema_path, "w", encoding="utf-8") as f:
             json.dump(data, f, indent=2)
-        logger.info("Field schema updated via API")
         
-        response_payload = {
-            "schema": data,
-            "reprocessed": False
-        }
+        logger.info("Schema updated via API")
         
-        # If a PDF was previously uploaded in the session, re-process it
-        if LAST_UPLOADED_PDF and os.path.exists(LAST_UPLOADED_PDF):
-            logger.info(f"Re-running extraction pipeline on: {LAST_UPLOADED_PDF}")
+        # Check if a file was provided for reprocessing
+        file_path = request.form.get("file_path") or request.json.get("file_path") if request.json else None
+        
+        if file_path:
+            logger.info(f"Re-processing file: {file_path}")
             pipeline = ExtractionPipeline(settings_path=SETTINGS_PATH)
-            pipeline.input_pdf = LAST_UPLOADED_PDF
+            pipeline.input_pdf = file_path
             extracted_data = pipeline.run()
             
-            response_payload["extracted_data"] = extracted_data
-            response_payload["reprocessed"] = True
-            
-        return jsonify(response_payload)
+            return jsonify({
+                "schema": data,
+                "reprocessed": True,
+                "extracted_data": extracted_data
+            })
+        
+        return jsonify({"schema": data, "reprocessed": False})
         
     except Exception as e:
-        logger.exception("Failed to update schema or re-run extraction")
+        logger.exception("Failed to update schema")
         return jsonify({"error": str(e)}), 500
 
-@app.route("/api/download-json", methods=["POST"])
-def download_json():
-    """
-    Saves and sends back a downloadable JSON file containing the posted data.
-    """
-    data = request.get_json()
-    if not data:
-        return jsonify({"error": "No data provided"}), 400
-        
-    try:
-        temp_file = tempfile.NamedTemporaryFile(delete=False, suffix=".json", mode="w", encoding="utf-8")
-        json.dump(data, temp_file, indent=2)
-        temp_file.close()
-        
-        return send_file(
-            temp_file.name,
-            as_attachment=True,
-            download_name="extracted_hvac_data.json",
-            mimetype="application/json"
-        )
-    except Exception as e:
-        return jsonify({"error": str(e)}), 500
+@app.route("/api/health", methods=["GET"])
+def health_check():
+    return jsonify({"status": "ok", "service": "pdf-extractor"})
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
-    logger.info(f"Starting Flask backend server on port {port}...")
+    logger.info(f"Starting Flask server on port {port}...")
     app.run(host="0.0.0.0", port=port, debug=False)
