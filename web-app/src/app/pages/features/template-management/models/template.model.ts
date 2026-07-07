@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// template.model.ts
+// template.model.ts — Consolidated (no duplicate interfaces)
 // ─────────────────────────────────────────────────────────────────────────────
 
 export type DocumentType   = 'Service Quote' | 'Sales Quote' | 'Submittal Sheet' | 'BOM' | 'Quotation';
@@ -30,6 +30,13 @@ export interface TemplateField {
   pdfWidth?:  number;
   pdfHeight?: number;
 
+  // Scroll-stable px from .pdf-host top-left (set at draw time, used for rendering)
+  // These NEVER move on scroll — they are measured from the host origin including scroll offset
+  pxLeft?:   number;
+  pxTop?:    number;
+  pxWidth?:  number;
+  pxHeight?: number;
+
   // Text extracted from the drawn region
   extractedKey?:   string;   // auto-detected label from the left column
   extractedValue?: string;   // text found inside the drawn box
@@ -53,19 +60,4 @@ export interface DocTemplate {
   fileUrl?:      string;
   updatedAt:     string;
   fields:        TemplateField[];
-}
-
-
-// ADD these optional fields to your TemplateField interface in template.model.ts
-// These store scroll-stable pixel positions so boxes never drift on scroll.
-
-// In your existing TemplateField interface, add:
-export interface TemplateField {
-  // ... your existing fields ...
-
-  // Scroll-stable px from .pdf-host top-left (set at draw time, used for rendering)
-  pxLeft?:   number;
-  pxTop?:    number;
-  pxWidth?:  number;
-  pxHeight?: number;
 }

@@ -1,19 +1,5 @@
-<!-- pdf-field-selection.component.html (FINAL FIX) -->
-<!--
-  KEY ARCHITECTURE:
-  
-  .scroll-container  (overflow-auto — THE only scrollable element)
-    └── .pdf-host  (position: relative, height: auto — grows with PDF)
-          ├── ngx-extended-pdf-viewer  (renders PDF pages)
-          ├── .draw-overlay  (absolute inset-0, captures mouse in draw mode)
-          ├── field-box divs (absolute, positioned with px from host top-left)
-          ├── draw-preview div (absolute, px from host top-left)
-          └── popup div (absolute, px from host top-left)
+<!-- pdf-field-selection.component.html (VIEWPORT-FIXED CANVAS — CLICK + DRAG) -->
 
-  ALL overlays use `position: absolute; left: Npx; top: Npx` where N is
-  measured from the .pdf-host top-left corner INCLUDING scroll offset.
-  This makes them SCROLL-STABLE — they don't move when the user scrolls.
--->
 <div class="flex gap-4 h-full">
 
   <!-- ═══════════════════════════════════════════════════ CENTER PANEL ═══ -->
@@ -42,7 +28,6 @@
           </label>
         </div>
       </div>
-
     } @else {
 
       <!-- File info bar -->
@@ -71,26 +56,12 @@
         </div>
       </div>
 
-      <!--
-        THE SCROLL CONTAINER — only this element scrolls.
-        pdf-host sits inside it and grows to full PDF height.
-      -->
-      <div #scrollContainer
-           class="flex-1 overflow-auto bg-slate-100">
-
-        <!--
-          .pdf-host — position: relative, the coordinate origin for ALL overlays.
-          height: auto so it grows as the PDF renders more pages.
-          All field boxes, draw preview, and popup use:
-            position: absolute; left: Npx; top: Npx
-          where N is measured from the TOP-LEFT of .pdf-host INCLUDING scroll.
-          This means they NEVER move when the user scrolls.
-        -->
-        <div #pdfHost
-             class="relative bg-white shadow-sm"
+      <!-- THE SCROLL CONTAINER -->
+      <div #scrollContainer class="flex-1 overflow-auto bg-slate-100">
+        <div class="relative bg-white shadow-sm"
              style="width: 92%; max-width: 960px; margin: 1rem auto; min-height: 400px;">
 
-          <!-- Layer 1: PDF viewer (pointer-events off in draw mode) -->
+          <!-- PDF viewer (pointer-events disabled when draw mode is active so canvas gets the events) -->
           <div [style.pointer-events]="drawModeActive() ? 'none' : 'auto'">
             <ngx-extended-pdf-viewer
               [src]="fileUrl()!"
@@ -118,65 +89,6 @@
             </ngx-extended-pdf-viewer>
           </div>
 
-          <!-- Layer 2: Draw capture overlay (covers entire host when drawing) -->
-          <div class="absolute inset-0"
-               [class.cursor-crosshair]="drawModeActive()"
-               [style.z-index]="drawModeActive() ? 10 : -1"
-               [style.pointer-events]="drawModeActive() ? 'all' : 'none'"
-               (mousedown)="startDraw($event)"
-               (mousemove)="moveDraw($event)"
-               (mouseup)="endDraw($event)"
-               (mouseleave)="onOverlayMouseLeave($event)">
-          </div>
-
-          <!-- Layer 3: Saved field boxes — SCROLL-STABLE px positioning -->
-          @for (f of template.fields; track f.id) {
-            @if (f.page === currentPage()) {
-              @let box = fieldPxBox(f);
-              <div class="absolute pointer-events-auto group"
-                   [style.left.px]="box.left"
-                   [style.top.px]="box.top"
-                   [style.width.px]="box.width"
-                   [style.height.px]="box.height"
-                   style="z-index: 20;"
-                   [style.border]="'2px solid ' + f.color"
-                   [style.backgroundColor]="f.color + '22'"
-                   [class.outline]="selectedField()?.id === f.id"
-                   [class.outline-2]="selectedField()?.id === f.id"
-                   [class.outline-offset-1]="selectedField()?.id === f.id"
-                   (click)="selectField(f)">
-
-                <!-- Label badge above the box -->
-                <span class="absolute text-[10px] text-white font-semibold px-1.5 py-0.5 rounded-t-sm leading-none whitespace-nowrap"
-                      style="top: -20px; left: 0;"
-                      [style.backgroundColor]="f.color">
-                  {{ f.order }}. {{ f.name }}
-                </span>
-
-                <!-- Remove button -->
-                <button type="button"
-                        class="absolute w-5 h-5 rounded-full bg-white border border-slate-200 shadow
-                               flex items-center justify-center text-[10px] text-slate-400
-                               opacity-0 group-hover:opacity-100 hover:text-red-500 hover:border-red-300 transition-all"
-                        style="top: -10px; right: -10px;"
-                        (click)="$event.stopPropagation(); removeField(f)">✕</button>
-              </div>
-            }
-          }
-
-          <!-- Layer 4: Live draw preview — SCROLL-STABLE px -->
-          @if (drawBox()) {
-            @let db = drawBox()!;
-            <div class="absolute pointer-events-none border-2 border-dashed border-blue-500 bg-blue-500/10 rounded-sm"
-                 style="z-index: 30;"
-                 [style.left.px]="db.left"
-                 [style.top.px]="db.top"
-                 [style.width.px]="db.width"
-                 [style.height.px]="db.height">
-            </div>
-          }
-
-          <!-- Extraction spinner -->
           @if (extracting()) {
             <div class="absolute inset-0 flex items-center justify-center pointer-events-none" style="z-index: 35;">
               <div class="bg-white border border-slate-200 rounded-xl px-4 py-3 flex items-center gap-2.5 shadow-md">
@@ -187,55 +99,8 @@
               </div>
             </div>
           }
-
-          <!-- Layer 5: Field name popup — SCROLL-STABLE px, appears below drawn box -->
-          @if (pendingBox()) {
-            @let pb = pendingBox()!;
-            <div class="absolute bg-white border border-slate-200 rounded-xl shadow-xl p-4 w-72"
-                 style="z-index: 40;"
-                 [style.left.px]="popupLeft(pb)"
-                 [style.top.px]="pb.top + pb.height + 8">
-
-              <div class="flex items-center gap-2 mb-3">
-                <span class="w-3 h-3 rounded-sm shrink-0" [style.backgroundColor]="nextColor()"></span>
-                <p class="text-xs font-semibold text-slate-700">Name this field</p>
-              </div>
-
-              <label class="text-[10px] font-medium text-slate-400 uppercase tracking-wide">Field name</label>
-              <input #nameInputEl
-                     type="text"
-                     class="mt-1 w-full text-sm border border-slate-200 rounded-lg px-2.5 py-1.5
-                            focus:outline-none focus:ring-2 focus:ring-blue-500/40"
-                     placeholder="e.g. Model Family"
-                     [value]="pendingName()"
-                     (input)="pendingName.set($any($event.target).value)"
-                     (keydown.enter)="confirmField()"
-                     (keydown.escape)="cancelField()" />
-
-              @if (pendingValue()) {
-                <div class="mt-2.5 rounded-lg bg-slate-50 border border-slate-100 px-2.5 py-2">
-                  <p class="text-[10px] font-medium text-slate-400 uppercase tracking-wide mb-0.5">Extracted value</p>
-                  <p class="text-xs text-slate-700 font-medium leading-snug">{{ pendingValue() }}</p>
-                </div>
-              } @else {
-                <div class="mt-2.5 rounded-lg bg-amber-50 border border-amber-100 px-2.5 py-2">
-                  <p class="text-xs text-amber-600">No text detected. Try drawing a larger box.</p>
-                </div>
-              }
-
-              <div class="flex gap-2 mt-3">
-                <button type="button"
-                        class="flex-1 text-xs bg-blue-600 hover:bg-blue-700 text-white rounded-lg py-1.5 font-semibold transition-colors"
-                        (click)="confirmField()">Save field</button>
-                <button type="button"
-                        class="text-xs text-slate-400 hover:text-slate-600 px-3 rounded-lg border border-slate-200 transition-colors"
-                        (click)="cancelField()">Cancel</button>
-              </div>
-            </div>
-          }
-
-        </div><!-- /.pdf-host -->
-      </div><!-- /.scroll-container -->
+        </div>
+      </div>
 
       <!-- Bottom toolbar -->
       <div class="flex items-center justify-between px-4 py-2.5 border-t border-slate-100 bg-white shrink-0">
@@ -251,8 +116,8 @@
             <line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="3"/>
           </svg>
           @if (!pageRendered()) { Loading PDF… }
-          @else if (drawModeActive()) { Drawing — drag to mark a field }
-          @else { Mark field on PDF }
+          @else if (drawModeActive()) { Click or drag on PDF to mark a field }
+          @else { Select PDF }
         </button>
         <span class="text-xs text-slate-400">
           {{ template.fields.length }} {{ template.fields.length === 1 ? 'field' : 'fields' }} on page {{ currentPage() }}
@@ -275,7 +140,6 @@
           <button type="button" class="text-xs text-slate-400 hover:text-red-500 transition-colors" (click)="clearAllFields()">Clear all</button>
         }
       </div>
-
       <div class="flex-1 overflow-y-auto p-3 space-y-1.5">
         @for (f of template.fields; track f.id) {
           <div class="group flex items-start gap-2.5 rounded-lg px-3 py-2.5 border cursor-pointer transition-all"
@@ -306,11 +170,10 @@
                 <line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="3"/>
               </svg>
             </div>
-            <p class="text-xs text-slate-400 leading-relaxed">Click "Mark field on PDF" then drag over a value to capture it.</p>
+            <p class="text-xs text-slate-400 leading-relaxed">Click "Select PDF" then click or drag on the PDF to mark a field.</p>
           </div>
         }
       </div>
-
       <div class="p-3 border-t border-slate-100 shrink-0">
         <button type="button"
                 class="w-full text-xs border border-dashed border-slate-200 text-slate-500
@@ -321,3 +184,58 @@
   }
 
 </div>
+
+<!-- VIEWPORT-FIXED CANVAS — always present when draw mode is active OR fields exist -->
+@if (fileUrl() && (drawModeActive() || template.fields.length > 0)) {
+  <canvas #overlayCanvas
+          class="fixed inset-0"
+          [style.pointer-events]="drawModeActive() ? 'all' : 'none'"
+          [style.cursor]="drawModeActive() ? 'crosshair' : 'default'"
+          style="z-index: 9999;"
+          (mousedown)="onCanvasMouseDown($event)"
+          (mousemove)="onCanvasMouseMove($event)"
+          (mouseup)="onCanvasMouseUp($event)"
+          (mouseleave)="onCanvasMouseLeave($event)">
+  </canvas>
+}
+
+<!-- VIEWPORT-FIXED POPUP -->
+@if (popupPx()) {
+  <div class="fixed bg-white border border-slate-200 rounded-xl shadow-xl p-4 w-72"
+       style="z-index: 10000;"
+       [style.left.px]="popupLeft()"
+       [style.top.px]="popupTop()">
+    <div class="flex items-center gap-2 mb-3">
+      <span class="w-3 h-3 rounded-sm shrink-0" [style.backgroundColor]="nextColor()"></span>
+      <p class="text-xs font-semibold text-slate-700">Name this field</p>
+    </div>
+    <label class="text-[10px] font-medium text-slate-400 uppercase tracking-wide">Field name</label>
+    <input #nameInputEl
+           type="text"
+           class="mt-1 w-full text-sm border border-slate-200 rounded-lg px-2.5 py-1.5
+                  focus:outline-none focus:ring-2 focus:ring-blue-500/40"
+           placeholder="e.g. Model Family"
+           [value]="pendingName()"
+           (input)="pendingName.set($any($event.target).value)"
+           (keydown.enter)="confirmField()"
+           (keydown.escape)="cancelField()" />
+    @if (pendingValue()) {
+      <div class="mt-2.5 rounded-lg bg-slate-50 border border-slate-100 px-2.5 py-2">
+        <p class="text-[10px] font-medium text-slate-400 uppercase tracking-wide mb-0.5">Extracted value</p>
+        <p class="text-xs text-slate-700 font-medium leading-snug">{{ pendingValue() }}</p>
+      </div>
+    } @else {
+      <div class="mt-2.5 rounded-lg bg-amber-50 border border-amber-100 px-2.5 py-2">
+        <p class="text-xs text-amber-600">No text detected. Try clicking on a different area.</p>
+      </div>
+    }
+    <div class="flex gap-2 mt-3">
+      <button type="button"
+              class="flex-1 text-xs bg-blue-600 hover:bg-blue-700 text-white rounded-lg py-1.5 font-semibold transition-colors"
+              (click)="confirmField()">Save field</button>
+      <button type="button"
+              class="text-xs text-slate-400 hover:text-slate-600 px-3 rounded-lg border border-slate-200 transition-colors"
+              (click)="cancelField()">Cancel</button>
+    </div>
+  </div>
+}

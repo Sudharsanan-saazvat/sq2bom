@@ -18,56 +18,7 @@ const MOCK_TEMPLATES: DocTemplate[] = [
     fileName: 'sales_quote_sample.pdf',
     fileSizeLabel: '1.2 MB',
     updatedAt: '2028-04-09T10:30:00',
-    fields: [
-      {
-        id: 'f1',
-        name: 'Model Family',
-        dataType: 'Text',
-        validation: 'Required',
-        x: 8,
-        y: 14,
-        width: 28,
-        height: 4,
-        page: 1,
-        color: '#22c55e',
-        order: 1,
-        extractedValue: 'MissionCritical Vertical',
-        extractionType: 'PDF_TEXT_COORDINATE',
-        confidence: 0.95
-      },
-      {
-        id: 'f2',
-        name: 'Cooling Configuration',
-        dataType: 'Text',
-        validation: 'Required',
-        x: 8,
-        y: 19,
-        width: 28,
-        height: 4,
-        page: 1,
-        color: '#3b82f6',
-        order: 2,
-        extractedValue: '',
-        extractionType: 'PDF_TEXT_COORDINATE',
-        confidence: 0
-      },
-      {
-        id: 'f3',
-        name: 'Cooling Capacity',
-        dataType: 'Text',
-        validation: 'Optional',
-        x: 8,
-        y: 24,
-        width: 28,
-        height: 4,
-        page: 1,
-        color: '#f97316',
-        order: 3,
-        extractedValue: '',
-        extractionType: 'PDF_TEXT_COORDINATE',
-        confidence: 0
-      }
-    ]
+    fields: []
   },
   {
     id: 't2',

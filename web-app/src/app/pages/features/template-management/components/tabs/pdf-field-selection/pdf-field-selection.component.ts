@@ -1,23 +1,11 @@
-// pdf-field-selection.component.ts  (FINAL FIX)
+// pdf-field-selection.component.ts (VIEWPORT-FIXED CANVAS — CLICK + DRAG)
 //
-// ROOT CAUSE OF SCROLL BUG:
-//   getBoundingClientRect() returns VIEWPORT-relative coords.
-//   When the user scrolls, the page element moves in the viewport,
-//   so getBoundingClientRect().top changes — making % coords wrong.
-//
-// SOLUTION — store everything as px from .pdf-host top-left:
-//   At draw time:
-//     pageEl.getBoundingClientRect()  → viewport position of page
-//     hostEl.getBoundingClientRect()  → viewport position of host
-//     hostEl.scrollTop / scrollLeft   → how far host has been scrolled
-//
-//     fieldTopPx  = (pageRect.top  - hostRect.top)  + hostEl.scrollTop  + (pagePct.y/100 * pageEl.offsetHeight)
-//     fieldLeftPx = (pageRect.left - hostRect.left) + hostEl.scrollLeft + (pagePct.x/100 * pageEl.offsetWidth)
-//
-//   These px values are SCROLL-STABLE: they describe position from
-//   the very top of .pdf-host (not from the viewport), so
-//   `position: absolute; top: Npx; left: Npx` inside .pdf-host
-//   stays locked to the text no matter how far the user scrolls.
+// ARCHITECTURE:
+//   - A <canvas> is positioned `fixed` covering the entire viewport.
+//   - requestAnimationFrame continuously redraws field boxes using LIVE
+//     getBoundingClientRect() of the PDF page element.
+//   - Click = default 30%x5% box. Drag (>5px) = custom-sized box.
+//   - NO DOM children inside the PDF viewer — immune to virtual DOM re-renders.
 
 import {
   Component,
@@ -36,14 +24,7 @@ import { PdfTextExtractorService } from '../../../services/pdf-text-extractor.se
 
 const PALETTE = ['#22c55e', '#3b82f6', '#f97316', '#a855f7', '#ef4444', '#14b8a6'];
 const PAGE_READY_DELAY = 500;
-
-// Scroll-stable pixel box — position from .pdf-host top-left corner
-interface PxBox {
-  left:   number;   // px from host left edge (scroll-corrected)
-  top:    number;   // px from host top  edge (scroll-corrected)
-  width:  number;   // px
-  height: number;   // px
-}
+const DRAG_THRESHOLD = 5;
 
 @Component({
   selector: 'app-pdf-field-selection',
@@ -52,8 +33,6 @@ interface PxBox {
   templateUrl: './pdf-field-selection.component.html'
 })
 export class PdfFieldSelectionComponent implements OnDestroy {
-
-  // ── I/O ──────────────────────────────────────────────────────────────────────
 
   private _template!: DocTemplate;
 
@@ -70,51 +49,302 @@ export class PdfFieldSelectionComponent implements OnDestroy {
 
   @Output() templateChange = new EventEmitter<DocTemplate>();
 
-  // ── View refs ─────────────────────────────────────────────────────────────────
-
-  @ViewChild('nameInputEl')   nameInputEl?:   ElementRef<HTMLInputElement>;
-  @ViewChild('pdfHost')       pdfHostEl?:     ElementRef<HTMLDivElement>;
+  @ViewChild('nameInputEl') nameInputEl?: ElementRef<HTMLInputElement>;
+  @ViewChild('overlayCanvas') overlayCanvasEl?: ElementRef<HTMLCanvasElement>;
   @ViewChild('scrollContainer') scrollContainerEl?: ElementRef<HTMLDivElement>;
 
-  // ── Private state ─────────────────────────────────────────────────────────────
+  private _fileUrl: string | null = null;
+  private _pageReady: boolean = false;
+  private _rafId: number = 0;
 
-  private _fileUrl:   string | null = null;
-  private _pageReady: boolean       = false;
+  // Drag state
+  private _isDragging = false;
+  private _dragMoved = false;
+  private _dragStart: { clientX: number; clientY: number; pctX: number; pctY: number } | null = null;
+  // Current drag rect in page-% (for live preview on canvas)
+  private _dragRect: { x: number; y: number; w: number; h: number } | null = null;
+  // The final rect before save
+  private _pendingRect: { x: number; y: number; width: number; height: number } | null = null;
 
-  // During a draw: start point in px from host top-left
-  private _drawStartPx: { x: number; y: number } | null = null;
-  // page-% rect stored during moveDraw for text extraction
-  private _currentPagePctRect: { x: number; y: number; width: number; height: number } | null = null;
-  // page-% of the draw START point (needed to compute page-% rect correctly)
-  private _drawStartPagePct: { x: number; y: number } | null = null;
-
-  // ── Signals ───────────────────────────────────────────────────────────────────
-
-  readonly fileUrl        = signal<string | null>(null);
-  readonly isDragging     = signal(false);
+  readonly fileUrl = signal<string | null>(null);
+  readonly isDragging = signal(false); // file dropzone
   readonly drawModeActive = signal(false);
-  readonly currentPage    = signal(1);
-  readonly selectedField  = signal<TemplateField | null>(null);
-  readonly pageRendered   = signal(false);
+  readonly currentPage = signal(1);
+  readonly selectedField = signal<TemplateField | null>(null);
+  readonly pageRendered = signal(false);
 
-  readonly drawing = signal(false);
+  readonly popupPx = signal<{ left: number; top: number } | null>(null);
+  readonly pendingName = signal('');
+  readonly pendingValue = signal('');
+  readonly extracting = signal(false);
 
-  // Live draw preview box — PxBox from host top-left (scroll-stable)
-  readonly drawBox = signal<PxBox | null>(null);
-
-  // Popup — PxBox from host top-left
-  readonly pendingBox    = signal<PxBox | null>(null);
-  readonly pendingPdfBox = signal<{ x: number; y: number; width: number; height: number } | null>(null);
-  readonly pendingName   = signal('');
-  readonly pendingValue  = signal('');
-  readonly extracting    = signal(false);
-
-  get extractorReady()   { return this.extractor.isReady; }
+  get extractorReady() { return this.extractor.isReady; }
   get extractorLoading() { return this.extractor.isLoading; }
 
-  constructor(readonly extractor: PdfTextExtractorService) {}
+  constructor(readonly extractor: PdfTextExtractorService) {
+    // Start the render loop immediately — runs for the entire component lifetime
+    // whenever there are fields to draw OR draw mode is active.
+    // This loop fires ~60fps and ALWAYS uses live getBoundingClientRect() data,
+    // so it adapts to ANY scroll, resize, zoom, or virtual DOM change instantly.
+    this.startRenderLoop();
+  }
 
-  ngOnDestroy(): void { this.extractor.destroy(); }
+  private isRenderingNeeded(): boolean {
+    return this.drawModeActive() || this.template?.fields?.length > 0 || this._pendingRect !== null;
+  }
+
+  ngOnDestroy(): void {
+    this.extractor.destroy();
+    if (this._rafId) cancelAnimationFrame(this._rafId);
+  }
+
+  /**
+   * THE KEY FIX: A requestAnimationFrame loop that runs continuously
+   * whenever rendering is needed. It fires ~60fps and reads
+   * getBoundingClientRect() LIVE on every frame — no scroll events needed.
+   * 
+   * ngx-extended-pdf-viewer's internal scroll container does NOT fire
+   * window/document scroll events. The only way to keep boxes locked is
+   * to poll the page position on every animation frame.
+   */
+  private startRenderLoop(): void {
+    if (this._rafId) cancelAnimationFrame(this._rafId);
+    const loop = () => {
+      if (this.isRenderingNeeded()) {
+        this._redrawNow();
+        // Also update popup position on every frame if open
+        if (this.popupPx() && this._pendingRect) {
+          const vp = this.pagePctToViewportPx(this._pendingRect);
+          if (vp) this.popupPx.set(vp);
+        }
+      }
+      this._rafId = requestAnimationFrame(loop);
+    };
+    this._rafId = requestAnimationFrame(loop);
+  }
+
+  // ── CANVAS RENDERING ─────────────────────────────────────────────────────────
+  private getToolbarBottom(): number {
+    // ngx-extended-pdf-viewer renders pdf.js's toolbar with this id
+    const toolbarEl = document.querySelector('#toolbarContainer') as HTMLElement | null;
+    if (toolbarEl) {
+      const r = toolbarEl.getBoundingClientRect();
+      if (r.height > 0) return r.bottom;
+    }
+    return -Infinity; // no toolbar found, don't clip extra
+  }
+  private getInnerViewerRect(): DOMRect | null {
+    // ngx-extended-pdf-viewer / pdf.js renders its own scrolling+clipping
+    // container with this id — this is the TRUE visible content area,
+    // not the outer Angular wrapper div.
+    const innerEl = document.querySelector('#viewerContainer') as HTMLElement | null;
+    if (innerEl) {
+      const r = innerEl.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) return r;
+    }
+    return null;
+  }
+  private getScrollbarThickness(): number {
+    // overflow-auto containers reserve space for a horizontal scrollbar
+    // when content overflows horizontally — measure it live.
+    const scrollEl = this.scrollContainerEl?.nativeElement;
+    if (!scrollEl) return 0;
+    return scrollEl.offsetHeight - scrollEl.clientHeight;
+  }
+  private _redrawNow(): void {
+    const canvas = this.overlayCanvasEl?.nativeElement as HTMLCanvasElement | null;
+    if (!canvas) return;
+
+    const dpr = window.devicePixelRatio || 1;
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    if (vw === 0 || vh === 0) return;
+
+    canvas.width = vw * dpr;
+    canvas.height = vh * dpr;
+    canvas.style.width = vw + 'px';
+    canvas.style.height = vh + 'px';
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, vw, vh);
+
+    const pageEl = this.getPageEl();
+    if (!pageEl) return;
+
+    const pageRect = pageEl.getBoundingClientRect();
+    if (pageRect.bottom < 0 || pageRect.top > vh ||
+      pageRect.right < 0 || pageRect.left > vw) return;
+
+    const scrollEl = this.scrollContainerEl?.nativeElement;
+    if (!scrollEl) return;
+    const containerRect = scrollEl.getBoundingClientRect();
+
+    const toolbarBottom = this.getToolbarBottom();
+
+    // ── Prefer the pdf.js inner viewer's real rect for the bottom/side
+    //    bounds — it's the actual clipped/scrolled area users see.
+    //    Fall back to the outer wrapper if pdf.js hasn't rendered it yet.
+    const innerRect = this.getInnerViewerRect();
+
+    const clipTop = Math.max(containerRect.top, toolbarBottom, 0);
+    const clipBottom = Math.min(
+      innerRect ? innerRect.bottom : containerRect.bottom,
+      containerRect.bottom,
+      vh
+    );
+    const clipLeft = Math.max(
+      innerRect ? innerRect.left : containerRect.left,
+      containerRect.left,
+      0
+    );
+    const clipRight = Math.min(
+      innerRect ? innerRect.right : containerRect.right,
+      containerRect.right,
+      vw
+    );
+
+    const clipX = clipLeft;
+    const clipW = clipRight - clipLeft;
+    const clipH = clipBottom - clipTop;
+
+    if (clipW <= 0 || clipH <= 0) return;
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(clipX, clipTop, clipW, clipH);
+    ctx.clip();
+
+    const pageW = pageRect.width;
+    const pageH = pageRect.height;
+
+    // 1. Draw drag preview (while dragging)
+    if (this._dragRect && this._isDragging) {
+      const bx = pageRect.left + (this._dragRect.x / 100) * pageW;
+      const by = pageRect.top + (this._dragRect.y / 100) * pageH;
+      const bw = (this._dragRect.w / 100) * pageW;
+      const bh = (this._dragRect.h / 100) * pageH;
+
+      ctx.strokeStyle = '#3b82f6';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([6, 4]);
+      ctx.strokeRect(bx, by, bw, bh);
+      ctx.fillStyle = 'rgba(59, 130, 246, 0.08)';
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.setLineDash([]);
+    }
+
+    // 2. Draw pending (just-clicked) box
+    if (this._pendingRect && !this._isDragging) {
+      const pr = this._pendingRect;
+      const bx = pageRect.left + (pr.x / 100) * pageW;
+      const by = pageRect.top + (pr.y / 100) * pageH;
+      const bw = (pr.width / 100) * pageW;
+      const bh = (pr.height / 100) * pageH;
+
+      ctx.strokeStyle = '#3b82f6';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([6, 4]);
+      ctx.strokeRect(bx, by, bw, bh);
+      ctx.fillStyle = 'rgba(59, 130, 246, 0.08)';
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.setLineDash([]);
+    }
+
+    // 3. Draw saved field boxes
+    for (const f of this.template.fields) {
+      if (f.page !== this.currentPage()) continue;
+
+      const bx = pageRect.left + (f.x / 100) * pageW;
+      const by = pageRect.top + (f.y / 100) * pageH;
+      const bw = (f.width / 100) * pageW;
+      const bh = (f.height / 100) * pageH;
+
+      const isSelected = this.selectedField()?.id === f.id;
+
+      ctx.fillStyle = f.color + '22';
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeStyle = f.color;
+      ctx.lineWidth = isSelected ? 2.5 : 2;
+      ctx.strokeRect(bx, by, bw, bh);
+
+      if (isSelected) {
+        ctx.strokeStyle = '#3b82f6';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([4, 3]);
+        ctx.strokeRect(bx - 2, by - 2, bw + 4, bh + 4);
+        ctx.setLineDash([]);
+      }
+
+      const label = `${f.order}. ${f.name}`;
+      ctx.font = '10px sans-serif';
+      const textW = ctx.measureText(label).width;
+      const badgeH = 16;
+      ctx.fillStyle = f.color;
+      ctx.beginPath();
+      ctx.roundRect(bx, by - badgeH, textW + 10, badgeH, [3, 3, 0, 0]);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 10px sans-serif';
+      ctx.fillText(label, bx + 5, by - 5);
+    }
+
+    ctx.restore(); // ── remove clip ──
+  }
+  private getDrawableClipRect(): { top: number; bottom: number; left: number; right: number } | null {
+    const scrollEl = this.scrollContainerEl?.nativeElement;
+    if (!scrollEl) return null;
+    const containerRect = scrollEl.getBoundingClientRect();
+    const toolbarBottom = this.getToolbarBottom();
+    const innerRect = this.getInnerViewerRect();
+
+    const top = Math.max(containerRect.top, toolbarBottom, 0);
+    const bottom = Math.min(innerRect ? innerRect.bottom : containerRect.bottom, containerRect.bottom);
+    const left = Math.max(innerRect ? innerRect.left : containerRect.left, containerRect.left);
+    const right = Math.min(innerRect ? innerRect.right : containerRect.right, containerRect.right);
+
+    if (bottom <= top || right <= left) return null;
+    return { top, bottom, left, right };
+  }
+
+  private isPointInDrawableArea(clientY: number, clientX: number): boolean {
+    const rect = this.getDrawableClipRect();
+    if (!rect) return false;
+    return clientY >= rect.top && clientY <= rect.bottom &&
+      clientX >= rect.left && clientX <= rect.right;
+  }
+  // ── Coordinate helpers ───────────────────────────────────────────────────────
+
+  private getPageEl(page: number = this.currentPage()): HTMLElement | null {
+    return document.querySelector(
+      `.pdfViewer .page[data-page-number="${page}"]`
+    ) as HTMLElement | null;
+  }
+
+  /** Convert mouse event to page-% coordinates */
+  private mouseToPagePct(e: MouseEvent): { pctX: number; pctY: number } | null {
+    const pageEl = this.getPageEl();
+    if (!pageEl) return null;
+    const rect = pageEl.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return null;
+    return {
+      pctX: ((e.clientX - rect.left) / rect.width) * 100,
+      pctY: ((e.clientY - rect.top) / rect.height) * 100
+    };
+  }
+
+  /** Convert page-% rect to viewport px for popup positioning */
+  private pagePctToViewportPx(rect: { x: number; y: number; width: number; height: number }): { left: number; top: number } | null {
+    const pageEl = this.getPageEl();
+    if (!pageEl) return null;
+    const pr = pageEl.getBoundingClientRect();
+    return {
+      left: pr.left + (rect.x / 100) * pr.width,
+      top: pr.top + ((rect.y + rect.height) / 100) * pr.height + 10
+    };
+  }
 
   // ── File handling ─────────────────────────────────────────────────────────────
 
@@ -146,7 +376,11 @@ export class PdfFieldSelectionComponent implements OnDestroy {
   // ── PDF viewer events ─────────────────────────────────────────────────────────
 
   onPdfLoaded(_e: PdfLoadedEvent): void {
-    setTimeout(() => { this._pageReady = true; this.pageRendered.set(true); }, PAGE_READY_DELAY);
+    setTimeout(() => {
+      this._pageReady = true;
+      this.pageRendered.set(true);
+      this.startRenderLoop();
+    }, PAGE_READY_DELAY);
   }
 
   onPageChange(p: number | undefined): void {
@@ -155,265 +389,174 @@ export class PdfFieldSelectionComponent implements OnDestroy {
     this.pageRendered.set(false);
     this._pageReady = false;
     this.extractor.getPageItems(page);
-    setTimeout(() => { this._pageReady = true; this.pageRendered.set(true); }, PAGE_READY_DELAY);
+    setTimeout(() => {
+      this._pageReady = true;
+      this.pageRendered.set(true);
+    }, PAGE_READY_DELAY);
   }
 
   toggleDrawMode(): void {
     this.drawModeActive.update(v => !v);
-    if (!this.drawModeActive()) this.cancelField();
-  }
-
-  // ── Core coordinate helper ────────────────────────────────────────────────────
-
-  /**
-   * Get the rendered .page element for the current page.
-   */
-  private getPageEl(): HTMLElement | null {
-    return document.querySelector(
-      `.pdfViewer .page[data-page-number="${this.currentPage()}"]`
-    ) as HTMLElement | null;
-  }
-
-  /**
-   * THE KEY METHOD — converts a mouse event to a scroll-stable PxBox point.
-   *
-   * Returns { px, py } = pixel offsets from .pdf-host top-left corner,
-   * accounting for how far the scroll container has been scrolled.
-   *
-   * Formula:
-   *   scrollContainer.scrollTop  = how many px the user has scrolled down
-   *   pageRect.top - hostRect.top = where the page is relative to host IN THE VIEWPORT
-   *                                 (this changes as user scrolls)
-   *
-   *   px from host top = (pageRect.top - hostRect.top) + scrollTop + (mouse % * pageHeight)
-   *
-   * Because both the scroll-change and the viewport-offset cancel each other out,
-   * the result is always measured from the ABSOLUTE top of .pdf-host.
-   */
-  private mouseToPxFromHost(e: MouseEvent): { px: number; py: number; pagePctX: number; pagePctY: number } | null {
-    const pageEl   = this.getPageEl();
-    const hostEl   = this.pdfHostEl?.nativeElement;
-    const scrollEl = this.scrollContainerEl?.nativeElement;
-    if (!pageEl || !hostEl || !scrollEl) return null;
-
-    const pageRect = pageEl.getBoundingClientRect();
-    const hostRect = hostEl.getBoundingClientRect();
-
-    // Mouse position as % of the page element (0–100)
-    const pagePctX = ((e.clientX - pageRect.left) / pageRect.width)  * 100;
-    const pagePctY = ((e.clientY - pageRect.top)  / pageRect.height) * 100;
-
-    // Page offset from host top-left IN THE VIEWPORT (changes with scroll)
-    const viewportOffsetLeft = pageRect.left - hostRect.left;
-    const viewportOffsetTop  = pageRect.top  - hostRect.top;
-
-    // Scroll offsets — how far the container has been scrolled
-    const scrollLeft = scrollEl.scrollLeft;
-    const scrollTop  = scrollEl.scrollTop;
-
-    // SCROLL-STABLE px from host top-left:
-    // viewport offset + scroll = absolute offset from host origin
-    const pxFromHostLeft = viewportOffsetLeft + scrollLeft + (pagePctX / 100) * pageRect.width;
-    const pxFromHostTop  = viewportOffsetTop  + scrollTop  + (pagePctY / 100) * pageRect.height;
-
-    return { px: pxFromHostLeft, py: pxFromHostTop, pagePctX, pagePctY };
-  }
-
-  /**
-   * Convert a page-% box to a scroll-stable PxBox from host top-left.
-   * Used when rendering saved field boxes.
-   *
-   * This is called once when we need to render — it uses offsetTop/offsetLeft
-   * (not getBoundingClientRect) so it's NOT affected by scroll position.
-   */
-  fieldPxBox(f: TemplateField): PxBox {
-    const pageEl = this.getPageEl();
-    const hostEl = this.pdfHostEl?.nativeElement;
-
-    if (!pageEl || !hostEl) {
-      // Fallback: return approximate px from stored px if available
-      return { left: f.pxLeft ?? 0, top: f.pxTop ?? 0, width: f.pxWidth ?? 100, height: f.pxHeight ?? 20 };
+    if (!this.drawModeActive()) {
+      this.cancelField();
+    } else {
+      this.startRenderLoop();
     }
-
-    // offsetTop/offsetLeft give position relative to offsetParent (scroll-stable!)
-    // We walk up the offset chain until we reach the host element
-    let el: HTMLElement | null = pageEl;
-    let offsetTop  = 0;
-    let offsetLeft = 0;
-
-    while (el && el !== hostEl) {
-      offsetTop  += el.offsetTop;
-      offsetLeft += el.offsetLeft;
-      el = el.offsetParent as HTMLElement | null;
-    }
-
-    // Convert page-% to px
-    return {
-      left:   offsetLeft + (f.x      / 100) * pageEl.offsetWidth,
-      top:    offsetTop  + (f.y      / 100) * pageEl.offsetHeight,
-      width:             (f.width  / 100) * pageEl.offsetWidth,
-      height:            (f.height / 100) * pageEl.offsetHeight
-    };
   }
 
-  // ── Mouse draw handlers ───────────────────────────────────────────────────────
+  // ── CANVAS MOUSE HANDLERS (click + drag) ───────────────────────────────────
 
-  startDraw(e: MouseEvent): void {
+  /**
+   * MOUSEDOWN: Record start position. Track whether mouse moves > 5px (drag).
+   */
+  onCanvasMouseDown(e: MouseEvent): void {
     if (!this.drawModeActive() || !this._pageReady) return;
-    e.preventDefault();
+    if (!this.isPointInDrawableArea(e.clientY, e.clientX)) return; // ignore clicks outside the real visible/scrollable area
 
-    const pos = this.mouseToPxFromHost(e);
-    if (!pos) return;
+    const pct = this.mouseToPagePct(e);
+    if (!pct) return;
 
-    this.pendingBox.set(null);
-    this.drawing.set(true);
-    this._drawStartPx = { x: pos.px, y: pos.py };
-    this._drawStartPagePct = { x: pos.pagePctX, y: pos.pagePctY };
-    this.drawBox.set({ left: pos.px, top: pos.py, width: 0, height: 0 });
+    this.cancelField();
+    this._isDragging = true;
+    this._dragMoved = false;
+    this._dragStart = { clientX: e.clientX, clientY: e.clientY, pctX: pct.pctX, pctY: pct.pctY };
+    this._dragRect = { x: pct.pctX, y: pct.pctY, w: 0, h: 0 };
   }
+  /**
+   * MOUSEMOVE: If dragging, update drag rect. Check if moved enough for drag.
+   */
+  onCanvasMouseMove(e: MouseEvent): void {
+    if (!this._isDragging || !this._dragStart) return;
 
-  moveDraw(e: MouseEvent): void {
-    if (!this.drawing() || !this._drawStartPx || !this._drawStartPagePct) return;
-    e.preventDefault();
+    const dx = Math.abs(e.clientX - this._dragStart.clientX);
+    const dy = Math.abs(e.clientY - this._dragStart.clientY);
+    if (dx > DRAG_THRESHOLD || dy > DRAG_THRESHOLD) {
+      this._dragMoved = true;
+    }
 
-    const pos = this.mouseToPxFromHost(e);
-    if (!pos) return;
+    if (!this._dragMoved) return;
 
-    const startPx      = this._drawStartPx;
-    const startPagePct = this._drawStartPagePct;
+    // Clamp the drag point to the drawable area so the preview box
+    // never tries to extend past the visible/clipped boundary.
+    const clampedX = Math.min(
+      Math.max(e.clientX, this.getDrawableClipRect()?.left ?? e.clientX),
+      this.getDrawableClipRect()?.right ?? e.clientX
+    );
+    const clampedY = Math.min(
+      Math.max(e.clientY, this.getDrawableClipRect()?.top ?? e.clientY),
+      this.getDrawableClipRect()?.bottom ?? e.clientY
+    );
 
-    // PxBox for live rendering (scroll-stable)
-    this.drawBox.set({
-      left:   Math.min(startPx.x, pos.px),
-      top:    Math.min(startPx.y, pos.py),
-      width:  Math.abs(pos.px - startPx.x),
-      height: Math.abs(pos.py - startPx.y)
-    });
+    const pct = this.mouseToPagePct({ clientX: clampedX, clientY: clampedY } as MouseEvent);
+    if (!pct) return;
 
-    // Page-% rect for text extraction
-    this._currentPagePctRect = {
-      x:      Math.min(startPagePct.x, pos.pagePctX),
-      y:      Math.min(startPagePct.y, pos.pagePctY),
-      width:  Math.abs(pos.pagePctX - startPagePct.x),
-      height: Math.abs(pos.pagePctY - startPagePct.y)
+    this._dragRect = {
+      x: Math.min(this._dragStart.pctX, pct.pctX),
+      y: Math.min(this._dragStart.pctY, pct.pctY),
+      w: Math.abs(pct.pctX - this._dragStart.pctX),
+      h: Math.abs(pct.pctY - this._dragStart.pctY)
     };
   }
 
-  async endDraw(e?: MouseEvent): Promise<void> {
-    if (!this.drawing()) return;
-    this.drawing.set(false);
+  /**
+   * MOUSEUP: End click or drag.
+   * - If dragged → use the drag rect
+   * - If clicked → create default 30%×5% box
+   */
+  async onCanvasMouseUp(e: MouseEvent): Promise<void> {
+    if (!this._isDragging) return;
+    this._isDragging = false;
+    const dragRect = this._dragRect;
+    this._dragRect = null;
+    const start = this._dragStart;
+    this._dragStart = null;
 
-    const pxBox      = this.drawBox();
-    const pagePctRect = this._currentPagePctRect;
-    this.drawBox.set(null);
-    this._drawStartPx       = null;
-    this._drawStartPagePct  = null;
-    this._currentPagePctRect = null;
+    let rect: { x: number; y: number; width: number; height: number };
 
-    if (!pxBox || !pagePctRect || pagePctRect.width < 1.5 || pagePctRect.height < 0.5) return;
+    if (this._dragMoved && dragRect && dragRect.w > 1 && dragRect.h > 0.5) {
+      rect = { x: dragRect.x, y: dragRect.y, width: dragRect.w, height: dragRect.h };
+    } else if (start) {
+      // Click: default box centered at click
+      const boxW = 30, boxH = 5;
+      rect = {
+        x: Math.max(0, Math.min(100 - boxW, start.pctX - boxW / 2)),
+        y: Math.max(0, Math.min(100 - boxH, start.pctY - boxH / 2)),
+        width: boxW, height: boxH
+      };
+    } else {
+      return;
+    }
 
-    // Extract text using page-% coords
+    this._pendingRect = rect;
+
     this.extracting.set(true);
     const pageEl = this.getPageEl();
-    const result = await this.extractor.queryBox(pagePctRect, pageEl, this.currentPage());
-    this.extracting.set(false);
-
-    // Popup appears just below the drawn box (scroll-stable px)
-    this.pendingBox.set(pxBox);
-    this.pendingPdfBox.set(result.pdfBox);
-    this.pendingName.set(result.extractedKey);
-    this.pendingValue.set(result.extractedValue);
-
-    setTimeout(() => this.nameInputEl?.nativeElement?.focus(), 50);
+    try {
+      const result = await this.extractor.queryBox(rect, pageEl, this.currentPage());
+      const vp = this.pagePctToViewportPx(rect);
+      if (vp) this.popupPx.set(vp);
+      this.pendingName.set(result.extractedKey);
+      this.pendingValue.set(result.extractedValue);
+      setTimeout(() => this.nameInputEl?.nativeElement?.focus(), 50);
+    } finally {
+      this.extracting.set(false);
+    }
   }
 
-  onOverlayMouseLeave(e: MouseEvent): void {
-    if (this.drawing()) this.endDraw(e);
+  onCanvasMouseLeave(e: MouseEvent): void {
+    if (this._isDragging) this.onCanvasMouseUp(e);
   }
 
   // ── Popup confirm / cancel ────────────────────────────────────────────────────
 
   confirmField(): void {
-    const pxBox  = this.pendingBox();
-    const pdfBox = this.pendingPdfBox();
-    if (!pxBox || !pdfBox) return;
+    if (!this._pendingRect) return;
 
-    const name  = this.pendingName().trim() || 'New Field';
+    const name = this.pendingName().trim() || 'New Field';
     const value = this.pendingValue().trim();
     const order = this.template.fields.length + 1;
 
-    // Convert the pxBox back to page-% for storage on the field model
-    const pageEl = this.getPageEl();
-    const hostEl = this.pdfHostEl?.nativeElement;
-    let pagePct = { x: 0, y: 0, width: 0, height: 0 };
-
-    if (pageEl && hostEl) {
-      let el: HTMLElement | null = pageEl;
-      let offsetTop = 0; let offsetLeft = 0;
-      while (el && el !== hostEl) {
-        offsetTop  += el.offsetTop;
-        offsetLeft += el.offsetLeft;
-        el = el.offsetParent as HTMLElement | null;
-      }
-      pagePct = {
-        x:      ((pxBox.left   - offsetLeft) / pageEl.offsetWidth)  * 100,
-        y:      ((pxBox.top    - offsetTop)  / pageEl.offsetHeight) * 100,
-        width:  (pxBox.width                 / pageEl.offsetWidth)  * 100,
-        height: (pxBox.height                / pageEl.offsetHeight) * 100
-      };
-    }
-
     const field: TemplateField = {
-      id:         'f_' + Date.now(),
-      name,
-      dataType:   'Text',
-      validation: 'Required',
-      order,
-      page:       this.currentPage(),
-      color:      PALETTE[(order - 1) % PALETTE.length],
-
-      // page-% for storage / re-rendering
-      x: pagePct.x, y: pagePct.y, width: pagePct.width, height: pagePct.height,
-
-      // scroll-stable px stored for instant rendering without recalculation
-      pxLeft: pxBox.left, pxTop: pxBox.top, pxWidth: pxBox.width, pxHeight: pxBox.height,
-
-      pdfX: pdfBox.x, pdfY: pdfBox.y, pdfWidth: pdfBox.width, pdfHeight: pdfBox.height,
-
-      extractedKey:   this.pendingName().trim(),
-      extractedValue: value,
-      sampleValue:    value
+      id: 'f_' + Date.now(),
+      name, dataType: 'Text', validation: 'Required',
+      order, page: this.currentPage(),
+      color: PALETTE[(order - 1) % PALETTE.length],
+      x: this._pendingRect.x, y: this._pendingRect.y,
+      width: this._pendingRect.width, height: this._pendingRect.height,
+      extractedKey: this.pendingName().trim(),
+      extractedValue: value, sampleValue: value
     };
 
     this.templateChange.emit({ ...this.template, fields: [...this.template.fields, field] });
-    this.pendingBox.set(null);
-    this.pendingPdfBox.set(null);
+    this._pendingRect = null;
+    this.popupPx.set(null);
     this.pendingName.set('');
     this.pendingValue.set('');
+    this.drawModeActive.set(false);
   }
 
   cancelField(): void {
-    this.pendingBox.set(null);
-    this.pendingPdfBox.set(null);
+    this._pendingRect = null;
+    this._dragRect = null;
+    this.popupPx.set(null);
     this.pendingName.set('');
     this.pendingValue.set('');
+    this._isDragging = false;
+    this._dragStart = null;
   }
 
   // ── Field panel ───────────────────────────────────────────────────────────────
 
   selectField(f: TemplateField): void { this.selectedField.set(f); }
-
   removeField(f: TemplateField): void {
     this.templateChange.emit({ ...this.template, fields: this.template.fields.filter(x => x.id !== f.id) });
     if (this.selectedField()?.id === f.id) this.selectedField.set(null);
   }
-
   clearAllFields(): void {
     if (!confirm('Remove all marked fields?')) return;
     this.templateChange.emit({ ...this.template, fields: [] });
     this.selectedField.set(null);
   }
-
   addFieldManually(): void {
     const order = this.template.fields.length + 1;
     const field: TemplateField = {
@@ -421,20 +564,16 @@ export class PdfFieldSelectionComponent implements OnDestroy {
       dataType: 'Text', validation: 'Required', order,
       page: this.currentPage(), color: PALETTE[(order - 1) % PALETTE.length],
       x: 10, y: 10 + order * 5, width: 30, height: 4,
-      pxLeft: 50, pxTop: 50 + order * 30, pxWidth: 200, pxHeight: 20,
-      pdfX: 10, pdfY: 10 + order * 5, pdfWidth: 30, pdfHeight: 4,
       extractedKey: '', extractedValue: '', sampleValue: ''
     };
     this.templateChange.emit({ ...this.template, fields: [...this.template.fields, field] });
   }
-
   nextColor(): string { return PALETTE[this.template.fields.length % PALETTE.length]; }
 
-  /** Keep popup from overflowing right edge of host */
-  popupLeft(box: PxBox): number {
-    const hostEl = this.pdfHostEl?.nativeElement;
-    if (!hostEl) return box.left;
-    const maxLeft = hostEl.offsetWidth - 290; // popup ~280px wide
-    return Math.min(box.left, maxLeft);
+  popupLeft(): number {
+    const px = this.popupPx();
+    if (!px) return 0;
+    return Math.min(px.left, window.innerWidth - 300);
   }
+  popupTop(): number { return this.popupPx()?.top ?? 0; }
 }
