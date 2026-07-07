@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// template.model.ts
+// template.model.ts — Consolidated (no duplicate interfaces)
 // ─────────────────────────────────────────────────────────────────────────────
 
 export type DocumentType   = 'Service Quote' | 'Sales Quote' | 'Submittal Sheet' | 'BOM' | 'Quotation';
@@ -29,6 +29,13 @@ export interface TemplateField {
   pdfY?:      number;
   pdfWidth?:  number;
   pdfHeight?: number;
+
+  // Scroll-stable px from .pdf-host top-left (set at draw time, used for rendering)
+  // These NEVER move on scroll — they are measured from the host origin including scroll offset
+  pxLeft?:   number;
+  pxTop?:    number;
+  pxWidth?:  number;
+  pxHeight?: number;
 
   // Text extracted from the drawn region
   extractedKey?:   string;   // auto-detected label from the left column
