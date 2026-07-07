@@ -1,0 +1,123 @@
+<div>
+  <nav class="text-xs text-slate-400 mb-3 flex items-center gap-1.5">
+    <a routerLink="/jobs/new" class="hover:text-slate-600">Jobs</a>
+    <span>/</span>
+    <span class="text-slate-600">{{ job()?.jobName }}</span>
+    <span>/</span>
+    <span class="text-slate-800 font-medium">BOM</span>
+  </nav>
+
+  <div class="mb-6 flex items-center justify-between">
+    <div>
+      <h1 class="text-xl font-semibold text-slate-800">{{ job()?.jobName }}</h1>
+      <p class="text-sm text-slate-500 mt-1">Step 4 of 4 — Review the generated BOM before finalizing</p>
+    </div>
+    <div class="flex gap-2">
+      <button type="button" (click)="exportExcel()"
+              class="px-3 py-2 text-sm rounded-md border border-slate-300 text-slate-600 hover:bg-slate-50">
+        ⬇ Export Excel
+      </button>
+      <button type="button" (click)="exportPdf()"
+              class="px-3 py-2 text-sm rounded-md border border-slate-300 text-slate-600 hover:bg-slate-50">
+        ⬇ Export PDF
+      </button>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
+    <div class="bg-white rounded-lg border border-slate-200 p-4">
+      <p class="text-xs text-slate-400">Total Rows</p>
+      <p class="text-2xl font-semibold text-slate-800 mt-1">{{ items().length }}</p>
+    </div>
+    <div class="bg-white rounded-lg border border-slate-200 p-4">
+      <p class="text-xs text-slate-400">Total Quantity</p>
+      <p class="text-2xl font-semibold text-slate-800 mt-1">{{ totalQuantity() }}</p>
+    </div>
+    <div class="bg-white rounded-lg border border-slate-200 p-4">
+      <p class="text-xs text-slate-400">Distinct Materials</p>
+      <p class="text-2xl font-semibold text-slate-800 mt-1">{{ distinctMaterials() }}</p>
+    </div>
+    <div class="bg-white rounded-lg border border-slate-200 p-4">
+      <p class="text-xs text-slate-400">Template</p>
+      <p class="text-sm font-medium text-slate-800 mt-2 truncate">{{ job()?.template }}</p>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-lg border border-slate-200 overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead class="bg-slate-50 border-b border-slate-200">
+          <tr class="text-left text-xs text-slate-500">
+            <th class="px-4 py-3 font-medium">S.No</th>
+            <th class="px-4 py-3 font-medium">Part Number</th>
+            <th class="px-4 py-3 font-medium">Description</th>
+            <th class="px-4 py-3 font-medium">Qty</th>
+            <th class="px-4 py-3 font-medium">Unit</th>
+            <th class="px-4 py-3 font-medium">Material</th>
+            <th class="px-4 py-3 font-medium">Remarks</th>
+            <th class="px-4 py-3 font-medium text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of pagedItems(); track item.id) {
+            <tr class="border-b border-slate-100 last:border-0 hover:bg-slate-50/60">
+              <td class="px-4 py-2.5 text-slate-500">{{ item.slNo }}</td>
+              <td class="px-4 py-2.5">
+                <input type="text" [(ngModel)]="item.partNumber" class="w-full bg-transparent focus:outline-none focus:bg-blue-50 rounded px-1" />
+              </td>
+              <td class="px-4 py-2.5">
+                <input type="text" [(ngModel)]="item.description" class="w-full bg-transparent focus:outline-none focus:bg-blue-50 rounded px-1" />
+              </td>
+              <td class="px-4 py-2.5 w-20">
+                <input type="number" [(ngModel)]="item.quantity" class="w-full bg-transparent focus:outline-none focus:bg-blue-50 rounded px-1" />
+              </td>
+              <td class="px-4 py-2.5 w-20 text-slate-600">{{ item.unit }}</td>
+              <td class="px-4 py-2.5 text-slate-600">{{ item.material }}</td>
+              <td class="px-4 py-2.5">
+                <input type="text" [(ngModel)]="item.remarks" class="w-full bg-transparent focus:outline-none focus:bg-blue-50 rounded px-1" />
+              </td>
+              <td class="px-4 py-2.5 text-right">
+                <button type="button" (click)="removeRow(item.id)" class="text-xs text-red-500 hover:text-red-700">Remove</button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="8" class="px-4 py-10 text-center text-slate-400 text-sm">No BOM rows yet. Add one below.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="px-4 py-3 border-t border-slate-200 flex items-center justify-between">
+      <button type="button" (click)="addRow()" class="text-sm text-blue-600 hover:text-blue-700 font-medium">
+        + Add Row
+      </button>
+
+      @if (totalPages() > 1) {
+        <div class="flex items-center gap-2 text-sm text-slate-500">
+          <button type="button" (click)="prevPage()" [disabled]="page() === 1"
+                  class="px-2 py-1 rounded border border-slate-300 disabled:opacity-40">‹</button>
+          <span>Page {{ page() }} of {{ totalPages() }}</span>
+          <button type="button" (click)="nextPage()" [disabled]="page() === totalPages()"
+                  class="px-2 py-1 rounded border border-slate-300 disabled:opacity-40">›</button>
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="mt-4 text-xs text-slate-400 flex items-center justify-between">
+    <span>Created by {{ job()?.createdBy }} · {{ job()?.createdAt | date: 'medium' }}</span>
+    <span>Job {{ job()?.jobNumber }}</span>
+  </div>
+
+  <div class="flex justify-between items-center mt-6">
+    <button type="button" (click)="onBack()" class="px-4 py-2 text-sm rounded-md border border-slate-300 text-slate-600 hover:bg-slate-50">
+      ← Back
+    </button>
+    <button type="button" (click)="onFinalize()"
+            class="px-4 py-2 text-sm rounded-md bg-blue-600 text-white hover:bg-blue-700">
+      Finalize & Save BOM
+    </button>
+  </div>
+</div>

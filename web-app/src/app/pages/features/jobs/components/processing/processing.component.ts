@@ -1,0 +1,71 @@
+import { Component, OnDestroy, OnInit, signal } from '@angular/core';
+import { Router } from '@angular/router';
+import { JobService } from '../../services/job.service';
+
+interface ProcessingStep {
+  label: string;
+  status: 'pending' | 'active' | 'done';
+}
+
+@Component({
+  selector: 'app-processing',
+  standalone: true,
+  templateUrl: './processing.component.html'
+})
+export class ProcessingComponent implements OnInit, OnDestroy {
+  get job() {
+    return this.jobService.draftJob;
+  }
+
+  progress = signal(0);
+  steps = signal<ProcessingStep[]>([
+    { label: 'Parsing PDF geometry', status: 'pending' },
+    { label: 'Matching template fields', status: 'pending' },
+    { label: 'Validating extracted values', status: 'pending' },
+    { label: 'Building BOM table', status: 'pending' }
+  ]);
+
+  private timer?: ReturnType<typeof setInterval>;
+
+  constructor(private readonly router: Router, private readonly jobService: JobService) {}
+
+  ngOnInit(): void {
+    if (!this.job()) {
+      this.router.navigate(['/jobs/new']);
+      return;
+    }
+    this.runSimulatedProcessing();
+  }
+
+  ngOnDestroy(): void {
+    if (this.timer) clearInterval(this.timer);
+  }
+
+  private runSimulatedProcessing(): void {
+    const stepCount = this.steps().length;
+    this.timer = setInterval(() => {
+      const next = Math.min(this.progress() + 4, 100);
+      this.progress.set(next);
+
+      const activeIndex = Math.min(Math.floor((next / 100) * stepCount), stepCount - 1);
+      this.steps.update(list =>
+        list.map((s, i) => ({
+          ...s,
+          status: i < activeIndex ? 'done' : i === activeIndex ? 'active' : 'pending'
+        }))
+      );
+
+      if (next >= 100) {
+        this.steps.update(list => list.map(s => ({ ...s, status: 'done' })));
+        clearInterval(this.timer);
+        setTimeout(() => this.router.navigate(['/jobs/bom']), 500);
+      }
+    }, 160);
+  }
+
+  onCancel(): void {
+    if (this.timer) clearInterval(this.timer);
+    this.jobService.clearDraftJob();
+    this.router.navigate(['/jobs/new']);
+  }
+}

@@ -13,7 +13,14 @@ export const routes: Routes = [
       { path: 'document-processing', component: PlaceholderComponent, data: { title: 'Document Processing' } },
       { path: 'bom-generation', component: PlaceholderComponent, data: { title: 'BOM Generation' } },
       { path: 'misys-lookup', component: PlaceholderComponent, data: { title: 'MISYS Lookup' } },
+        {
+        path: 'jobs',
+        loadChildren: () => import('./pages/features/jobs/jobs.routes').then(m => m.JOBS_ROUTES)
+      },
       {
+        path: 'job-history',
+        loadChildren: () => import('./pages/features/job-history/job-history.routes').then(m => m.JOB_HISTORY_ROUTES)
+      },{
         path: 'template-management',
         loadChildren: () =>
           import('./pages/features/template-management/template-management.routes').then(

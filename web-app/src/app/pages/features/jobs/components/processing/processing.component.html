@@ -1,0 +1,43 @@
+<div class="max-w-xl mx-auto text-center pt-10">
+  <h1 class="text-xl font-semibold text-slate-800">Generating BOM</h1>
+  <p class="text-sm text-slate-500 mt-1">Step 3 of 4 — {{ job()?.jobName }}</p>
+
+  <div class="relative w-40 h-40 mx-auto my-10">
+    <svg viewBox="0 0 120 120" class="w-full h-full -rotate-90">
+      <circle cx="60" cy="60" r="52" fill="none" stroke="#e2e8f0" stroke-width="10"></circle>
+      <circle cx="60" cy="60" r="52" fill="none" stroke="#2563eb" stroke-width="10"
+              stroke-linecap="round"
+              [attr.stroke-dasharray]="326.7"
+              [attr.stroke-dashoffset]="326.7 - (326.7 * progress()) / 100"
+              style="transition: stroke-dashoffset 0.4s linear"></circle>
+    </svg>
+    <div class="absolute inset-0 flex items-center justify-center">
+      <span class="text-2xl font-semibold text-slate-800">{{ progress() }}%</span>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-lg border border-slate-200 p-5 text-left space-y-3 max-w-sm mx-auto">
+    @for (step of steps(); track step.label) {
+      <div class="flex items-center gap-3">
+        <span class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] shrink-0"
+              [class.bg-emerald-500]="step.status === 'done'" [class.text-white]="step.status === 'done'"
+              [class.bg-blue-600]="step.status === 'active'"
+              [class.text-white]="step.status === 'active'"
+              [class.bg-slate-200]="step.status === 'pending'" [class.text-slate-400]="step.status === 'pending'">
+          @if (step.status === 'done') { ✓ } @else { ● }
+        </span>
+        <span class="text-sm" [class.text-slate-800]="step.status !== 'pending'" [class.text-slate-400]="step.status === 'pending'">
+          {{ step.label }}
+        </span>
+        @if (step.status === 'active') {
+          <span class="text-xs text-blue-600 ml-auto animate-pulse">in progress…</span>
+        }
+      </div>
+    }
+  </div>
+
+  <button type="button" (click)="onCancel()"
+          class="mt-8 px-4 py-2 text-sm rounded-md border border-slate-300 text-slate-600 hover:bg-red-50 hover:border-red-300 hover:text-red-600">
+    Cancel Job
+  </button>
+</div>

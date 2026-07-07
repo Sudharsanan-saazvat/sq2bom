@@ -1,0 +1,91 @@
+<div>
+  <div class="mb-6 flex items-center justify-between">
+    <div>
+      <h1 class="text-xl font-semibold text-slate-800">{{ job()?.jobName || 'Extraction Review' }}</h1>
+      <p class="text-sm text-slate-500 mt-1">Step 2 of 4 — Review extracted data against the source PDF</p>
+    </div>
+    <span class="text-xs px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 font-medium">{{ job()?.jobNumber }}</span>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-5" style="height: calc(100vh - 220px)">
+    <!-- PDF preview panel -->
+    <div class="bg-white rounded-lg border border-slate-200 flex flex-col overflow-hidden">
+      <div class="px-4 py-3 border-b border-slate-200 text-sm font-medium text-slate-700 flex items-center justify-between">
+        <span>Source Document</span>
+        <span class="text-xs text-slate-400">{{ job()?.pdfFileName }}</span>
+      </div>
+      @if (job()?.pdfFileUrl) {
+        <ngx-extended-pdf-viewer
+          [src]="job()?.pdfFileUrl"
+          [showToolbar]="true"
+          [showSidebarButton]="false"
+          [showFindButton]="false"
+          [showPagingButtons]="true"
+          [showZoomButtons]="true"
+          [showPresentationModeButton]="false"
+          [showOpenFileButton]="false"
+          [showPrintButton]="false"
+          [showDownloadButton]="false"
+          [showSecondaryToolbarButton]="false"
+          [showRotateButton]="false"
+          [showHandToolButton]="false"
+          [showSpreadButton]="false"
+          [showPropertiesButton]="false"
+          [showBorders]="false"
+          [textLayer]="true"
+          [zoom]="'page-width'"
+          height="100%"
+          class="flex-1"
+          style="display:block; width:100%;">
+        </ngx-extended-pdf-viewer>
+      } @else {
+        <div class="flex-1 flex items-center justify-center bg-slate-50 text-slate-400 text-sm">
+          <div class="text-center">
+            <div class="text-4xl mb-2">📄</div>
+            <p>No PDF loaded yet</p>
+            <p class="text-xs mt-1">Upload a PDF on the previous step first.</p>
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- Data review panel -->
+    <div class="bg-white rounded-lg border border-slate-200 flex flex-col overflow-hidden">
+      <div class="px-4 py-3 border-b border-slate-200 text-sm font-medium text-slate-700">
+        Extracted Fields
+      </div>
+      <div class="flex-1 overflow-y-auto p-4 space-y-3">
+        @for (field of fields(); track field.key) {
+          <div class="border border-slate-200 rounded-md p-3">
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="text-xs font-medium text-slate-500">{{ field.label }}</label>
+              <span class="text-[11px] px-2 py-0.5 rounded-full font-medium"
+                    [class.bg-emerald-100]="field.status === 'valid'" [class.text-emerald-700]="field.status === 'valid'"
+                    [class.bg-amber-100]="field.status === 'warning'" [class.text-amber-700]="field.status === 'warning'"
+                    [class.bg-red-100]="field.status === 'error'" [class.text-red-700]="field.status === 'error'">
+                {{ field.confidence }}% confidence
+              </span>
+            </div>
+            <input type="text" [(ngModel)]="field.value"
+                   class="w-full border border-slate-300 rounded px-2.5 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="flex justify-between items-center mt-5">
+    <button type="button" (click)="onBack()" class="px-4 py-2 text-sm rounded-md border border-slate-300 text-slate-600 hover:bg-slate-50">
+      ← Back
+    </button>
+    <div class="flex items-center gap-3">
+      @if (errorCount() > 0) {
+        <span class="text-xs text-red-600">{{ errorCount() }} field(s) need attention</span>
+      }
+      <button type="button" (click)="onContinue()"
+              class="px-4 py-2 text-sm rounded-md bg-blue-600 text-white hover:bg-blue-700">
+        Continue to Processing →
+      </button>
+    </div>
+  </div>
+</div>

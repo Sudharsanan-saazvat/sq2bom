@@ -16,6 +16,17 @@ export class SidebarComponent {
   readonly navItems = signal<NavItem[]>([
     { label: 'Dashboard', icon: 'grid', route: '/dashboard' },
     {
+      label: 'Job Management',
+      icon: 'job',
+      expanded: false,
+      children: [
+        { label: 'New Job', icon: 'dot', route: '/jobs/new' },
+        { label: 'Extraction', icon: 'dot', route: '/jobs/extraction' },
+        { label: 'BOM', icon: 'dot', route: '/jobs/bom' }
+      ]
+    },
+    { label: 'Job History', icon: 'history', route: '/job-history' },
+    {
       label: 'Document Processing',
       icon: 'file',
       children: [{ label: 'Inbox', icon: 'dot', route: '/document-processing' }]
