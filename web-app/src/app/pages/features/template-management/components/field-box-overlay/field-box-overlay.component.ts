@@ -4,7 +4,7 @@
 
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TemplateField } from '../../models/template.model';
+import { TemplateField } from '../../../../../models/template.model';
 
 /**
  * Renders one field bounding box on top of the PDF page.

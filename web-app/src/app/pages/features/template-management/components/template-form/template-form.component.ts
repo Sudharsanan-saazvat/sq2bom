@@ -13,10 +13,9 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 
-import { TemplateService } from '../../services/template.service';
-import { DocTemplate, DocumentType } from '../../models/template.model';
+import { TemplateService } from '../../../../../services/template.service';
+import { DocTemplate, DocumentType } from '../../../../../models/template.model';
 
-import { TemplateListComponent } from '../template-list/template-list.component';
 import { PdfFieldSelectionComponent } from '../tabs/pdf-field-selection/pdf-field-selection.component';
 import { FieldConfigurationComponent } from '../tabs/field-configuration/field-configuration.component';
 import { ReviewSaveComponent } from '../tabs/review-save/review-save.component';
@@ -42,7 +41,6 @@ const EMPTY_TEMPLATE: DocTemplate = {
     CommonModule,
     FormsModule,
     RouterModule,
-    TemplateListComponent,
     PdfFieldSelectionComponent,
     FieldConfigurationComponent,
     ReviewSaveComponent
@@ -140,16 +138,7 @@ export class TemplateFormComponent implements OnInit {
     const request = this.isEditMode() && current.id
       ? this.templateService.updateTemplate(current.id, current)
       : this.templateService.createTemplate({
-          name:          current.name,
-          description:   current.description,
-          documentType:  current.documentType,
-          version:       current.version,
-          isDefault:     current.isDefault,
-          status:        current.status,
-          fileName:      current.fileName,
-          fileSizeLabel: current.fileSizeLabel,
-          fileUrl:       current.fileUrl,
-          fields:        current.fields
+          ...current
         });
 
     request.subscribe({

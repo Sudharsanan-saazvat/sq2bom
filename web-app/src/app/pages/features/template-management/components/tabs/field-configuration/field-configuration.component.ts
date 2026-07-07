@@ -5,7 +5,7 @@
 import { Component, EventEmitter, Input, Output, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { DocTemplate, TemplateField, FieldDataType, ValidationRule } from '../../../models/template.model';
+import { DocTemplate, TemplateField, FieldDataType, ValidationRule } from '../../../../../../models/template.model';
 
 const PALETTE = ['#22c55e', '#3b82f6', '#f97316', '#a855f7', '#ef4444', '#14b8a6'];
 

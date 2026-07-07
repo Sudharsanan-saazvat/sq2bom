@@ -19,8 +19,8 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { NgxExtendedPdfViewerModule, PdfLoadedEvent } from 'ngx-extended-pdf-viewer';
-import { DocTemplate, TemplateField } from '../../../models/template.model';
-import { PdfTextExtractorService } from '../../../services/pdf-text-extractor.service';
+import { DocTemplate, TemplateField } from '../../../../../../models/template.model';
+import { PdfTextExtractorService } from '../../../../../../services/pdf-text-extractor.service';
 
 const PALETTE = ['#22c55e', '#3b82f6', '#f97316', '#a855f7', '#ef4444', '#14b8a6'];
 const PAGE_READY_DELAY = 500;

@@ -1,8 +1,8 @@
 import { Component, OnInit, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
-import { TemplateService } from '../../services/template.service';
-import { DocTemplate } from '../../models/template.model';
+import { TemplateService } from '../../../../../services/template.service';
+import { DocTemplate } from '../../../../../models/template.model';
 
 @Component({
   selector: 'app-template-list',
@@ -39,9 +39,9 @@ export class TemplateListComponent implements OnInit {
 
   fetchTemplates(): void {
     this.loading.set(true);
-    this.templateService.getTemplates().subscribe(list => {
-      this.templates.set(list);
-      this.loading.set(false);
+    this.templateService.getTemplates().subscribe({
+      next: (list: DocTemplate[]) => { this.templates.set(list); this.loading.set(false); },
+      error: (err: Error) => { console.error('Failed to load templates', err); this.loading.set(false); }
     });
   }
 

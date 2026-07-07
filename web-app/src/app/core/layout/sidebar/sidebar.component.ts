@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, RouterLinkActive } from '@angular/router';
-import { NavItem } from '../../models/nav-item.model';
+import { NavItem } from '../../../models/nav-item.model';
 
 @Component({
   selector: 'app-sidebar',

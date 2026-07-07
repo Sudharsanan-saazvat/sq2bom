@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, Output, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { DocTemplate } from '../../../models/template.model';
+import { DocTemplate } from '../../../../../../models/template.model';
 
 @Component({
   selector: 'app-review-save',
