@@ -31,13 +31,13 @@
   <div class="bg-white rounded-lg border border-slate-200 p-4 mb-5 flex flex-wrap gap-3 items-end">
     <div class="flex-1 min-w-[220px]">
       <label class="block text-xs font-medium text-slate-500 mb-1">Search</label>
-      <input type="text" [(ngModel)]="search" (ngModelChange)="page.set(1)" placeholder="Job number or job name"
+      <input type="text" [ngModel]="search()" (ngModelChange)="search.set($event); page.set(1)" placeholder="Job number or job name"
              class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
     </div>
 
     <div class="w-40">
       <label class="block text-xs font-medium text-slate-500 mb-1">Status</label>
-      <select [(ngModel)]="status" (ngModelChange)="page.set(1)"
+      <select [ngModel]="status()" (ngModelChange)="status.set($event); page.set(1)"
               class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
         <option value="All">All</option>
         @for (s of statuses; track s) { <option [value]="s">{{ s }}</option> }
@@ -46,7 +46,7 @@
 
     <div class="w-52">
       <label class="block text-xs font-medium text-slate-500 mb-1">Template</label>
-      <select [(ngModel)]="template" (ngModelChange)="page.set(1)"
+      <select [ngModel]="template()" (ngModelChange)="template.set($event); page.set(1)"
               class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
         <option value="All">All</option>
         @for (t of templates; track t) { <option [value]="t">{{ t }}</option> }
@@ -55,13 +55,13 @@
 
     <div class="w-40">
       <label class="block text-xs font-medium text-slate-500 mb-1">From</label>
-      <input type="date" [(ngModel)]="dateFrom" (ngModelChange)="page.set(1)"
+      <input type="date" [ngModel]="dateFrom()" (ngModelChange)="dateFrom.set($event); page.set(1)"
              class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
     </div>
 
     <div class="w-40">
       <label class="block text-xs font-medium text-slate-500 mb-1">To</label>
-      <input type="date" [(ngModel)]="dateTo" (ngModelChange)="page.set(1)"
+      <input type="date" [ngModel]="dateTo()" (ngModelChange)="dateTo.set($event); page.set(1)"
              class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
     </div>
 

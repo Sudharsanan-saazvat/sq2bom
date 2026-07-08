@@ -16,11 +16,13 @@ const PAGE_SIZE = 5;
 })
 export class JobHistoryListComponent {
   readonly auth = inject(AuthService);
-  search = '';
-  status: JobStatus | 'All' = 'All';
-  template = 'All';
-  dateFrom = '';
-  dateTo = '';
+  
+  // Convert plain properties to reactive Signals
+  search = signal('');
+  status = signal<JobStatus | 'All'>('All');
+  template = signal('All');
+  dateFrom = signal('');
+  dateTo = signal('');
   page = signal(1);
   pageSize = PAGE_SIZE;
 
@@ -32,15 +34,14 @@ export class JobHistoryListComponent {
     this.templates = jobService.templates;
   }
 
+  // Automatically recalculates whenever any underlying filter signal changes
   filteredJobs = computed(() => {
-    // signal read forces recompute; ngModel fields are plain properties so we
-    // recompute via the page signal changing on every filter interaction above
     return this.jobService.filterJobs({
-      search: this.search,
-      status: this.status,
-      template: this.template,
-      dateFrom: this.dateFrom,
-      dateTo: this.dateTo
+      search: this.search(),
+      status: this.status(),
+      template: this.template(),
+      dateFrom: this.dateFrom(),
+      dateTo: this.dateTo()
     });
   });
 
@@ -52,11 +53,11 @@ export class JobHistoryListComponent {
   });
 
   clearFilters(): void {
-    this.search = '';
-    this.status = 'All';
-    this.template = 'All';
-    this.dateFrom = '';
-    this.dateTo = '';
+    this.search.set('');
+    this.status.set('All');
+    this.template.set('All');
+    this.dateFrom.set('');
+    this.dateTo.set('');
     this.page.set(1);
   }
 

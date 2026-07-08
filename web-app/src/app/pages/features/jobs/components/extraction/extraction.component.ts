@@ -11,45 +11,58 @@ import { WorkflowStep, JobStatus } from '../../../../../shared/types/job-workflo
 
 function mockExtractedFields(): ExtractedField[] {
   return [
-    // Unit Configuration
-    { key: 'modelFamily',      label: 'Model Family',       value: 'MissionCritical Vertical', confidence: 96, status: 'valid' },
-    { key: 'coolingConfig',    label: 'Cooling Config',      value: 'DX Packaged',              confidence: 95, status: 'valid' },
-    { key: 'nominalCapacity',  label: 'Nominal Capacity',    value: '7 kW (2.0 tons)',          confidence: 94, status: 'valid' },
-    { key: 'unitConfig',       label: 'Unit Config',         value: 'Upflow (Standard)',        confidence: 93, status: 'valid' },
+    // ── UNIT CONFIGURATION ──
+    { key: 'modelFamily', label: 'Model Family', value: 'MissionCritical Vertical', confidence: 99, status: 'valid' },
+    { key: 'coolingConfig', label: 'Cooling Configuration', value: 'DX Packaged Water Cooled', confidence: 99, status: 'valid' },
+    { key: 'nominalCapacity', label: 'Cooling Capacity (Nominal)', value: '7 kW (2.0 Tons)', confidence: 99, status: 'valid' },
+    { key: 'capacityControl', label: 'Cooling Capacity Control', value: 'Single Circuit Scroll Two-Stage Compressor', confidence: 98, status: 'valid' },
+    { key: 'unitType', label: 'Unit Type Descriptive', value: '7 kW/2.0 Ton (Single 2-Speed) Nom. MC Packaged Air Handling Unit', confidence: 98, status: 'valid' },
+    { key: 'economizer', label: 'Economizer Option', value: 'No Dual-Cool / Economizer Options', confidence: 99, status: 'valid' },
 
-    // Electrical & Condenser Data
-    { key: 'unitPower',        label: 'Unit Power',          value: '277/1/60',                 confidence: 97, status: 'valid' },
-    { key: 'heatRejection',    label: 'Heat Rejection',      value: '34.6 MBh',                 confidence: 91, status: 'valid' },
-    { key: 'ewtLwt',           label: 'EWT / LWT',           value: '85 / 100°F',               confidence: 90, status: 'valid' },
-    { key: 'flowRate',         label: 'Flow Rate',           value: '6.9 GPM',                  confidence: 88, status: 'valid' },
-    { key: 'fluidType',        label: 'Fluid Type',          value: 'Water (100%)',             confidence: 92, status: 'valid' },
-    { key: 'condenserType',    label: 'Condenser Type',      value: 'Coaxial / Plate',          confidence: 89, status: 'valid' },
+    // ── ELECTRICAL & CONDENSER DATA ──
+    { key: 'unitPower', label: 'Main Power Source', value: '277V / 1 Phase / 60Hz', confidence: 99, status: 'valid' },
+    { key: 'unitNameplate', label: 'Unit Nameplate Ratings', value: '25.0 FLA | 28.8 MCA | 40 MOP', confidence: 97, status: 'valid' },
+    { key: 'heatRejection', label: 'Total Heat of Rejection', value: '34.6 MBh', confidence: 98, status: 'valid' },
+    { key: 'ewtLwt', label: 'EWT / LWT Range', value: '85.0°F / 100.0°F', confidence: 99, status: 'valid' },
+    { key: 'flowRate', label: 'Fluid Flow Rate @ PD', value: '4.6 gpm @ 5.4 ft w.g.', confidence: 98, status: 'valid' },
+    { key: 'fluidType', label: 'Condenser Fluid Type', value: 'Water (100%)', confidence: 99, status: 'valid' },
+    { key: 'condenserType', label: 'Coil Construction Type', value: 'Coaxial', confidence: 97, status: 'valid' },
+    { key: 'controlValve', label: 'Condenser Control Valve', value: '2-Way, Modulating (400 psig) [Cv: 7.4]', confidence: 95, status: 'valid' },
+    { key: 'headPressure', label: 'Head Pressure Control', value: 'Electronic 2-Way Control Valve + Low EWT Kit', confidence: 96, status: 'valid' },
 
-    // Air Handling & Fan Data
-    { key: 'airflowRate',      label: 'Airflow Rate',        value: '1,200 CFM',                confidence: 95, status: 'valid' },
-    { key: 'espTsp',           label: 'ESP / TSP',           value: '0.3 / 0.89 in.w.g.',      confidence: 87, status: 'valid' },
-    { key: 'fanType',          label: 'Fan Type',            value: 'ECM Direct Drive',         confidence: 94, status: 'valid' },
-    { key: 'motorKw',          label: 'Motor KW / FLA',      value: '0.75 kW / 4.2A',          confidence: 91, status: 'valid' },
-    { key: 'driveType',        label: 'Drive Type',          value: 'Direct Drive',             confidence: 96, status: 'valid' },
-    { key: 'speedControl',     label: 'Speed Control',       value: 'Variable (0-10V)',         confidence: 93, status: 'valid' },
-    { key: 'blowerQty',        label: 'Blower Qty',          value: '1',                        confidence: 98, status: 'valid' },
-    { key: 'isolation',        label: 'Isolation',           value: 'Internal Spring',          confidence: 85, status: 'valid' },
+    // ── AIR HANDLING & FAN DATA ──
+    { key: 'airflowRate', label: 'Total Airflow Rate', value: '1,200 cfm', confidence: 99, status: 'valid' },
+    { key: 'outdoorAirflow', label: 'Outdoor Airflow Rate', value: '00 cfm OA / 0.0%', confidence: 98, status: 'valid' },
+    { key: 'espTsp', label: 'Static Pressure (ESP / TSP)', value: '0.30 in w.g. / 0.89 in w.g.', confidence: 96, status: 'valid' },
+    { key: 'fanType', label: 'Fan Configuration & Qty', value: 'ECM Direct Drive BI Impeller (Qty 1)', confidence: 98, status: 'valid' },
+    { key: 'motorKw', label: 'Motor Power / FLA', value: '1.0 kW / 3.7 FLA (Each)', confidence: 99, status: 'valid' },
+    { key: 'speedControl', label: 'Fan Speed Control Type', value: 'Constant Speed', confidence: 95, status: 'valid' },
+    { key: 'airPattern', label: 'Air Handling Air Pattern', value: 'Up-Flow: Free Front Return, Top Ducted Discharge', confidence: 97, status: 'valid' },
+    { key: 'pipingLoc', label: 'Piping Connection Location', value: 'Top Piping Connections', confidence: 99, status: 'valid' },
 
-    // Cooling & Reheat Data
-    { key: 'grossNetCap',      label: 'Gross/Net Cap',       value: '28.9 / 26.4 TMBh',        confidence: 90, status: 'valid' },
-    { key: 'mixedEat',         label: 'Mixed EAT',           value: '75 / 62.5°F',             confidence: 88, status: 'valid' },
-    { key: 'coilLat',          label: 'Coil LAT',            value: '53.2 / 51.1°F',           confidence: 89, status: 'valid' },
-    { key: 'highCapacity',     label: 'HGRH Capacity',       value: '18.2 MBh',                 confidence: 62, status: 'warning' },
-    { key: 'sensibleCap',      label: 'Sensible Cap',        value: '23.1 TMBh',               confidence: 91, status: 'valid' },
-    { key: 'shr',              label: 'SHR',                 value: '0.80',                     confidence: 93, status: 'valid' },
+    // ── COOLING & REHEAT DATA ──
+    { key: 'grossCapacity', label: 'Cooling Gross Capacity', value: '28.9 TMBh / 24.5 SMBh', confidence: 97, status: 'valid' },
+    { key: 'netCapacity', label: 'Cooling Net Capacity', value: '28.1 TMBh / 23.7 SMBh', confidence: 96, status: 'valid' },
+    { key: 'mixedEat', label: 'Mixed Air EAT', value: '72.0°F DB / 60.0°F WB', confidence: 98, status: 'valid' },
+    { key: 'coilLat', label: 'Cooling Coil LAT', value: '53.2°F DB / 51.1°F WB', confidence: 98, status: 'valid' },
+    { key: 'coilStructure', label: 'Cooling Coil Construction', value: '3.2 ft² / 4 Rows / 12 FPI (Aluminum Finned, Copper Tube)', confidence: 95, status: 'valid' },
+    { key: 'hgrhCapacity', label: 'Hot Gas Reheat Capacity', value: '23.4 MBh (Snap Acting)', confidence: 99, status: 'valid' },
+    { key: 'reheatLat', label: 'Reheat LAT (@ Max Output)', value: '71.2°F DB / 58.3°F WB', confidence: 95, status: 'valid' },
+    { key: 'reheatStructure', label: 'Reheat Coil Construction', value: '3.2 ft² / 1 Row / 12 FPI (Aluminum Finned, Copper Tube)', confidence: 94, status: 'valid' },
+    { key: 'reheatControl', label: 'Reheat System Control', value: 'On/Off Control', confidence: 96, status: 'valid' },
 
-    // Component Config & Accessories
-    { key: 'humidifier',       label: 'Humidifier Type/Cap', value: 'Infrared / 4.4 lbs/hr',   confidence: 88, status: 'valid' },
-    { key: 'compressor',       label: 'Compressor Type/ERA', value: 'Scroll Hermetic / 58A',   confidence: 90, status: 'valid' },
-    { key: 'filterOptions',    label: 'Filter Options',      value: 'MERV 8 (Standard)',        confidence: 92, status: 'valid' },
-    { key: 'floorStands',      label: 'Floor Stands',        value: '12-inch Adjustable',      confidence: 87, status: 'valid' },
-    { key: 'refrigerant',      label: 'Refrigerant',         value: 'R-454B',                   confidence: 12, status: 'error' },
-    { key: 'controller',       label: 'Controller',          value: 'Advanced Microprocessor (BMS)', confidence: 95, status: 'valid' },
+    // ── COMPONENT CONFIG & ACCESSORIES ──
+    { key: 'humidifier', label: 'Humidifier Type & Draw', value: 'Steam Canister (5 lb/hr / 6.1 FLA) [Always Available]', confidence: 99, status: 'valid' },
+    { key: 'compressor', label: 'Compressor Specifications', value: '2-Speed Scroll (106.0 LRA / 15.2 RLA)', confidence: 98, status: 'valid' },
+    { key: 'compLocation', label: 'Compressor Unit Location', value: 'Packaged Unit / Sound Jacket Included', confidence: 95, status: 'valid' },
+    { key: 'filterOptions', label: 'Air Filter Options', value: '2” Merv-8 Filter (1 Set of Spare Filters Included)', confidence: 99, status: 'valid' },
+    { key: 'floorStands', label: 'Floor Stands / Framework', value: '4" High Floor Stand (Adjustable 3.2" - 6")', confidence: 97, status: 'valid' },
+    { key: 'refrigerant', label: 'Refrigerant Type Spec', value: 'R-454B (UL 60335-2-40 Compliant)', confidence: 100, status: 'valid' },
+    { key: 'controller', label: 'System Control/BMS Type', value: 'MC-Series Controller, Unit-Mounted Display (RS-485 & Ethernet: BACnet, Modbus)', confidence: 96, status: 'valid' },
+    { key: 'plenums', label: 'Supply Air Plenums', value: 'Top 2-Way Field Installed Plenum Discharge Box with Adjustable Grilles', confidence: 97, status: 'valid' },
+    { key: 'safetyDevices', label: 'Safety & Leak Protection', value: 'Factory Installed Firestat / Remote Probe-Spot Water-Leak Detector', confidence: 95, status: 'valid' },
+    { key: 'vibrationIsolators', label: 'Vibration Isolation Pack', value: 'Neoprene Floor Mounted Vibration Isolators', confidence: 98, status: 'valid' },
+    { key: 'warranty', label: 'Equipment Warranty', value: '4 Year Extended (5 Yr Total) Compressor Warranty (Parts Only)', confidence: 99, status: 'valid' }
   ];
 }
 
@@ -83,7 +96,7 @@ export class ExtractionComponent implements OnInit {
     },
     {
       title: 'ELECTRICAL & CONDENSER DATA',
-      keywords: ['unit power', 'heat rejection', 'ewt', 'lwt', 'ewt / lwt', 'flow rate', 'fluid type', 'condenser type']
+      keywords: ['unit power', 'unit nameplate', 'heat rejection', 'ewt', 'lwt', 'ewt / lwt', 'flow rate', 'fluid type', 'condenser type', 'control valve']
     },
     {
       title: 'AIR HANDLING & FAN DATA',
