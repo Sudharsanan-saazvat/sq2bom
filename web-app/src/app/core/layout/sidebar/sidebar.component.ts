@@ -20,9 +20,7 @@ export class SidebarComponent {
       icon: 'job',
       expanded: false,
       children: [
-        { label: 'New Job', icon: 'dot', route: '/jobs/new' },
-        { label: 'Extraction', icon: 'dot', route: '/jobs/extraction' },
-        { label: 'BOM', icon: 'dot', route: '/jobs/bom' }
+        { label: 'New Job', icon: 'dot', route: '/jobs/new' }
       ]
     },
     { label: 'Job History', icon: 'history', route: '/job-history' },

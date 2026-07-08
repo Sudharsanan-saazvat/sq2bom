@@ -1,7 +1,8 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { AuthService } from '../../../../../core/services/auth.service';
 import { JobService } from '../../../jobs/services/job.service';
 import { JobStatus } from '../../../jobs/models/job.model';
 
@@ -14,6 +15,7 @@ const PAGE_SIZE = 5;
   templateUrl: './job-history-list.component.html'
 })
 export class JobHistoryListComponent {
+  readonly auth = inject(AuthService);
   search = '';
   status: JobStatus | 'All' = 'All';
   template = 'All';

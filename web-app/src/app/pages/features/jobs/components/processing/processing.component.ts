@@ -1,6 +1,10 @@
-import { Component, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
+import { AuthService } from '../../../../../core/services/auth.service';
 import { JobService } from '../../services/job.service';
+import { JobHeaderComponent } from '../../../../../shared/components/job-header/job-header.component';
+import { WorkflowStep, JobStatus } from '../../../../../shared/types/job-workflow.types';
 
 interface ProcessingStep {
   label: string;
@@ -10,9 +14,15 @@ interface ProcessingStep {
 @Component({
   selector: 'app-processing',
   standalone: true,
+  imports: [CommonModule, JobHeaderComponent],
   templateUrl: './processing.component.html'
 })
 export class ProcessingComponent implements OnInit, OnDestroy {
+  readonly auth = inject(AuthService);
+
+  readonly currentStep: WorkflowStep = 'REVIEW';
+  readonly jobStatus: JobStatus = 'Processing';
+
   get job() {
     return this.jobService.draftJob;
   }

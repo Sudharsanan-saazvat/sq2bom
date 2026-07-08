@@ -1,7 +1,11 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
+import { AuthService } from '../../../../../core/services/auth.service';
 import { JobService } from '../../services/job.service';
+import { JobHeaderComponent } from '../../../../../shared/components/job-header/job-header.component';
+import { JobStatus } from '../../../../../shared/types/job-workflow.types';
 
 interface TemplateOption {
   name: string;
@@ -17,10 +21,12 @@ const TEMPLATE_OPTIONS: TemplateOption[] = [
 @Component({
   selector: 'app-new-job',
   standalone: true,
-  imports: [FormsModule],
+  imports: [CommonModule, FormsModule, JobHeaderComponent],
   templateUrl: './new-job.component.html'
 })
 export class NewJobComponent {
+  readonly auth = inject(AuthService);
+  readonly jobStatus: JobStatus = 'Draft';
   jobNumber = '';
   templateOptions = TEMPLATE_OPTIONS;
 
