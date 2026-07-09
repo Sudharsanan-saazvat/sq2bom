@@ -64,7 +64,7 @@ export class BomComponent implements OnInit {
               partNumber: 'PN-4471-A',
               description: 'Pump housing, cast iron',
               quantity: 1,
-              unit: 'pcs',
+              unit: 'ea',
               material: 'Cast Iron',
               remarks: '',
             },
@@ -74,7 +74,7 @@ export class BomComponent implements OnInit {
               partNumber: 'PN-4471-B',
               description: 'Impeller shaft',
               quantity: 1,
-              unit: 'pcs',
+              unit: 'ea',
               material: 'SS316',
               remarks: '',
             },
@@ -84,7 +84,7 @@ export class BomComponent implements OnInit {
               partNumber: 'PN-4471-C',
               description: 'Sealing gasket',
               quantity: 2,
-              unit: 'pcs',
+              unit: 'ea',
               material: 'Rubber',
               remarks: 'Replace every service',
             },
@@ -105,7 +105,7 @@ export class BomComponent implements OnInit {
         partNumber: '',
         description: '',
         quantity: 1,
-        unit: 'pcs',
+        unit: 'ea',
         material: '',
         remarks: '',
       },
@@ -138,7 +138,7 @@ export class BomComponent implements OnInit {
   }
 
   onBack(): void {
-    this.router.navigate(['/jobs/processing']);
+    this.router.navigate(['/jobs/review']);
   }
 
   onFinalize(): void {

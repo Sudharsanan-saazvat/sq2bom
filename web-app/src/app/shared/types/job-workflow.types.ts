@@ -1,4 +1,4 @@
-export type WorkflowStep = 'DETAILS' | 'EXTRACTION' | 'REVIEW' | 'BOM';
+export type WorkflowStep = 'DETAILS' | 'PROCESSING' | 'EXTRACTION' | 'REVIEW' | 'BOM';
 export type JobStatus = 'Draft' | 'Processing' | 'Review' | 'BOM Ready' | 'Completed' | 'Failed';
 
 export interface CurrentUser {

@@ -79,6 +79,8 @@ interface SectionDefinition {
 })
 export class ExtractionComponent implements OnInit {
   readonly auth = inject(AuthService);
+  private readonly router = inject(Router);
+  private readonly jobService = inject(JobService);
 
   readonly currentStep: WorkflowStep = 'EXTRACTION';
   readonly jobStatus: JobStatus = 'Processing';
@@ -112,8 +114,6 @@ export class ExtractionComponent implements OnInit {
     }
   ];
 
-  constructor(private readonly router: Router, private readonly jobService: JobService) {}
-
   ngOnInit(): void {
     if (!this.job()) {
       this.router.navigate(['/jobs/new']);
@@ -127,7 +127,7 @@ export class ExtractionComponent implements OnInit {
   get sectionCards() {
     const normalised = this.fields().map(field => ({
       field,
-      label: field.label.toLowerCase().replace(/[^a-z0-9]+/g, ' ')
+      label: field.label ? field.label.toLowerCase().replace(/[^a-z0-9]+/g, ' ') : ''
     }));
 
     const sections = this.sectionDefinitions.map(section => ({
@@ -156,27 +156,46 @@ export class ExtractionComponent implements OnInit {
     return this.fields().filter(f => f.status === 'warning').length;
   }
 
-  onBack(): void {
-    this.router.navigate(['/jobs/new']);
-  }
+onBack(): void {
+  this.router.navigate(['/jobs/processing']); // Navigate back to the Processing step
+}
 
   onReextract(): void {
     const existing = this.job()?.extractedFields;
     this.fields.set(existing && existing.length ? existing : mockExtractedFields());
   }
 
-  onAddComponent(): void {
-    // Opens a dialog / side panel to manually add a component field
-    // Wire to your dialog service or emit an event as needed
-    console.log('Add Component clicked');
-  }
-
   onSaveDraft(): void {
     this.jobService.setDraftExtractedFields(this.fields());
   }
 
- onFinalizeBom(): void {
+  /**
+   * Adds a blank custom line item object directly to the signal.
+   * It will automatically gather in the 'ADDITIONAL DATA' card via the 'sectionCards' getter.
+   */
+  addFieldRow(): void {
+    const uniqueId = `custom_${Date.now()}`;
+    const newField: ExtractedField = {
+      key: uniqueId,
+      label: '',         // Editable input in HTML bound via [(ngModel)]
+      value: '',         // Editable input in HTML bound via [(ngModel)]
+      confidence: 100,
+      status: 'valid',
+      isCustom: true     // Helpful flag to target custom rows specifically for a delete button
+    };
+
+    this.fields.update(currentFields => [...currentFields, newField]);
+  }
+
+  /**
+   * Removes a field from the signal by filtering out its unique key identifier.
+   */
+  deleteFieldRow(key: string): void {
+    this.fields.update(currentFields => currentFields.filter(f => f.key !== key));
+  }
+
+onFinalizeBom(): void {
   this.jobService.setDraftExtractedFields(this.fields());
-  this.router.navigate(['/jobs/processing']); 
+  this.router.navigate(['/jobs/review']); // Navigate to the Review step after finalizing the BOM
 }
 }

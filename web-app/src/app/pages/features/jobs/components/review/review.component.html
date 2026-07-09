@@ -1,0 +1,145 @@
+<div class="min-h-screen bg-slate-50">
+  <!-- ── TOP HEADER BAR (Reusable) ── -->
+  <app-job-header
+    [jobNumber]="job()?.jobNumber || 'JB-2024-000001'"
+    [jobStatus]="jobStatus"
+    [currentStep]="currentStep"
+    [user]="auth.currentUser()"
+  />
+
+  <!-- ── MAIN CONTENT ── -->
+  <div class="mx-auto max-w-7xl px-6 py-8">
+    <div class="rounded-xl border border-slate-200 bg-white shadow-sm">
+      <!-- Card header -->
+      <div class="border-b border-slate-200 px-8 py-6">
+        <p class="text-xs font-semibold uppercase tracking-[0.3em] text-slate-400 mb-1">
+          Step 3 of 5
+        </p>
+        <h1 class="text-2xl font-bold text-slate-900">Generating BOM</h1>
+        <p class="text-sm text-slate-500 mt-1">
+          {{ job()?.jobName }} — Please wait while we build your Bill of Materials.
+        </p>
+      </div>
+
+      <!-- Card body -->
+      <div class="flex flex-col items-center px-8 py-12">
+        <!-- Circular progress -->
+        <div class="relative w-40 h-40">
+          <svg viewBox="0 0 120 120" class="w-full h-full -rotate-90">
+            <circle cx="60" cy="60" r="52" fill="none" stroke="#e2e8f0" stroke-width="10"></circle>
+            <circle
+              cx="60"
+              cy="60"
+              r="52"
+              fill="none"
+              stroke="#2563eb"
+              stroke-width="10"
+              stroke-linecap="round"
+              [attr.stroke-dasharray]="326.7"
+              [attr.stroke-dashoffset]="326.7 - (326.7 * progress()) / 100"
+              style="transition: stroke-dashoffset 0.4s linear"
+            ></circle>
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span class="text-3xl font-bold text-slate-800">{{ progress() }}%</span>
+            <span class="text-xs text-slate-400 mt-0.5">complete</span>
+          </div>
+        </div>
+
+        <!-- Steps list -->
+        <div
+          class="mt-8 w-full max-w-sm rounded-xl border border-slate-200 bg-slate-50 p-5 space-y-3.5"
+        >
+          @for (step of steps(); track step.label) {
+            <div class="flex items-center gap-3">
+              <!-- Status icon -->
+              @if (step.status === 'done') {
+                <span
+                  class="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500 shrink-0"
+                >
+                  <svg
+                    class="h-3.5 w-3.5 text-white"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="3"
+                  >
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </span>
+              }
+              @if (step.status === 'active') {
+                <span
+                  class="flex h-6 w-6 items-center justify-center rounded-full bg-blue-600 shrink-0"
+                >
+                  <span class="h-2 w-2 rounded-full bg-white animate-pulse"></span>
+                </span>
+              }
+              @if (step.status === 'pending') {
+                <span
+                  class="flex h-6 w-6 items-center justify-center rounded-full border-2 border-slate-300 bg-white shrink-0"
+                ></span>
+              }
+
+              <span
+                class="text-sm flex-1"
+                [class.font-semibold]="step.status === 'active'"
+                [class.text-slate-800]="step.status !== 'pending'"
+                [class.text-slate-400]="step.status === 'pending'"
+              >
+                {{ step.label }}
+              </span>
+
+              @if (step.status === 'active') {
+                <span class="text-[11px] font-medium text-blue-600 animate-pulse"
+                  >in progress…</span
+                >
+              }
+              @if (step.status === 'done') {
+                <span class="text-[11px] font-medium text-emerald-600">Done</span>
+              }
+            </div>
+          }
+        </div>
+        <div class="mt-8 flex items-center gap-3">
+          <button
+            type="button"
+            (click)="onBack()"
+            class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 shadow-sm transition hover:bg-slate-50 active:scale-95"
+          >
+            <svg
+              class="h-4 w-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M10 19l-7-7m0 0l7-7m-7 7h18"
+              />
+            </svg>
+            Back
+          </button>
+          <button
+            type="button"
+            (click)="onCancel()"
+            class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 shadow-sm transition hover:border-red-300 hover:bg-red-50 hover:text-red-600 active:scale-95"
+          >
+            <svg
+              class="h-4 w-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+            Cancel Job
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -55,6 +55,7 @@ export class NewJobComponent {
   onContinue(): void {
     if (!this.jobNumber.trim() || !this.fileName() || !this.fileUrl()) {
       this.error.set('Please enter a job number and upload a PDF before continuing.');
+      this.router.navigate(['/jobs/processing']); 
       return;
     }
 

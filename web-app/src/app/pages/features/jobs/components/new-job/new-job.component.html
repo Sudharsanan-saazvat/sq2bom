@@ -1,5 +1,4 @@
 <div class="min-h-screen bg-slate-50">
-
   <!-- ── TOP HEADER BAR (Reusable) ── -->
   <app-job-header
     [currentStep]="'DETAILS'"
@@ -12,24 +11,40 @@
   <!-- ── MAIN CONTENT ── -->
   <div class="mx-auto max-w-7xl px-6 py-8">
     <div class="rounded-xl border border-slate-200 bg-white shadow-sm">
-
       <!-- Card header -->
       <div class="border-b border-slate-200 px-8 py-6">
-        <p class="text-xs font-semibold uppercase tracking-[0.3em] text-slate-400 mb-1">Create New Job</p>
+        <p class="text-xs font-semibold uppercase tracking-[0.3em] text-slate-400 mb-1">
+          Create New Job
+        </p>
         <h1 class="text-2xl font-bold text-slate-900">Create New Manufacturing Job</h1>
-        <p class="text-sm text-slate-500 mt-1">Initialize a new production task with AI-powered document extraction.</p>
+        <p class="text-sm text-slate-500 mt-1">
+          Initialize a new production task with AI-powered document extraction.
+        </p>
       </div>
 
       <!-- Card body -->
       <div class="px-8 py-8 space-y-6">
-
         <!-- PDF Upload -->
         <div>
           <label class="block text-sm font-semibold text-slate-700 mb-2">Source PDF</label>
-          <label class="flex min-h-[180px] flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 px-6 py-8 text-center transition hover:border-blue-400 hover:bg-blue-50/40 cursor-pointer">
-            <span class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-white shadow-sm">
-              <svg class="h-6 w-6 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          <label
+            class="flex min-h-[180px] flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 px-6 py-8 text-center transition hover:border-blue-400 hover:bg-blue-50/40 cursor-pointer"
+          >
+            <span
+              class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-white shadow-sm"
+            >
+              <svg
+                class="h-6 w-6 text-blue-500"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                />
               </svg>
             </span>
             @if (fileName()) {
@@ -43,21 +58,34 @@
                 <p class="text-xs text-slate-400">PDF up to 25MB</p>
               </div>
             }
-            <input type="file" accept="application/pdf" class="hidden" (change)="onFileSelected($event)" />
+            <input
+              type="file"
+              accept="application/pdf"
+              class="hidden"
+              (change)="onFileSelected($event)"
+            />
           </label>
         </div>
 
         <!-- Job Number -->
         <div>
           <label class="block text-sm font-semibold text-slate-700 mb-2">Job Number</label>
-          <input type="text" [(ngModel)]="jobNumber" placeholder="e.g. JOB-2026-006"
-                 class="w-full rounded-lg border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-100" />
+          <input
+            type="text"
+            [(ngModel)]="jobNumber"
+            placeholder="e.g. JOB-2026-006"
+            class="w-full rounded-lg border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-100"
+          />
         </div>
 
         @if (error()) {
           <p class="text-sm text-red-600 flex items-center gap-1.5">
             <svg class="h-4 w-4 shrink-0" fill="currentColor" viewBox="0 0 20 20">
-              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.28 7.22a.75.75 0 00-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 101.06 1.06L10 11.06l1.72 1.72a.75.75 0 101.06-1.06L11.06 10l1.72-1.72a.75.75 0 00-1.06-1.06L10 8.94 8.28 7.22z" clip-rule="evenodd"/>
+              <path
+                fill-rule="evenodd"
+                d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.28 7.22a.75.75 0 00-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 101.06 1.06L10 11.06l1.72 1.72a.75.75 0 101.06-1.06L11.06 10l1.72-1.72a.75.75 0 00-1.06-1.06L10 8.94 8.28 7.22z"
+                clip-rule="evenodd"
+              />
             </svg>
             {{ error() }}
           </p>
@@ -65,21 +93,31 @@
 
         <!-- Actions -->
         <div class="flex items-center justify-between pt-2 border-t border-slate-100">
-          <button type="button" (click)="onCancel()"
-                  class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 active:scale-95">
+          <button
+            type="button"
+            (click)="onCancel()"
+            class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 active:scale-95"
+          >
             Cancel
           </button>
-          <button type="button" (click)="onContinue()"
-                  class="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 active:scale-95">
-            Continue to Extraction
-            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+          <button
+            type="button"
+            (click)="onContinue()"
+            class="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 active:scale-95"
+          >
+            Continue to Processing
+            <svg
+              class="h-4 w-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
             </svg>
           </button>
         </div>
-
       </div>
     </div>
   </div>
-
 </div>

@@ -6,7 +6,7 @@ import { WorkflowStep, JobStatus, CurrentUser } from '../../types/job-workflow.t
   selector: 'app-job-header',
   standalone: true,
   imports: [CommonModule],
-  templateUrl: './job-header.component.html'
+  templateUrl: './job-header.component.html',
 })
 export class JobHeaderComponent {
   readonly jobNumber = input<string>('');
@@ -18,16 +18,18 @@ export class JobHeaderComponent {
 
   readonly steps: { key: WorkflowStep; label: string; number: number }[] = [
     { key: 'DETAILS', label: 'Details', number: 1 },
-    { key: 'EXTRACTION', label: 'Extraction', number: 2 },
-    { key: 'REVIEW', label: 'Review', number: 3 },
-    { key: 'BOM', label: 'BOM', number: 4 }
+    { key: 'PROCESSING', label: 'Processing', number: 2 },
+    { key: 'EXTRACTION', label: 'Extraction', number: 3 },
+    { key: 'REVIEW', label: 'Review', number: 4 },
+    { key: 'BOM', label: 'BOM', number: 5 },
   ];
 
   readonly stepOrder: Record<WorkflowStep, number> = {
     DETAILS: 1,
-    EXTRACTION: 2,
-    REVIEW: 3,
-    BOM: 4
+    PROCESSING: 2,
+    EXTRACTION: 3,
+    REVIEW: 4,
+    BOM: 5,
   };
 
   isCompleted(stepKey: WorkflowStep): boolean {
@@ -65,13 +67,20 @@ export class JobHeaderComponent {
   getStatusIcon(): string {
     const status = this.jobStatus();
     switch (status) {
-      case 'Draft': return '○';
-      case 'Processing': return '⟳';
-      case 'Review': return '◎';
-      case 'BOM Ready': return '✦';
-      case 'Completed': return '✓';
-      case 'Failed': return '✕';
-      default: return '○';
+      case 'Draft':
+        return '○';
+      case 'Processing':
+        return '⟳';
+      case 'Review':
+        return '◎';
+      case 'BOM Ready':
+        return '✦';
+      case 'Completed':
+        return '✓';
+      case 'Failed':
+        return '✕';
+      default:
+        return '○';
     }
   }
 }

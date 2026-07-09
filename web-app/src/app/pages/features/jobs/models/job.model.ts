@@ -17,6 +17,7 @@ export interface ExtractedField {
   value: string;
   confidence: number; // 0-100
   status: 'valid' | 'warning' | 'error';
+  isCustom?: boolean;
 }
 
 export interface JobHistoryEntry {

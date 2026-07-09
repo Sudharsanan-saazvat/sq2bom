@@ -20,7 +20,7 @@ interface ProcessingStep {
 export class ProcessingComponent implements OnInit, OnDestroy {
   readonly auth = inject(AuthService);
 
-  readonly currentStep: WorkflowStep = 'REVIEW';
+ readonly currentStep: WorkflowStep = 'PROCESSING'; 
   readonly jobStatus: JobStatus = 'Processing';
 
   get job() {
@@ -46,6 +46,7 @@ export class ProcessingComponent implements OnInit, OnDestroy {
     }
     this.runSimulatedProcessing();
   }
+
 
   ngOnDestroy(): void {
     if (this.timer) clearInterval(this.timer);
@@ -78,4 +79,8 @@ export class ProcessingComponent implements OnInit, OnDestroy {
     this.jobService.clearDraftJob();
     this.router.navigate(['/jobs/new']);
   }
+  onBack(): void {
+  if (this.timer) clearInterval(this.timer);
+  this.router.navigate(['/jobs/new']);
+}
 }

@@ -11,10 +11,9 @@
 
     <div class="flex items-center justify-between">
       <div>
-        <h1 class="text-xl font-bold text-slate-900">{{ job()?.jobName || '34546' }}</h1>
+        <h1 class="text-lg font-bold text-slate-900">Bill of Materials</h1>
         <p class="text-sm text-slate-500 mt-0.5">Review the generated BOM before finalizing</p>
       </div>
-  
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
@@ -80,44 +79,44 @@
       </div>
 
       <div class="overflow-x-auto w-full flex-1">
-        <table class="w-full text-xs table-auto border-collapse">
+        <table class="w-full text-xs table-fixed border-collapse">
           <thead class="bg-slate-50 text-slate-500 border-b border-slate-200">
             <tr class="text-left font-semibold uppercase tracking-wider">
-              <th class="px-4 py-3 w-16">Row</th>
-              <th class="px-4 py-3 w-1/5">Item Number</th>
-              <th class="px-4 py-3 w-1/3">Description</th>
-              <th class="px-4 py-3">Comment / Remarks</th>
-              <th class="px-4 py-3 w-32">Manf # / Material</th>
-              <th class="px-4 py-3 w-24 text-right">Quantity</th>
-              <th class="px-4 py-3 w-20 text-center">Unit</th>
-              <th class="px-4 py-3 w-24 text-right">Action</th>
+              <th class="px-4 py-3 w-[5%] min-w-[50px]">Row</th>
+              <th class="px-4 py-3 w-[15%] min-w-[120px]">Item Number</th>
+              <th class="px-4 py-3 w-[28%] min-w-[220px]">Description</th>
+              <th class="px-4 py-3 w-[22%] min-w-[180px]">Comment / Remarks</th>
+              <th class="px-4 py-3 w-[14%] min-w-[130px]">Manf # / Material</th>
+              <th class="px-4 py-3 w-[6%] min-w-[70px] text-right">Qty</th>
+              <th class="px-4 py-3 w-[5%] min-w-[60px] text-center">Unit</th>
+              <th class="px-4 py-3 w-[5%] min-w-[60px] text-right">Action</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-100 text-slate-700">
             @for (item of pagedItems(); track item.id) {
               <tr class="hover:bg-slate-50/80 transition">
-                <td class="px-4 py-2.5 font-medium text-slate-400">{{ item.slNo }}</td>
+                <td class="px-4 py-2.5 font-medium text-slate-400 truncate">{{ item.slNo }}</td>
                 <td class="px-4 py-2.5">
                   <input type="text" [(ngModel)]="item.partNumber"
-                         class="w-full bg-transparent font-semibold text-blue-600 focus:outline-none focus:bg-blue-50 rounded px-1 py-0.5 transition" />
+                         class="w-full bg-transparent font-semibold text-blue-600 focus:outline-none focus:bg-blue-50 rounded px-1 py-0.5 transition truncate" />
                 </td>
                 <td class="px-4 py-2.5">
                   <input type="text" [(ngModel)]="item.description"
-                         class="w-full bg-transparent text-slate-800 focus:outline-none focus:bg-blue-50 rounded px-1 py-0.5 transition" />
+                         class="w-full bg-transparent text-slate-800 focus:outline-none focus:bg-blue-50 rounded px-1 py-0.5 transition truncate" />
                 </td>
                 <td class="px-4 py-2.5">
                   <input type="text" [(ngModel)]="item.remarks" placeholder="--"
-                         class="w-full bg-transparent text-slate-500 placeholder-slate-300 focus:outline-none focus:bg-blue-50 rounded px-1 py-0.5 transition" />
+                         class="w-full bg-transparent text-slate-500 placeholder-slate-300 focus:outline-none focus:bg-blue-50 rounded px-1 py-0.5 transition truncate" />
                 </td>
-                <td class="px-4 py-2.5 text-slate-600 font-medium">{{ item.material }}</td>
-                <td class="px-4 py-2.5 text-right w-24">
+                <td class="px-4 py-2.5 text-slate-600 font-medium truncate">{{ item.material }}</td>
+                <td class="px-4 py-2.5 text-right">
                   <input type="number" [(ngModel)]="item.quantity"
-                         class="w-16 bg-transparent text-right font-medium text-slate-800 focus:outline-none focus:bg-blue-50 rounded px-1 py-0.5 transition inline-block" />
+                         class="w-full bg-transparent text-right font-medium text-slate-800 focus:outline-none focus:bg-blue-50 rounded px-1 py-0.5 transition inline-block" />
                 </td>
-                <td class="px-4 py-2.5 text-center text-slate-600 font-medium">{{ item.unit }}</td>
+                <td class="px-4 py-2.5 text-center text-slate-600 font-medium truncate">{{ item.unit }}</td>
                 <td class="px-4 py-2.5 text-right">
                   <button type="button" (click)="removeRow(item.id)"
-                          class="text-[11px] font-semibold text-rose-500 hover:text-rose-700 transition px-2 py-0.5">
+                          class="text-[11px] font-semibold text-rose-500 hover:text-rose-700 transition px-1 py-0.5">
                     Remove
                   </button>
                 </td>
