@@ -21,7 +21,7 @@ export class ProcessingComponent implements OnInit, OnDestroy {
   readonly auth = inject(AuthService);
 
  readonly currentStep: WorkflowStep = 'PROCESSING'; 
-  readonly jobStatus: JobStatus = 'Processing';
+  readonly jobStatus: JobStatus = 'Processing Fields';
 
   get job() {
     return this.jobService.draftJob;
@@ -32,7 +32,7 @@ export class ProcessingComponent implements OnInit, OnDestroy {
     { label: 'Parsing PDF geometry', status: 'pending' },
     { label: 'Matching template fields', status: 'pending' },
     { label: 'Validating extracted values', status: 'pending' },
-    { label: 'Building BOM table', status: 'pending' }
+    { label: 'Building extraction data', status: 'pending' }
   ]);
 
   private timer?: ReturnType<typeof setInterval>;
@@ -69,16 +69,11 @@ export class ProcessingComponent implements OnInit, OnDestroy {
       if (next >= 100) {
         this.steps.update(list => list.map(s => ({ ...s, status: 'done' })));
         clearInterval(this.timer);
-        setTimeout(() => this.router.navigate(['/jobs/bom']), 500);
+        setTimeout(() => this.router.navigate(['/jobs/extraction']), 500);
       }
     }, 160);
   }
 
-  onCancel(): void {
-    if (this.timer) clearInterval(this.timer);
-    this.jobService.clearDraftJob();
-    this.router.navigate(['/jobs/new']);
-  }
   onBack(): void {
   if (this.timer) clearInterval(this.timer);
   this.router.navigate(['/jobs/new']);

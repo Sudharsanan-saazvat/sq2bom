@@ -49,9 +49,11 @@ export class JobHeaderComponent {
     switch (status) {
       case 'Draft':
         return 'bg-slate-100 text-slate-700 border-slate-300';
-      case 'Processing':
+      case 'Processing Fields':
         return 'bg-blue-50 text-blue-700 border-blue-200';
-      case 'Review':
+      case 'Extraction':
+        return 'bg-cyan-50 text-cyan-700 border-cyan-200'; // ← add
+      case 'Reviewing Values':
         return 'bg-amber-50 text-amber-700 border-amber-200';
       case 'BOM Ready':
         return 'bg-violet-50 text-violet-700 border-violet-200';
@@ -69,9 +71,11 @@ export class JobHeaderComponent {
     switch (status) {
       case 'Draft':
         return '○';
-      case 'Processing':
+      case 'Processing Fields':
         return '⟳';
-      case 'Review':
+      case 'Extraction':
+        return '⊡'; // ← add
+      case 'Reviewing Values':
         return '◎';
       case 'BOM Ready':
         return '✦';

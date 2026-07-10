@@ -83,8 +83,7 @@ export class ExtractionComponent implements OnInit {
   private readonly jobService = inject(JobService);
 
   readonly currentStep: WorkflowStep = 'EXTRACTION';
-  readonly jobStatus: JobStatus = 'Processing';
-
+  readonly jobStatus: JobStatus = 'Extraction';
   get job() {
     return this.jobService.draftJob;
   }

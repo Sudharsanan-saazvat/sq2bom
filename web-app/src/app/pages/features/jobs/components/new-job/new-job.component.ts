@@ -36,11 +36,6 @@ export class NewJobComponent {
 
   constructor(private router: Router, private jobService: JobService) {}
 
-  onCancel(): void {
-    this.cleanupFileUrl();
-    this.router.navigate(['/job-history']);
-  }
-
   onFileSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
     const file = input.files?.[0];
@@ -55,7 +50,6 @@ export class NewJobComponent {
   onContinue(): void {
     if (!this.jobNumber.trim() || !this.fileName() || !this.fileUrl()) {
       this.error.set('Please enter a job number and upload a PDF before continuing.');
-      this.router.navigate(['/jobs/processing']); 
       return;
     }
 
@@ -71,7 +65,7 @@ export class NewJobComponent {
       this.fileName(),
       this.fileUrl()
     );
-    this.router.navigate(['/jobs/extraction']);
+    this.router.navigate(['/jobs/processing']);
   }
 
   private cleanupFileUrl(): void {

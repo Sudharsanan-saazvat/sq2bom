@@ -21,7 +21,7 @@ export class ReviewComponent implements OnInit, OnDestroy {
   readonly auth = inject(AuthService);
 
   readonly currentStep: WorkflowStep = 'REVIEW';
-  readonly jobStatus: JobStatus = 'Processing';
+  readonly jobStatus: JobStatus = 'Reviewing Values';
 
   get job() {
     return this.jobService.draftJob;
