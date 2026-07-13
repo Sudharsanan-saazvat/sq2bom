@@ -1,0 +1,205 @@
+<div class="page-container">
+
+  <!-- Header -->
+  <div class="page-header">
+    <h2>Dashboard</h2>
+    <p>HVAC BOM Configurator Engine — Saazvat Technologies</p>
+  </div>
+
+  <!-- Stat Cards -->
+  <div class="stats-grid">
+
+    <!-- Categories -->
+    <p-card styleClass="stat-card">
+      <div class="stat-content">
+        <div class="stat-icon blue">
+          <i class="pi pi-tag"></i>
+        </div>
+        <div class="stat-info">
+          @if (isLoading()) {
+            <p-skeleton width="60px" height="32px" />
+          } @else {
+            <span class="stat-value">{{ totalCategories() }}</span>
+          }
+          <span class="stat-label">Categories</span>
+        </div>
+      </div>
+    </p-card>
+
+    <!-- Series -->
+    <p-card styleClass="stat-card">
+      <div class="stat-content">
+        <div class="stat-icon purple">
+          <i class="pi pi-list"></i>
+        </div>
+        <div class="stat-info">
+          @if (isLoading()) {
+            <p-skeleton width="60px" height="32px" />
+          } @else {
+            <span class="stat-value">{{ totalSeries() }}</span>
+          }
+          <span class="stat-label">Series</span>
+        </div>
+      </div>
+    </p-card>
+
+    <!-- Last BOM -->
+    <p-card styleClass="stat-card">
+      <div class="stat-content">
+        <div class="stat-icon green">
+          <i class="pi pi-sitemap"></i>
+        </div>
+        <div class="stat-info">
+          @if (lastBom()) {
+            <span class="stat-value">{{ lastBom()!.total }}</span>
+          } @else {
+            <span class="stat-value">—</span>
+          }
+          <span class="stat-label">Last BOM Lines</span>
+        </div>
+      </div>
+    </p-card>
+
+    <!-- Last Extraction -->
+    <p-card styleClass="stat-card">
+      <div class="stat-content">
+        <div class="stat-icon orange">
+          <i class="pi pi-file-pdf"></i>
+        </div>
+        <div class="stat-info">
+          @if (lastExtraction()) {
+            <span class="stat-value">{{ lastExtraction()!.fields }}</span>
+          } @else {
+            <span class="stat-value">—</span>
+          }
+          <span class="stat-label">Extracted Fields</span>
+        </div>
+      </div>
+    </p-card>
+
+  </div>
+
+  <!-- Content Grid -->
+  <div class="content-grid">
+
+    <!-- Quick Actions -->
+    <p-card header="Quick Actions" styleClass="actions-card">
+      <div class="quick-actions">
+        @for (action of quickActions; track action.label) {
+          <a [routerLink]="action.route" class="action-btn">
+            <i [class]="action.icon"></i>
+            <span>{{ action.label }}</span>
+          </a>
+        }
+      </div>
+    </p-card>
+
+    <!-- Last Extraction Summary -->
+    <p-card header="Last PDF Extraction" styleClass="summary-card">
+      @if (lastExtraction()) {
+        <div class="summary-content">
+          <div class="summary-row">
+            <span class="summary-label">Identifier</span>
+            <span class="summary-value bold">
+              {{ lastExtraction()!.identifier }}
+            </span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Pages Processed</span>
+            <span class="summary-value">{{ lastExtraction()!.pages }}</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Sections Found</span>
+            <span class="summary-value">{{ lastExtraction()!.sections }}</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Total Fields</span>
+            <span class="summary-value">{{ lastExtraction()!.fields }}</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Verification</span>
+            <p-tag
+              [value]="lastExtraction()!.status"
+              [severity]="getVerificationSeverity(lastExtraction()!.status)" />
+          </div>
+        </div>
+        <div class="card-action">
+          <a routerLink="/bom-generator">
+            <p-button
+              label="Generate BOM from this"
+              icon="pi pi-arrow-right"
+              iconPos="right"
+              size="small" />
+          </a>
+        </div>
+      } @else {
+        <div class="empty-state">
+          <i class="pi pi-file-pdf"></i>
+          <p>No PDF extracted yet</p>
+          <a routerLink="/bom-generator">
+            <p-button
+              label="Upload PDF"
+              icon="pi pi-upload"
+              size="small" />
+          </a>
+        </div>
+      }
+    </p-card>
+
+    <!-- Last BOM Summary -->
+    <p-card header="Last BOM Generated" styleClass="summary-card">
+      @if (lastBom()) {
+        <div class="summary-content">
+          <div class="summary-row">
+            <span class="summary-label">Total Lines</span>
+            <span class="summary-value bold">{{ lastBom()!.total }}</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Verified Parts</span>
+            <span class="summary-value verified">
+              {{ lastBom()!.verified }}
+            </span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Unverified Parts</span>
+            <span class="summary-value"
+                  [class.unverified]="lastBom()!.unverified > 0">
+              {{ lastBom()!.unverified }}
+            </span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Success Rate</span>
+            <span class="summary-value">
+              {{
+                ((lastBom()!.verified / lastBom()!.total) * 100).toFixed(0)
+              }}%
+            </span>
+          </div>
+        </div>
+        <div class="card-action">
+          <a routerLink="/bom-generator">
+            <p-button
+              label="View BOM"
+              icon="pi pi-eye"
+              iconPos="right"
+              severity="secondary"
+              size="small" />
+          </a>
+        </div>
+      } @else {
+        <div class="empty-state">
+          <i class="pi pi-sitemap"></i>
+          <p>No BOM generated yet</p>
+          <a routerLink="/bom-generator">
+            <p-button
+              label="Generate BOM"
+              icon="pi pi-cog"
+              size="small" />
+          </a>
+        </div>
+      }
+    </p-card>
+
+  </div>
+
+</div>

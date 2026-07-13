@@ -1,0 +1,63 @@
+<aside class="sidebar" [class.collapsed]="collapsed">
+  <!-- Logo -->
+  <div class="sidebar-logo">
+    <i class="pi pi-cog logo-icon"></i>
+    <span class="logo-text" *ngIf="!collapsed">Saazvat BOM</span>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="sidebar-nav">
+    <ul>
+      @for (item of navItems; track item.label) {
+        <!-- Group Item (has children) -->
+        @if (item.children) {
+          <li class="nav-group">
+            <button
+              class="nav-item group-toggle"
+              (click)="toggleGroup(item)"
+              [class.expanded]="item.expanded"
+            >
+              <i [class]="item.icon"></i>
+              <span *ngIf="!collapsed">{{ item.label }}</span>
+              <i
+                class="pi pi-chevron-down chevron"
+                *ngIf="!collapsed"
+                [class.rotated]="item.expanded"
+              ></i>
+            </button>
+
+            @if (item.expanded && !collapsed) {
+              <ul class="nav-children">
+                @for (child of item.children; track child.label) {
+                  <li>
+                    <a
+                      class="nav-item child-item"
+                      [routerLink]="child.route"
+                      routerLinkActive="active"
+                    >
+                      <i [class]="child.icon"></i>
+                      <span>{{ child.label }}</span>
+                    </a>
+                  </li>
+                }
+              </ul>
+            }
+          </li>
+
+          <!-- Single Nav Item -->
+        } @else {
+          <li>
+            <a
+              class="nav-item"
+              [routerLink]="item.route"
+              routerLinkActive="active"
+            >
+              <i [class]="item.icon"></i>
+              <span *ngIf="!collapsed">{{ item.label }}</span>
+            </a>
+          </li>
+        }
+      }
+    </ul>
+  </nav>
+</aside>

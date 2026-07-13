@@ -1,0 +1,441 @@
+<p-toast position="top-right" />
+
+<div class="page-container">
+  <!-- Header -->
+  <div class="page-header">
+    <h2>BOM Generator</h2>
+    <p>
+      Upload a PDF quote, review extracted data, and generate the production BOM
+    </p>
+  </div>
+
+  <!-- Step Indicator -->
+  <div class="step-indicator">
+    <div
+      class="step"
+      [class.active]="currentStep() >= 1"
+      [class.done]="currentStep() > 1"
+    >
+      <div class="step-circle">
+        @if (currentStep() > 1) {
+          <i class="pi pi-check"></i>
+        } @else {
+          <span>1</span>
+        }
+      </div>
+      <span class="step-label">Upload PDF</span>
+    </div>
+    <div class="step-line" [class.done]="currentStep() > 1"></div>
+
+    <div
+      class="step"
+      [class.active]="currentStep() >= 2"
+      [class.done]="currentStep() > 2"
+    >
+      <div class="step-circle">
+        @if (currentStep() > 2) {
+          <i class="pi pi-check"></i>
+        } @else {
+          <span>2</span>
+        }
+      </div>
+      <span class="step-label">Configure</span>
+    </div>
+    <div class="step-line" [class.done]="currentStep() > 2"></div>
+
+    <div class="step" [class.active]="currentStep() >= 3">
+      <div class="step-circle"><span>3</span></div>
+      <span class="step-label">BOM Results</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- STEP 1 — PDF Upload                        -->
+  <!-- ═══════════════════════════════════════════ -->
+  @if (currentStep() === 1) {
+    <div class="step-content">
+      <p-card header="Upload Sales Quote PDF">
+        @if (isExtracting()) {
+          <!-- Extracting Loader -->
+          <div class="extracting-state">
+            <p-progressSpinner strokeWidth="4" />
+            <p class="extracting-text">Extracting specifications from PDF...</p>
+            <small>Python spatial extraction engine running</small>
+          </div>
+        } @else {
+          <!-- Upload Area -->
+          <div class="upload-area">
+            <p-fileUpload
+              mode="advanced"
+              accept=".pdf"
+              [maxFileSize]="20000000"
+              chooseLabel="Select PDF"
+              uploadLabel="Extract"
+              cancelLabel="Clear"
+              [auto]="true"
+              (onSelect)="onFileSelected($event)"
+              styleClass="upload-component"
+            >
+              <ng-template pTemplate="content">
+                <div class="upload-placeholder">
+                  <i class="pi pi-file-pdf"></i>
+                  <p>Drag and drop a PDF sales quote here</p>
+                  <small
+                    >Supports HVAC submittal data sheets and sales quotes</small
+                  >
+                </div>
+              </ng-template>
+            </p-fileUpload>
+          </div>
+
+          <!-- Manual Skip -->
+          <p-divider />
+          <div class="manual-entry">
+            <p>Already have a PDF extracted? Skip to configure manually.</p>
+            <p-button
+              label="Skip — Enter Manually"
+              icon="pi pi-arrow-right"
+              iconPos="right"
+              severity="secondary"
+              [outlined]="true"
+              (onClick)="goToStep(2)"
+            />
+          </div>
+        }
+      </p-card>
+    </div>
+  }
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- STEP 2 — Configure BOM Parameters          -->
+  <!-- ═══════════════════════════════════════════ -->
+  @if (currentStep() === 2) {
+    <div class="step-content two-col">
+      <!-- Left: BOM Form -->
+      <div class="form-panel">
+        <p-card header="BOM Configuration">
+          <form [formGroup]="bomForm">
+            <!-- Model Code -->
+            <div class="field">
+              <label>Model Code <span class="required">*</span></label>
+              <input
+                pInputText
+                formControlName="modelCode"
+                placeholder="e.g. MCW-028S5-4"
+                class="w-full"
+              />
+              @if (
+                bomForm.get("modelCode")?.invalid &&
+                bomForm.get("modelCode")?.touched
+              ) {
+                <small class="error">Model code is required</small>
+              }
+            </div>
+
+            <!-- Order Quantity -->
+            <div class="field">
+              <label>Order Quantity <span class="required">*</span></label>
+              <p-inputNumber
+                formControlName="orderQuantity"
+                [min]="1"
+                [max]="999"
+                styleClass="w-full"
+              />
+            </div>
+
+            <p-divider align="left">
+              <span class="divider-label">Electrical Parameters</span>
+            </p-divider>
+
+            <!-- Compressor RLA -->
+            <div class="field">
+              <label>
+                Compressor RLA
+                <i
+                  class="pi pi-info-circle"
+                  pTooltip="Rated Load Amps from nameplate"
+                  tooltipPosition="right"
+                ></i>
+              </label>
+              <p-inputNumber
+                formControlName="compressorRla"
+                [minFractionDigits]="1"
+                [maxFractionDigits]="2"
+                suffix=" A"
+                placeholder="e.g. 14.8"
+                styleClass="w-full"
+              />
+            </div>
+
+            <!-- Heater kW -->
+            <div class="field">
+              <label>
+                Heater kW
+                <i
+                  class="pi pi-info-circle"
+                  pTooltip="Electric heater kilowatt rating"
+                  tooltipPosition="right"
+                ></i>
+              </label>
+              <p-inputNumber
+                formControlName="heaterKw"
+                [minFractionDigits]="1"
+                suffix=" kW"
+                placeholder="e.g. 15.0"
+                styleClass="w-full"
+              />
+            </div>
+
+            <!-- Heater Stages -->
+            <div class="field">
+              <label>Heater Stages</label>
+              <p-inputNumber
+                formControlName="heaterStages"
+                [min]="1"
+                [max]="4"
+                placeholder="e.g. 2"
+                styleClass="w-full"
+              />
+            </div>
+
+            <p-divider align="left">
+              <span class="divider-label">Refrigerant & Options</span>
+            </p-divider>
+
+            <!-- Refrigerant -->
+            <div class="field">
+              <label>Refrigerant</label>
+              <p-dropdown
+                formControlName="refrigerant"
+                [options]="refrigerantOptions"
+                optionLabel="label"
+                optionValue="value"
+                placeholder="Select Refrigerant"
+                styleClass="w-full"
+              />
+            </div>
+
+            <!-- Active Flags -->
+            <div class="field">
+              <label>Active Feature Flags</label>
+              <p-multiSelect
+                formControlName="activeFlags"
+                [options]="flagOptions"
+                optionLabel="label"
+                optionValue="value"
+                placeholder="Select options..."
+                display="chip"
+                styleClass="w-full"
+              />
+            </div>
+
+            <!-- Actions -->
+            <div class="form-actions">
+              <p-button
+                label="Back"
+                icon="pi pi-arrow-left"
+                severity="secondary"
+                [outlined]="true"
+                (onClick)="goToStep(1)"
+              />
+
+              <p-button
+                label="Generate BOM"
+                icon="pi pi-cog"
+                iconPos="right"
+                [loading]="isGenerating()"
+                (onClick)="generateBom()"
+              />
+            </div>
+          </form>
+        </p-card>
+      </div>
+
+      <!-- Right: Extraction Preview -->
+      <div class="preview-panel">
+        <p-card header="Extracted Specifications">
+          @if (extractionResult()) {
+            <!-- Verification Banner -->
+            <div
+              class="verify-banner"
+              [class.pass]="
+                extractionResult()!.verification.verification_status === 'PASS'
+              "
+              [class.warn]="
+                extractionResult()!.verification.verification_status ===
+                'PASS_WITH_WARNINGS'
+              "
+              [class.fail]="
+                extractionResult()!.verification.verification_status === 'FAIL'
+              "
+            >
+              <i class="pi pi-shield"></i>
+              <div>
+                <strong>
+                  {{ extractionResult()!.verification.verification_status }}
+                </strong>
+                <span>
+                  {{
+                    extractionResult()!.verification.completeness_estimate
+                  }}
+                  complete ·
+                  {{ extractionResult()!.verification.accuracy_score }} accuracy
+                </span>
+              </div>
+            </div>
+
+            <!-- Sections Accordion -->
+            <p-accordion [multiple]="true" styleClass="specs-accordion">
+              @for (section of getSections(); track section.name) {
+                <p-accordionTab [header]="section.name">
+                  <div class="spec-fields">
+                    @for (field of section.fields; track field.label) {
+                      <div class="spec-row">
+                        <span class="spec-label">{{ field.label }}</span>
+                        <span class="spec-value">{{ field.value }}</span>
+                      </div>
+                    }
+                    @if (section.fields.length === 0) {
+                      <p class="no-fields">No fields in this section</p>
+                    }
+                  </div>
+                </p-accordionTab>
+              }
+            </p-accordion>
+          } @else {
+            <div class="empty-state">
+              <i class="pi pi-file"></i>
+              <p>No PDF extracted — fill form manually</p>
+            </div>
+          }
+        </p-card>
+      </div>
+    </div>
+  }
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- STEP 3 — BOM Results                       -->
+  <!-- ═══════════════════════════════════════════ -->
+  @if (currentStep() === 3) {
+    <div class="step-content">
+      <!-- Summary Bar -->
+      <div class="bom-summary-bar">
+        <div class="summary-stat">
+          <span class="stat-num">{{ bomLines().length }}</span>
+          <span class="stat-lbl">Total Lines</span>
+        </div>
+        <div class="summary-stat verified">
+          <span class="stat-num">{{ verifiedLines().length }}</span>
+          <span class="stat-lbl">Verified</span>
+        </div>
+        <div class="summary-stat unverified">
+          <span class="stat-num">{{ unverifiedLines().length }}</span>
+          <span class="stat-lbl">Unverified</span>
+        </div>
+        <div class="summary-stat rate">
+          <span class="stat-num">{{ verificationRate() }}%</span>
+          <span class="stat-lbl">Success Rate</span>
+        </div>
+
+        <!-- Actions -->
+        <div class="bom-actions">
+          <p-button
+            label="Export CSV"
+            icon="pi pi-download"
+            severity="success"
+            (onClick)="exportCsv()"
+          />
+          <p-button
+            label="Back to Config"
+            icon="pi pi-arrow-left"
+            severity="secondary"
+            [outlined]="true"
+            (onClick)="goToStep(2)"
+          />
+          <p-button
+            label="New BOM"
+            icon="pi pi-refresh"
+            severity="secondary"
+            [outlined]="true"
+            (onClick)="resetAll()"
+          />
+        </div>
+      </div>
+
+      <!-- Unverified Warning -->
+      @if (unverifiedLines().length > 0) {
+        <div class="unverified-warning">
+          <i class="pi pi-exclamation-triangle"></i>
+          <div>
+            <strong
+              >{{ unverifiedLines().length }} parts not found in Misys
+              inventory.</strong
+            >
+            <p>
+              These parts need to be added to the Misys Part Numbers master
+              list.
+            </p>
+          </div>
+        </div>
+      }
+
+      <!-- BOM Table -->
+      <p-card>
+        <p-table
+          [value]="bomLines()"
+          [paginator]="true"
+          [rows]="25"
+          [rowsPerPageOptions]="[10, 25, 50, 100]"
+          [showCurrentPageReport]="true"
+          currentPageReportTemplate="{first} to {last} of {totalRecords} lines"
+          [scrollable]="true"
+          scrollHeight="600px"
+          styleClass="p-datatable-sm p-datatable-gridlines"
+        >
+          <ng-template pTemplate="header">
+            <tr>
+              @for (col of columns; track col.field) {
+                <th [style.min-width]="col.width">{{ col.header }}</th>
+              }
+            </tr>
+          </ng-template>
+
+          <ng-template pTemplate="body" let-line>
+            <tr [ngClass]="getBomRowClass(line)">
+              <td>
+                <span class="category-badge">{{ line.category }}</span>
+              </td>
+              <td>{{ line.componentName }}</td>
+              <td>
+                <code class="part-number">{{ line.partNumber }}</code>
+              </td>
+              <td class="text-center">{{ line.quantity }}</td>
+              <td class="text-center">{{ line.uom }}</td>
+              <td>{{ line.routing }}</td>
+              <td>
+                <p-tag
+                  [value]="getStatusLabel(line.status)"
+                  [severity]="getStatusSeverity(line.status)"
+                  styleClass="status-tag"
+                />
+              </td>
+              <td>
+                <span class="description-text">
+                  {{ line.description ?? "—" }}
+                </span>
+              </td>
+            </tr>
+          </ng-template>
+
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td [attr.colspan]="columns.length" class="text-center p-4">
+                No BOM lines generated
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </p-card>
+    </div>
+  }
+</div>

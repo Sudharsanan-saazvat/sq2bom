@@ -1,0 +1,55 @@
+// Remove the old theme import line
+// @import "primeng/resources/themes/lara-light-blue/theme.css"; ❌
+
+// PrimeNG 19 correct imports
+@import "primeicons/primeicons.css";
+@import "primeflex/primeflex.css";
+
+// Global Resets
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: #f8f9fa;
+  color: #333;
+}
+
+// BOM Status Colors
+.status-verified {
+  color: #22c55e;
+  font-weight: 600;
+}
+
+.status-unverified {
+  color: #ef4444;
+  font-weight: 600;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
+
+.page-container {
+  padding: 1.5rem;
+}
+
+.page-header {
+  margin-bottom: 1.5rem;
+
+  h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1e293b;
+  }
+
+  p {
+    color: #64748b;
+    margin-top: 0.25rem;
+  }
+}
