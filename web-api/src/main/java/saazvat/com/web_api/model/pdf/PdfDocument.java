@@ -18,8 +18,8 @@ public class PdfDocument {
     @Column(name = "filename", nullable = false, length = 255)
     private String filename;
 
-    @Column(name = "file_path", nullable = false, length = 500)
-    private String filePath;
+    @Column(name = "storage_key", nullable = false, length = 500)
+    private String storageKey;
 
     @Column(name = "file_size_bytes")
     private Long fileSizeBytes;
@@ -32,7 +32,7 @@ public class PdfDocument {
 
     @Enumerated(EnumType.STRING)
     @Column(name = "status", nullable = false, length = 50)
-    private DocumentStatus status = DocumentStatus.PENDING;
+    private DocumentStatus status = DocumentStatus.UPLOADED;
 
     @Column(name = "processing_started_at")
     private LocalDateTime processingStartedAt;
@@ -42,6 +42,15 @@ public class PdfDocument {
 
     @Column(name = "error_message", columnDefinition = "TEXT")
     private String errorMessage;
+
+    @Column(name = "template_id", length = 100)
+    private String templateId;
+
+    @Column(name = "request_id", length = 255)
+    private String requestId;
+
+    @Column(name = "file_name", length = 255)
+    private String filenameDisplay;
 
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;

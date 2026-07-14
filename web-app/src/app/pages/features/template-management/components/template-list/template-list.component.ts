@@ -39,7 +39,7 @@ export class TemplateListComponent implements OnInit {
 
   fetchTemplates(): void {
     this.loading.set(true);
-    this.templateService.getTemplates().subscribe(list => {
+    this.templateService.getAllTemplates().subscribe(list => {
       this.templates.set(list);
       this.loading.set(false);
     });

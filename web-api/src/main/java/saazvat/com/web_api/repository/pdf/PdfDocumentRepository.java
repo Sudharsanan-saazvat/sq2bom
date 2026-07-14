@@ -11,4 +11,6 @@ import java.util.List;
 public interface PdfDocumentRepository extends JpaRepository<PdfDocument, Long> {
     List<PdfDocument> findByStatus(DocumentStatus status);
     List<PdfDocument> findByUploadTimestampBetween(LocalDateTime start, LocalDateTime end);
+    // Bug #10 fix: Optimize query for fetching documents by template ID
+    List<PdfDocument> findByTemplateId(String templateId);
 }

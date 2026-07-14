@@ -1,7 +1,8 @@
 package saazvat.com.web_api.model.pdf.enums;
 
 public enum DocumentStatus {
-    PENDING,
+    UPLOADED,
+    QUEUED,
     PROCESSING,
     COMPLETED,
     FAILED

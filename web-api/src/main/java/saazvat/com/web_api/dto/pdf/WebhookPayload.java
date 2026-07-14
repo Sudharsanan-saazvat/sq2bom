@@ -11,4 +11,5 @@ public class WebhookPayload {
     private String processedAt;
     private String status; // SUCCESS, FAILED
     private String errorMessage;
+    private String fieldsSchemaId;  // Bug #8 fix: Track which schema version was used
 }

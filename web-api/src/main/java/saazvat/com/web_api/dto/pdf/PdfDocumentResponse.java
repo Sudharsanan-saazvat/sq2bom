@@ -15,6 +15,8 @@ public class PdfDocumentResponse {
     private LocalDateTime processingStartedAt;
     private LocalDateTime processingCompletedAt;
     private String errorMessage;
+    private String templateId;
+    private String message;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 }

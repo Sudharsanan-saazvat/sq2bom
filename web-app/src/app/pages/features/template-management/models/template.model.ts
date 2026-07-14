@@ -9,40 +9,37 @@ export type TemplateStatus = 'ACTIVE' | 'DRAFT' | 'ARCHIVED';
 
 export interface TemplateField {
   id:         string;
+  templateId?: string;
+  fieldName?:  string;
+  fieldLabel?: string;
+  fieldType?:  FieldDataType;
+  pageNumber?: number;
+  isRequired?: boolean;
+  sortOrder?:  number;
   name:       string;
-  dataType:   FieldDataType;
-  validation: ValidationRule;
+  color:      string;
   order:      number;
   page:       number;
-  color:      string;
+  dataType:   FieldDataType;
+  validation: ValidationRule;
 
   // Screen-space % coords (relative to rendered .page element at current zoom)
-  // Used to position overlay boxes on screen
   x:      number;
   y:      number;
   width:  number;
   height: number;
 
   // PDF-space % coords (relative to natural PDF page dimensions in pt, zoom-independent)
-  // Stored for backend re-extraction via Apache PDFBox if needed
   pdfX?:      number;
   pdfY?:      number;
   pdfWidth?:  number;
   pdfHeight?: number;
 
-  // Scroll-stable px from .pdf-host top-left (set at draw time, used for rendering)
-  // These NEVER move on scroll — they are measured from the host origin including scroll offset
-  pxLeft?:   number;
-  pxTop?:    number;
-  pxWidth?:  number;
-  pxHeight?: number;
-
   // Text extracted from the drawn region
-  extractedKey?:   string;   // auto-detected label from the left column
-  extractedValue?: string;   // text found inside the drawn box
-  sampleValue?:    string;   // shown in Field Configuration tab
+  extractedKey?:   string;
+  extractedValue?: string;
+  sampleValue?:    string;
 
-  // Optional extraction metadata used by the template service and UI
   extractionType?: string;
   confidence?: number;
 }
@@ -50,7 +47,7 @@ export interface TemplateField {
 export interface DocTemplate {
   id:            string;
   name:          string;
-  description:   string;
+  description?:   string;
   documentType:  DocumentType;
   version:       number;
   isDefault:     boolean;
@@ -58,6 +55,44 @@ export interface DocTemplate {
   fileName?:     string;
   fileSizeLabel?: string;
   fileUrl?:      string;
+  samplePdfId?:   number;
+  samplePdfUrl?:  string;
+  fieldSchemaVersion?: string;
+  extractionConfig?: {
+    pageNumber: number;
+    coordinateSystem: 'PERCENT' | 'POINTS';
+    ocrEnabled: boolean;
+    confidenceThreshold: number;
+  };
   updatedAt:     string;
   fields:        TemplateField[];
+}
+
+export interface ExtractionFieldResult {
+  id:                    string;
+  extractionResultId:    string;
+  templateFieldId:       string;
+  fieldName:             string;
+  extractedValue:        string;
+  confidenceScore?:      number;
+  source:                'DETERMINISTIC' | 'LLM_FALLBACK' | 'MANUAL';
+  needsReview:           boolean;
+  reviewedValue?:        string;
+  reviewedBy?:           string;
+  reviewedAt?:           string;
+}
+
+export interface ExtractionResult {
+  id:                    string;
+  templateId:            string;
+  documentId:            string;
+  fields:                ExtractionFieldResult[];
+  overallConfidence?:    number;
+  fieldsExtracted:       number;
+  fieldsReviewed:        number;
+  reviewStatus:          'PENDING' | 'IN_REVIEW' | 'APPROVED' | 'REJECTED';
+  reviewedBy?:           string;
+  reviewedAt?:           string;
+  exportedAt?:           string;
+  createdAt:             string;
 }
