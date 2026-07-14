@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.UUID;
 
 @Entity
@@ -26,6 +27,10 @@ public class BomPattern {
     @ManyToOne
     @JoinColumn(name = "bom_config_id", nullable = false)
     private BomConfig bomConfig;
+
+    @ManyToOne
+    @JoinColumn(name = "misys_part_number_id")
+    private MisysPartNumber misysPartNumber;
 
     @Column(name = "is_active")
     @Builder.Default

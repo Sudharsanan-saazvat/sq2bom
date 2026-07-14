@@ -1,0 +1,171 @@
+<div class="min-h-screen bg-slate-50 w-full flex flex-col">
+
+  <app-job-header
+    [jobNumber]="job()?.jobNumber || 'JB-2024-000001'"
+    [jobStatus]="jobStatus"
+    [currentStep]="currentStep"
+    [user]="auth.currentUser()"
+  />
+
+  <div class="w-full px-6 py-6 space-y-5 flex-1 flex flex-col">
+
+    <div class="flex items-center justify-between">
+      <div>
+        <h1 class="text-lg font-bold text-slate-900">Bill of Materials</h1>
+        <p class="text-sm text-slate-500 mt-0.5">Review the generated BOM before finalizing</p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+      <div class="rounded-lg border border-slate-200 bg-white p-3 flex items-center gap-4 shadow-sm">
+        <div class="p-2 bg-blue-50 text-blue-600 rounded-md">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        </div>
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Components</p>
+          <p class="text-xl font-bold text-slate-900 mt-0.5">{{ items().length }}</p>
+        </div>
+      </div>
+      <div class="rounded-lg border border-slate-200 bg-white p-3 flex items-center gap-4 shadow-sm">
+        <div class="p-2 bg-blue-50 text-blue-600 rounded-md">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V16zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V16z"/></svg>
+        </div>
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Quantity</p>
+          <p class="text-xl font-bold text-slate-900 mt-0.5">{{ totalQuantity() | number:'1.2-2' }}</p>
+        </div>
+      </div>
+      <div class="rounded-lg border border-slate-200 bg-white p-3 flex items-center gap-4 shadow-sm">
+        <div class="p-2 bg-blue-50 text-blue-600 rounded-md">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+        </div>
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Unique Materials</p>
+          <p class="text-xl font-bold text-slate-900 mt-0.5">{{ distinctMaterials() }}</p>
+        </div>
+      </div>
+      <div class="rounded-lg border border-slate-200 bg-white p-3 flex items-center gap-4 shadow-sm">
+        <div class="p-2 bg-blue-50 text-blue-600 rounded-md">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1v-2zM5 20h14a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
+        </div>
+        <div class="min-w-0 flex-1">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Template</p>
+          <p class="text-xs font-semibold text-slate-800 mt-1 truncate">{{ job()?.template || 'Mechanical BOM Template' }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="w-full rounded-lg border border-slate-200 bg-white shadow-sm overflow-hidden flex flex-col flex-1">
+      
+      <div class="px-4 py-3.5 border-b border-slate-200 bg-white flex items-center justify-between">
+        <div class="flex items-center gap-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-800">Extracted Components</span>
+          <span class="inline-flex items-center rounded bg-blue-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-blue-700 border border-blue-200">
+            {{ items().length }} Validated
+          </span>
+          <span class="inline-flex items-center rounded bg-orange-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-orange-700 border border-orange-200">
+            0 Review
+          </span>
+        </div>
+        
+        <div class="flex items-center gap-2 text-slate-400">
+          <button class="p-1.5 hover:bg-slate-50 rounded transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 8.293A1 1 0 013 7.586V4z"/></svg>
+          </button>
+          <button class="p-1.5 hover:bg-slate-50 rounded transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto w-full flex-1">
+        <table class="w-full text-xs table-fixed border-collapse">
+          <thead class="bg-slate-50 text-slate-500 border-b border-slate-200">
+            <tr class="text-left font-semibold uppercase tracking-wider">
+              <th class="px-4 py-3 w-[5%] min-w-[50px]">Row</th>
+              <th class="px-4 py-3 w-[15%] min-w-[120px]">Item Number</th>
+              <th class="px-4 py-3 w-[28%] min-w-[220px]">Description</th>
+              <th class="px-4 py-3 w-[22%] min-w-[180px]">Comment / Remarks</th>
+              <th class="px-4 py-3 w-[14%] min-w-[130px]">Manf # / Material</th>
+              <th class="px-4 py-3 w-[6%] min-w-[70px] text-right">Qty</th>
+              <th class="px-4 py-3 w-[5%] min-w-[60px] text-center">Unit</th>
+              <th class="px-4 py-3 w-[5%] min-w-[60px] text-right">Action</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 text-slate-700">
+            @for (item of pagedItems(); track item.id) {
+              <tr class="hover:bg-slate-50/80 transition">
+                <td class="px-4 py-2.5 font-medium text-slate-400 truncate">{{ item.slNo }}</td>
+                <td class="px-4 py-2.5">
+                  <input type="text" [(ngModel)]="item.partNumber"
+                         class="w-full bg-transparent font-semibold text-blue-600 focus:outline-none focus:bg-blue-50 rounded px-1 py-0.5 transition truncate" />
+                </td>
+                <td class="px-4 py-2.5">
+                  <input type="text" [(ngModel)]="item.description"
+                         class="w-full bg-transparent text-slate-800 focus:outline-none focus:bg-blue-50 rounded px-1 py-0.5 transition truncate" />
+                </td>
+                <td class="px-4 py-2.5">
+                  <input type="text" [(ngModel)]="item.remarks" placeholder="--"
+                         class="w-full bg-transparent text-slate-500 placeholder-slate-300 focus:outline-none focus:bg-blue-50 rounded px-1 py-0.5 transition truncate" />
+                </td>
+                <td class="px-4 py-2.5 text-slate-600 font-medium truncate">{{ item.material }}</td>
+                <td class="px-4 py-2.5 text-right">
+                  <input type="number" [(ngModel)]="item.quantity"
+                         class="w-full bg-transparent text-right font-medium text-slate-800 focus:outline-none focus:bg-blue-50 rounded px-1 py-0.5 transition inline-block" />
+                </td>
+                <td class="px-4 py-2.5 text-center text-slate-600 font-medium truncate">{{ item.unit }}</td>
+                <td class="px-4 py-2.5 text-right">
+                  <button type="button" (click)="removeRow(item.id)"
+                          class="text-[11px] font-semibold text-rose-500 hover:text-rose-700 transition px-1 py-0.5">
+                    Remove
+                  </button>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="8" class="px-4 py-12 text-center text-slate-400 text-sm">
+                  No BOM rows yet. Add one below.
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <div class="px-4 py-3 border-t border-slate-200 flex items-center justify-between bg-slate-50/50">
+        <button type="button" (click)="addRow()"
+                class="text-xs font-bold text-blue-600 hover:text-blue-700 transition flex items-center gap-1">
+          + Add Row
+        </button>
+
+        @if (totalPages() > 1) {
+          <div class="flex items-center gap-2 text-xs text-slate-500">
+            <button type="button" (click)="prevPage()" [disabled]="page() === 1"
+                    class="px-2 py-1 rounded border border-slate-300 bg-white disabled:opacity-40 hover:bg-slate-100 transition">‹</button>
+            <span class="font-medium">Page {{ page() }} of {{ totalPages() }}</span>
+            <button type="button" (click)="nextPage()" [disabled]="page() === totalPages()"
+                    class="px-2 py-1 rounded border border-slate-300 bg-white disabled:opacity-40 hover:bg-slate-100 transition">›</button>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between pt-2">
+      <button type="button" (click)="onBack()"
+              class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 active:scale-95">
+        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+        </svg>
+        Back
+      </button>
+      <button type="button" (click)="onFinalize()"
+              class="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-blue-700 active:scale-95">
+         Save BOM
+        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+        </svg>
+      </button>
+    </div>
+
+  </div>
+</div>

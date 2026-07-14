@@ -3,9 +3,11 @@ package saazvat.com.web_api.service;
 import saazvat.com.web_api.dto.BomPatternDto;
 import saazvat.com.web_api.model.BomConfig;
 import saazvat.com.web_api.model.BomPattern;
+import saazvat.com.web_api.model.MisysPartNumber;
 import saazvat.com.web_api.model.UnitFamily;
 import saazvat.com.web_api.repository.BomConfigRepository;
 import saazvat.com.web_api.repository.BomPatternRepository;
+import saazvat.com.web_api.repository.MisysPartNumberRepository;
 import saazvat.com.web_api.repository.UnitFamilyRepository;
 
 import org.springframework.stereotype.Service;
@@ -20,11 +22,13 @@ public class BomPatternService {
     private final BomPatternRepository repository;
     private final UnitFamilyRepository unitFamilyRepository;
     private final BomConfigRepository bomConfigRepository;
+    private final MisysPartNumberRepository misysPartNumberRepository;
 
-    public BomPatternService(BomPatternRepository repository, UnitFamilyRepository unitFamilyRepository, BomConfigRepository bomConfigRepository) {
+    public BomPatternService(BomPatternRepository repository, UnitFamilyRepository unitFamilyRepository, BomConfigRepository bomConfigRepository, MisysPartNumberRepository misysPartNumberRepository) {
         this.repository = repository;
         this.unitFamilyRepository = unitFamilyRepository;
         this.bomConfigRepository = bomConfigRepository;
+        this.misysPartNumberRepository = misysPartNumberRepository;
     }
 
     // ✅ Create
@@ -34,11 +38,15 @@ public class BomPatternService {
 
         BomConfig bomConfig = bomConfigRepository.findById(request.getBomConfigId())
                 .orElseThrow(() -> new RuntimeException("BOM Config not found with id: " + request.getBomConfigId()));  
+        MisysPartNumber misysPartNumber = misysPartNumberRepository.findById(request.getMisysPartNumberId())
+                .orElseThrow(() -> new RuntimeException("Misys Part Number not found with id: " + request.getMisysPartNumberId()));
         BomPattern entity = BomPattern.builder()
                 .unitFamily(unitFamily)
                 .bomConfig(bomConfig)
+                .misysPartNumber(misysPartNumber)
                 .createdBy(request.getRequestedBy())
                 .build();
+    
 
         return mapToDTO(repository.save(entity));
     }
@@ -69,8 +77,11 @@ public class BomPatternService {
                 .orElseThrow(() -> new RuntimeException("Unit Family not found with id: " + request.getUnitFamilyId()));
         BomConfig bomConfig = bomConfigRepository.findById(request.getBomConfigId())
                 .orElseThrow(() -> new RuntimeException("BOM Config not found with id: " + request.getBomConfigId()));
+        MisysPartNumber misysPartNumber = misysPartNumberRepository.findById(request.getMisysPartNumberId())
+                .orElseThrow(() -> new RuntimeException("Misys Part Number not found with id: " + request.getMisysPartNumberId()));
         entity.setUnitFamily(unitFamily);
         entity.setBomConfig(bomConfig);
+        entity.setMisysPartNumber(misysPartNumber);
         entity.setModifiedBy(request.getRequestedBy());
 
         return mapToDTO(repository.save(entity));
@@ -94,6 +105,7 @@ public class BomPatternService {
                 .id(entity.getId())
                 .unitFamilyId(entity.getUnitFamily() != null ? entity.getUnitFamily().getId() : null)
                 .bomConfigId(entity.getBomConfig() != null ? entity.getBomConfig().getId() : null)
+                .misysPartNumberId(entity.getMisysPartNumber() != null ? entity.getMisysPartNumber().getId() : null)
                 .isActive(entity.isActive())
                 .isDeleted(entity.isDeleted())
                 .createdBy(entity.getCreatedBy())
