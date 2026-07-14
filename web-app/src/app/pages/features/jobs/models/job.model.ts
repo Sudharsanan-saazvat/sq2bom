@@ -40,6 +40,7 @@ export interface Job {
   updatedAt?: Date;
   updatedBy?: string;
   pdfFileName?: string;
+  pdfDocumentId?: number;
   pdfFileUrl?: string;
   extractedFields?: ExtractedField[];
   bomItems?: BomItem[];

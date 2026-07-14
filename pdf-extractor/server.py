@@ -7,6 +7,8 @@ import requests
 from flask import Flask, request, jsonify, send_file
 from flask_cors import CORS
 import tempfile
+import hmac
+import hashlib
 
 # Ensure imports work
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
@@ -57,7 +59,17 @@ def upload_pdf():
         logger.info(f"Processing PDF: {input_pdf}")
 
         # Instantiate pipeline and override input_pdf
-        pipeline = ExtractionPipeline(settings_path=SETTINGS_PATH)
+        # Accept optional in-memory schema from JSON payload or form data
+        schema_payload = None
+        if request.json and "schema" in request.json:
+            schema_payload = request.json.get("schema")
+        elif request.form and request.form.get("schema"):
+            try:
+                schema_payload = json.loads(request.form.get("schema"))
+            except Exception:
+                schema_payload = request.form.get("schema")
+
+        pipeline = ExtractionPipeline(settings_path=SETTINGS_PATH, schema=schema_payload)
         pipeline.input_pdf = input_pdf
         
         # Run extraction
@@ -79,13 +91,21 @@ def upload_pdf():
         if webhook_url:
             try:
                 logger.info(f"Sending extraction results to webhook: {webhook_url}")
+                # Sign payload if secret present
+                secret = os.environ.get("EXTRACTOR_WEBHOOK_SECRET")
+                payload_bytes = json.dumps(webhook_payload, separators=(",", ":")).encode("utf-8")
+                headers = {"Content-Type": "application/json"}
+                if secret:
+                    sig = hmac.new(secret.encode("utf-8"), payload_bytes, hashlib.sha256).hexdigest()
+                    headers["X-Hub-Signature-256"] = f"sha256={sig}"
+
                 response = requests.post(
                     webhook_url,
-                    json=webhook_payload,
-                    headers={"Content-Type": "application/json"},
+                    data=payload_bytes,
+                    headers=headers,
                     timeout=30
                 )
-                
+
                 if response.status_code in [200, 202]:
                     logger.info(f"Webhook call successful for document: {document_id}")
                 else:

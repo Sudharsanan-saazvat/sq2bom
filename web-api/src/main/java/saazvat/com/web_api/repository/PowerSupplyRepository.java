@@ -14,4 +14,6 @@ public interface PowerSupplyRepository extends JpaRepository<PowerSupply, UUID> 
     List<PowerSupply> findByIsDeletedFalse();
 
     Optional<PowerSupply> findByIdAndIsDeletedFalse(UUID id);
+
+    Optional<PowerSupply> findByNameIgnoreCaseAndIsDeletedFalse(String name);
 }

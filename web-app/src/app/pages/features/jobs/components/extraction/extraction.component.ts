@@ -8,6 +8,7 @@ import { JobService } from '../../services/job.service';
 import { ExtractedField } from '../../models/job.model';
 import { JobHeaderComponent } from '../../../../../shared/components/job-header/job-header.component';
 import { WorkflowStep, JobStatus } from '../../../../../shared/types/job-workflow.types';
+import { PdfExtractionService } from '../../../template-management/services/pdf-extraction.service';
 
 function mockExtractedFields(): ExtractedField[] {
   return [
@@ -81,6 +82,7 @@ export class ExtractionComponent implements OnInit {
   readonly auth = inject(AuthService);
   private readonly router = inject(Router);
   private readonly jobService = inject(JobService);
+  private readonly pdfExtractionService = inject(PdfExtractionService);
 
   readonly currentStep: WorkflowStep = 'EXTRACTION';
   readonly jobStatus: JobStatus = 'Extraction';
@@ -114,13 +116,87 @@ export class ExtractionComponent implements OnInit {
   ];
 
   ngOnInit(): void {
-    if (!this.job()) {
+    const job = this.job();
+    if (!job || !job.pdfDocumentId) {
       this.router.navigate(['/jobs/new']);
       return;
     }
 
-    const existing = this.job()?.extractedFields;
-    this.fields.set(existing && existing.length ? existing : mockExtractedFields());
+    const existing = job.extractedFields;
+    if (existing && existing.length) {
+      this.fields.set(existing);
+      return;
+    }
+
+    this.fetchExtractionResults(job.pdfDocumentId);
+  }
+
+  private fetchExtractionResults(documentId: number): void {
+    this.pdfExtractionService.getExtractionResults(documentId).subscribe(result => {
+      if (!result) {
+        this.fields.set(mockExtractedFields());
+        return;
+      }
+
+      const parsedFields = this.mapResultToFields(result);
+      if (parsedFields.length) {
+        this.fields.set(parsedFields);
+        this.jobService.setDraftExtractedFields(parsedFields);
+      } else {
+        this.fields.set(mockExtractedFields());
+      }
+    });
+  }
+
+  private mapResultToFields(result: any): ExtractedField[] {
+    const fields: ExtractedField[] = [];
+    const pages = result.pages || [];
+
+    for (const page of pages) {
+      const extractedFields = page.extracted_fields || {};
+      for (const [key, raw] of Object.entries(extractedFields)) {
+        const field = this.toExtractedField(key, raw as any);
+        fields.push(field);
+      }
+
+      const sections = page.sections || {};
+      for (const section of Object.values(sections) as any[]) {
+        if (section?.type === 'kv_pairs' && section?.value && typeof section.value === 'object') {
+          for (const [key, raw] of Object.entries(section.value)) {
+            const field = this.toExtractedField(key, raw as any);
+            fields.push(field);
+          }
+        }
+      }
+    }
+
+    return fields.reduce<ExtractedField[]>((uniq, field) => {
+      const exists = uniq.find(f => f.key === field.key);
+      if (!exists) {
+        uniq.push(field);
+      }
+      return uniq;
+    }, []);
+  }
+
+  private toExtractedField(key: string, raw: any): ExtractedField {
+    const value = raw?.value ?? String(raw ?? '');
+    const confidence = typeof raw?.confidence === 'number' ? raw.confidence : 0;
+    return {
+      key,
+      label: this.formatFieldLabel(key),
+      value,
+      confidence,
+      status: confidence >= 90 ? 'valid' : confidence >= 70 ? 'warning' : 'error'
+    };
+  }
+
+  private formatFieldLabel(key: string): string {
+    return key
+      .replace(/([A-Z])/g, ' $1')
+      .replace(/[_-]+/g, ' ')
+      .replace(/\w/g, char => char.toUpperCase())
+      .trim();
   }
 
   get sectionCards() {

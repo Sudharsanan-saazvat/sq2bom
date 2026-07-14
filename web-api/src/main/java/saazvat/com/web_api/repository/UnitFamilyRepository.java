@@ -14,4 +14,6 @@ public interface UnitFamilyRepository extends JpaRepository<UnitFamily, UUID> {
     Optional<UnitFamily> findByIdAndIsDeletedFalse(UUID id);
 
     List<UnitFamily> findByModelIdAndIsDeletedFalse(UUID modelId);
+
+    Optional<UnitFamily> findByModelIdAndSizeIdAndPowerSupplyIdAndIsDeletedFalse(UUID modelId, UUID sizeId, UUID powerSupplyId);
 }

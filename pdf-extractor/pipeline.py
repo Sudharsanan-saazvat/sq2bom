@@ -25,7 +25,7 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 class ExtractionPipeline:
-    def __init__(self, settings_path="pdf_extractor/config/settings.yaml"):
+    def __init__(self, settings_path="pdf_extractor/config/settings.yaml", schema=None):
         self.settings_path = settings_path
         with open(settings_path, "r", encoding="utf-8") as f:
             self.settings = yaml.safe_load(f)
@@ -38,7 +38,8 @@ class ExtractionPipeline:
         
         # Instantiate extractors
         self.classifier = PageClassifier(settings_path=self.settings_path)
-        self.text_extractor = TextExtractor(settings_path=self.settings_path)
+        # Pass optional in-memory schema to TextExtractor
+        self.text_extractor = TextExtractor(settings_path=self.settings_path, schema=schema)
         self.table_extractor = TableExtractor(settings_path=self.settings_path)
         self.ocr_extractor = OCRExtractor(settings_path=self.settings_path)
         

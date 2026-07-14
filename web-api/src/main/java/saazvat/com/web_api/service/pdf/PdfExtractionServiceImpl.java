@@ -18,6 +18,7 @@ import saazvat.com.web_api.dto.pdf.WebhookPayload;
 import saazvat.com.web_api.model.pdf.ExtractionRun;
 import saazvat.com.web_api.model.pdf.FieldSchema;
 import saazvat.com.web_api.model.pdf.PdfDocument;
+import saazvat.com.web_api.model.pdf.DocTemplate;
 import saazvat.com.web_api.model.pdf.enums.DocumentStatus;
 import saazvat.com.web_api.repository.pdf.ExtractionRunRepository;
 import saazvat.com.web_api.repository.pdf.FieldSchemaRepository;
@@ -54,7 +55,13 @@ public class PdfExtractionServiceImpl implements PdfExtractionService {
     private ExtractionRunRepository extractionRunRepository;
 
     @Autowired
+    private saazvat.com.web_api.service.bom.BomService bomService;
+
+    @Autowired
     private FieldSchemaRepository fieldSchemaRepository;
+
+    @Autowired
+    private saazvat.com.web_api.repository.pdf.DocTemplateRepository docTemplateRepository;
 
     @PersistenceContext
     private EntityManager entityManager;
@@ -93,15 +100,17 @@ public class PdfExtractionServiceImpl implements PdfExtractionService {
         document.setFileSizeBytes(file.getSize());
         document.setStatus(DocumentStatus.UPLOADED);
         document.setProcessingStartedAt(LocalDateTime.now());
-        document.setTemplateId(templateId);
-        pdfDocumentRepository.save(document);
+        if (templateId != null && !templateId.isBlank()) {
+            document.setTemplateId(templateId);
+        }
+
+        PdfDocument savedDocument = pdfDocumentRepository.save(document);
 
         // Trigger Python extraction after transaction commits
         if (TransactionSynchronizationManager.isActualTransactionActive()) {
-            // Capture document ID to avoid detached entity issues in async context
-            final Long documentId = document.getId();
+            final Long documentId = savedDocument.getId();
             final String storedWebhookUrl = webhookUrl;
-            
+
             TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
                 @Override
                 public void afterCommit() {
@@ -117,9 +126,9 @@ public class PdfExtractionServiceImpl implements PdfExtractionService {
                 }
             });
         } else {
-            scheduler.schedule(() -> triggerPythonExtraction(document, webhookUrl), 200, TimeUnit.MILLISECONDS);
+            scheduler.schedule(() -> triggerPythonExtraction(savedDocument, webhookUrl), 200, TimeUnit.MILLISECONDS);
         }
-        return document;
+        return savedDocument;
     }
 
     private void triggerPythonExtraction(PdfDocument document, String webhookUrl) {
@@ -146,6 +155,28 @@ public class PdfExtractionServiceImpl implements PdfExtractionService {
                 body.put("file_path", filePath.toString());
                 body.put("webhook_url", webhook);
                 body.put("document_id", document.getId());
+                // Include template id and schema payload if available
+                if (document.getTemplateId() != null && !document.getTemplateId().isBlank()) {
+                    body.put("template_id", document.getTemplateId());
+                    try {
+                        Optional<DocTemplate> tplOpt = Optional.empty();
+                        // templateId may be numeric string; try parse
+                        try {
+                            Long tplId = Long.parseLong(document.getTemplateId());
+                            tplOpt = docTemplateRepository.findById(tplId);
+                        } catch (NumberFormatException nfe) {
+                            // not a numeric id - skip loading schema
+                        }
+                        if (tplOpt.isPresent()) {
+                            DocTemplate tpl = tplOpt.get();
+                            if (tpl.getFieldSchema() != null && !tpl.getFieldSchema().isBlank()) {
+                                body.put("schema", tpl.getFieldSchema());
+                            }
+                        }
+                    } catch (Exception ex) {
+                        logger.warn("Failed to attach template schema for document {}: {}", document.getId(), ex.getMessage());
+                    }
+                }
 
                 HttpHeaders headers = new HttpHeaders();
                 headers.setContentType(MediaType.APPLICATION_JSON);
@@ -203,6 +234,10 @@ public class PdfExtractionServiceImpl implements PdfExtractionService {
         try {
             document.setStatus(DocumentStatus.COMPLETED);
             document.setProcessingCompletedAt(LocalDateTime.now());
+            // Persist extracted data snapshot on the document for quick access
+            if (payload.getExtractedData() != null) {
+                document.setExtractedData(payload.getExtractedData());
+            }
             pdfDocumentRepository.save(document);
 
             ExtractionRun run = new ExtractionRun();

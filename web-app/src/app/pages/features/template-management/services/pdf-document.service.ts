@@ -13,16 +13,30 @@ export class PdfDocumentService {
   private readonly API_BASE = 'http://localhost:8080/api/pdf';
   private readonly LATENCY = 300;
 
+  private readonly JOB_API_BASE = 'http://localhost:8080/api/jobs';
+
   constructor(private http: HttpClient) {}
 
   uploadPdf(request: DocumentUploadRequest): Observable<DocumentUploadResponse> {
     const formData = new FormData();
     formData.append('file', request.file);
-    formData.append('templateId', request.templateId);
+    if (request.templateId) {
+      formData.append('templateId', request.templateId);
+    }
 
     return this.http.post<DocumentUploadResponse>(`${this.API_BASE}/upload`, formData).pipe(
       catchError(err => {
         console.error('Failed to upload PDF', err);
+        return throwError(() => err);
+      })
+    );
+  }
+
+  createJob(payload: any) {
+    // Send job payload which may include documentId or file and templateId
+    return this.http.post<any>(this.JOB_API_BASE, payload).pipe(
+      catchError(err => {
+        console.error('Failed to create job', err);
         return throwError(() => err);
       })
     );

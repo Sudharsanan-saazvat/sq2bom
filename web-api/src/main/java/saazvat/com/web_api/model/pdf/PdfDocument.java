@@ -3,6 +3,8 @@ package saazvat.com.web_api.model.pdf;
 import jakarta.persistence.*;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 import java.time.LocalDateTime;
 import saazvat.com.web_api.model.pdf.enums.DocumentStatus;
 
@@ -51,6 +53,10 @@ public class PdfDocument {
 
     @Column(name = "file_name", length = 255)
     private String filenameDisplay;
+
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(name = "extracted_data", columnDefinition = "JSONB")
+    private String extractedData;
 
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;

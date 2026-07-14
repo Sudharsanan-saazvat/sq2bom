@@ -1,8 +1,10 @@
 import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
+import { interval, of, switchMap, takeWhile, catchError, map } from 'rxjs';
 import { AuthService } from '../../../../../core/services/auth.service';
 import { JobService } from '../../services/job.service';
+import { PdfDocumentService } from '../../../template-management/services/pdf-document.service';
 import { JobHeaderComponent } from '../../../../../shared/components/job-header/job-header.component';
 import { WorkflowStep, JobStatus } from '../../../../../shared/types/job-workflow.types';
 
@@ -20,7 +22,7 @@ interface ProcessingStep {
 export class ProcessingComponent implements OnInit, OnDestroy {
   readonly auth = inject(AuthService);
 
- readonly currentStep: WorkflowStep = 'PROCESSING'; 
+  readonly currentStep: WorkflowStep = 'PROCESSING';
   readonly jobStatus: JobStatus = 'Processing Fields';
 
   get job() {
@@ -36,42 +38,83 @@ export class ProcessingComponent implements OnInit, OnDestroy {
   ]);
 
   private timer?: ReturnType<typeof setInterval>;
+  private subscriptionTimer?: ReturnType<typeof setInterval>;
 
-  constructor(private readonly router: Router, private readonly jobService: JobService) {}
+  constructor(
+    private readonly router: Router,
+    private readonly jobService: JobService,
+    private readonly pdfDocumentService: PdfDocumentService
+  ) {}
 
   ngOnInit(): void {
-    if (!this.job()) {
+    const job = this.job();
+    if (!job || !job.pdfDocumentId) {
       this.router.navigate(['/jobs/new']);
       return;
     }
-    this.runSimulatedProcessing();
+
+    this.pollDocumentStatus(job.pdfDocumentId);
   }
 
 
   ngOnDestroy(): void {
     if (this.timer) clearInterval(this.timer);
+    if (this.subscriptionTimer) clearInterval(this.subscriptionTimer);
   }
 
-  private runSimulatedProcessing(): void {
+  private pollDocumentStatus(documentId: number): void {
+    // Advance progress in a bounded way while waiting for backend processing
     const stepCount = this.steps().length;
-    this.timer = setInterval(() => {
-      const next = Math.min(this.progress() + 4, 100);
-      this.progress.set(next);
-
-      const activeIndex = Math.min(Math.floor((next / 100) * stepCount), stepCount - 1);
+    const updateSteps = (percent: number) => {
+      const activeIndex = Math.min(Math.floor((percent / 100) * stepCount), stepCount - 1);
       this.steps.update(list =>
         list.map((s, i) => ({
           ...s,
           status: i < activeIndex ? 'done' : i === activeIndex ? 'active' : 'pending'
         }))
       );
+    };
 
-      if (next >= 100) {
-        this.steps.update(list => list.map(s => ({ ...s, status: 'done' })));
-        clearInterval(this.timer);
-        setTimeout(() => this.router.navigate(['/jobs/extraction']), 500);
-      }
-    }, 160);
+    this.subscriptionTimer = window.setInterval(() => {
+      const next = Math.min(this.progress() + 8, 95);
+      this.progress.set(next);
+      updateSteps(next);
+    }, 1000);
+
+    interval(2000)
+      .pipe(
+        switchMap(() => this.pdfDocumentService.getDocument(documentId)),
+        catchError(() => of(null)),
+        takeWhile(document => {
+          if (!document) {
+            return true;
+          }
+          return document.status !== 'COMPLETED' && document.status !== 'FAILED';
+        }, true)
+      )
+      .subscribe(document => {
+        if (!document) {
+          return;
+        }
+
+        if (document.status === 'COMPLETED') {
+          this.progress.set(100);
+          updateSteps(100);
+          if (this.timer) clearInterval(this.timer);
+          if (this.subscriptionTimer) clearInterval(this.subscriptionTimer);
+          setTimeout(() => this.router.navigate(['/jobs/extraction']), 500);
+          return;
+        }
+
+        if (document.status === 'FAILED') {
+          this.progress.set(100);
+          updateSteps(100);
+          if (this.timer) clearInterval(this.timer);
+          if (this.subscriptionTimer) clearInterval(this.subscriptionTimer);
+          // Keep the user on the page so they can retry or review the failed document
+          return;
+        }
+      });
   }
 
   onBack(): void {

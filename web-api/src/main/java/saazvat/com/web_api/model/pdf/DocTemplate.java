@@ -28,6 +28,12 @@ public class DocTemplate {
     @Column(name = "version")
     private Integer version = 1;
 
+    @Column(name = "schema_version", length = 100)
+    private String schemaVersion;
+
+    @Column(name = "previous_version_id")
+    private Long previousVersionId;
+
     @Column(name = "is_default")
     private Boolean isDefault = false;
 

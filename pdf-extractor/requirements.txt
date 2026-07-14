@@ -8,3 +8,4 @@ pyyaml
 flask
 flask-cors
 requests
+pytest

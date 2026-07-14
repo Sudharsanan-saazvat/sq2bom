@@ -13,4 +13,6 @@ public interface SizeRepository extends JpaRepository<Size, UUID> {
     List<Size> findByIsDeletedFalse();
     
     Optional<Size> findByIdAndIsDeletedFalse(UUID id);
+
+    Optional<Size> findByNameIgnoreCaseAndIsDeletedFalse(String name);
 }

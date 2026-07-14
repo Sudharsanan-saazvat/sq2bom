@@ -14,4 +14,6 @@ public interface ModelRepository extends JpaRepository<Model, UUID> {
     List<Model> findByIsDeletedFalse();
     
     Optional<Model> findByIdAndIsDeletedFalse(UUID id);
+
+    Optional<Model> findByNameIgnoreCaseAndSeriesIdAndIsDeletedFalse(String name, UUID seriesId);
 }

@@ -77,7 +77,7 @@ public class PdfTemplateController {
             PdfDocument document = pdfExtractionService.uploadPdfWithTemplate(templateId, file, webhookUrl);
             
             Map<String, Object> response = new HashMap<>();
-            response.put("id", document.getId());
+            response.put("documentId", document.getId());
             response.put("filename", document.getFilename());
             response.put("fileSizeBytes", document.getFileSizeBytes());
             response.put("status", document.getStatus().name());
@@ -147,6 +147,38 @@ public class PdfTemplateController {
             logger.error("Failed to fetch extraction results for document: " + documentId, e);
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                     .body(Map.of("error", "Failed to fetch results: " + e.getMessage()));
+        }
+    }
+
+    @PostMapping("/extract/{documentId}")
+    public ResponseEntity<?> triggerExtraction(@PathVariable Long documentId) {
+        try {
+            PdfDocument document = pdfExtractionService.reprocessDocument(documentId);
+            return ResponseEntity.ok(Map.of(
+                "documentId", document.getId(),
+                "status", document.getStatus().name(),
+                "message", "Extraction restarted"
+            ));
+        } catch (Exception e) {
+            logger.error("Failed to trigger extraction for document: " + documentId, e);
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(Map.of("error", "Failed to trigger extraction: " + e.getMessage()));
+        }
+    }
+
+    @GetMapping("/status/{documentId}")
+    public ResponseEntity<?> getExtractionStatus(@PathVariable Long documentId) {
+        try {
+            PdfDocument document = pdfExtractionService.getDocument(documentId);
+            return ResponseEntity.ok(Map.of(
+                "documentId", document.getId(),
+                "status", document.getStatus().name(),
+                "errorMessage", document.getErrorMessage()
+            ));
+        } catch (Exception e) {
+            logger.error("Failed to fetch extraction status for document: " + documentId, e);
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(Map.of("error", "Failed to fetch status: " + e.getMessage()));
         }
     }
 

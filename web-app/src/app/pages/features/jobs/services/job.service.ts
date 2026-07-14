@@ -161,7 +161,7 @@ export class JobService {
   private readonly _draftJob = signal<Job | null>(null);
   readonly draftJob = this._draftJob.asReadonly();
 
-  startNewJob(jobName: string, jobNumber: string, template: string, templateVersion: string, pdfFileName: string, pdfFileUrl?: string): Job {
+  startNewJob(jobName: string, jobNumber: string, template: string, templateVersion: string, pdfFileName: string, pdfFileUrl?: string, pdfDocumentId?: number): Job {
     const job: Job = {
       id: uid('job'),
       jobNumber,
@@ -172,6 +172,7 @@ export class JobService {
       createdBy: 'Current User',
       createdAt: new Date(),
       pdfFileName,
+      pdfDocumentId,
       pdfFileUrl,
       bomItems: [],
       extractedFields: [],
@@ -196,6 +197,12 @@ export class JobService {
     const job = this._draftJob();
     if (!job) return;
     this._draftJob.set({ ...job, bomItems: items });
+  }
+
+  updateDraftJob(updates: Partial<Job>): void {
+    const job = this._draftJob();
+    if (!job) return;
+    this._draftJob.set({ ...job, ...updates });
   }
 
   finalizeDraftJob(): Job | null {

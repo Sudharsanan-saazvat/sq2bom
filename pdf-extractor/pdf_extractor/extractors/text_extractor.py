@@ -8,8 +8,9 @@ class TextExtractor:
     """
     Extracts text from PDF pages using row-position-aware grouping.
     Groups text spans by Y-coordinate and sorts them by X-coordinate.
+    Supports an optional in-memory schema (dict or JSON string) to override on-disk schema.
     """
-    def __init__(self, settings_path="pdf_extractor/config/settings.yaml", schema_path="pdf_extractor/config/field_schema.json"):
+    def __init__(self, settings_path="pdf_extractor/config/settings.yaml", schema_path="pdf_extractor/config/field_schema.json", schema=None):
         # Resolve settings path
         if not os.path.exists(settings_path):
             settings_path = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), "pdf_extractor", "config", "settings.yaml")
@@ -17,12 +18,23 @@ class TextExtractor:
         with open(settings_path, "r", encoding="utf-8") as f:
             self.settings = yaml.safe_load(f)
             
-        # Resolve schema path
-        if not os.path.exists(schema_path):
-            schema_path = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), "pdf_extractor", "config", "field_schema.json")
-            
-        with open(schema_path, "r", encoding="utf-8") as f:
-            self.schema = json.load(f)
+        # Load schema: prefer provided in-memory schema, else load from file
+        if schema is not None:
+            try:
+                if isinstance(schema, str):
+                    self.schema = json.loads(schema)
+                else:
+                    self.schema = schema
+            except Exception:
+                # Fallback to disk if provided schema invalid
+                schema = None
+
+        if schema is None:
+            # Resolve schema path
+            if not os.path.exists(schema_path):
+                schema_path = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), "pdf_extractor", "config", "field_schema.json")
+            with open(schema_path, "r", encoding="utf-8") as f:
+                self.schema = json.load(f)
 
         ext_config = self.settings.get("extraction", {})
         self.y_tolerance = ext_config.get("y_tolerance", 3.0)

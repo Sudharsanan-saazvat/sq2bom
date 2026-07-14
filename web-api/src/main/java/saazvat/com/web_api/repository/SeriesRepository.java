@@ -12,4 +12,6 @@ public interface SeriesRepository extends JpaRepository<Series, UUID> {
     List<Series> findByIsDeletedFalse();
 
     Optional<Series> findByIdAndIsDeletedFalse(UUID id);
+
+    Optional<Series> findByNameIgnoreCaseAndIsDeletedFalse(String name);
 }

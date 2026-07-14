@@ -32,6 +32,9 @@ public class TemplateServiceImpl implements TemplateService {
 
     @Override
     public DocTemplate createTemplate(DocTemplate template) {
+        if (template.getSchemaVersion() == null || template.getSchemaVersion().isBlank()) {
+            template.setSchemaVersion("v" + System.currentTimeMillis());
+        }
         return docTemplateRepository.save(template);
     }
 
@@ -41,10 +44,14 @@ public class TemplateServiceImpl implements TemplateService {
         existing.setName(template.getName());
         existing.setDescription(template.getDescription());
         existing.setDocumentType(template.getDocumentType());
+        // Versioning: snapshot previous version and create new schemaVersion
+        existing.setPreviousVersionId(existing.getId());
+        existing.setVersion(existing.getVersion() + 1);
         existing.setFieldSchema(template.getFieldSchema());
         existing.setExtractionConfig(template.getExtractionConfig());
         existing.setFileName(template.getFileName());
         existing.setStatus(template.getStatus());
+        existing.setSchemaVersion("v" + System.currentTimeMillis());
         return docTemplateRepository.save(existing);
     }
 
