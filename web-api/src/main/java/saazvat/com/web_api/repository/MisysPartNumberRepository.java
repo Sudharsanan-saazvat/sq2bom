@@ -14,4 +14,10 @@ public interface MisysPartNumberRepository extends JpaRepository<MisysPartNumber
     List<MisysPartNumber> findByIsDeletedFalse();
 
     Optional<MisysPartNumber> findByIdAndIsDeletedFalse(UUID id);
+
+    boolean existsByName(String name);
+
+    boolean existsByPartNumberAndIsDeletedFalse(String partNumber); // ✅
+
+    Optional<MisysPartNumber> findByPartNumberAndIsDeletedFalse(String partNumber); // ✅
 }
