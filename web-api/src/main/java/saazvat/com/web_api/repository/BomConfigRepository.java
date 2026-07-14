@@ -16,4 +16,5 @@ public interface BomConfigRepository extends JpaRepository<BomConfig, UUID> {
     Optional<BomConfig> findByIdAndIsDeletedFalse(UUID id);
 
     List<BomConfig> findByComponentIdAndIsDeletedFalse(UUID componentId);
+
 }

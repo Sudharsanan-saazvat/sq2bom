@@ -3,8 +3,7 @@ package saazvat.com.web_api.dto;
 import lombok.*;
 import java.util.UUID;
 
-@Data
-@Builder
+
 public class QuantityDto {
 
     @Data
