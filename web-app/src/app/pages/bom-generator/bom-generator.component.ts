@@ -18,7 +18,6 @@ import { CardModule }           from 'primeng/card';
 import { ButtonModule }         from 'primeng/button';
 import { InputTextModule }      from 'primeng/inputtext';
 import { InputNumberModule }    from 'primeng/inputnumber';
-import { DropdownModule }       from 'primeng/dropdown';
 import { MultiSelectModule }    from 'primeng/multiselect';
 import { FileUploadModule }     from 'primeng/fileupload';
 import { TableModule }          from 'primeng/table';
@@ -32,11 +31,13 @@ import { MessageModule }        from 'primeng/message';
 import { TooltipModule }        from 'primeng/tooltip';
 import { MessageService }       from 'primeng/api';
 
+
 // Services & Models
 import { ExtractionService }    from '../../core/services/extraction.service';
 import { BomGeneratorService }  from '../../core/services/bom-generator.service';
 import { ExtractionResult }     from '../../core/models/extraction.model';
 import { BomResponseLine }      from '../../core/models/bom-generation.model';
+import { SelectModule } from 'primeng/select';
 
 @Component({
   selector:    'app-bom-generator',
@@ -49,7 +50,7 @@ import { BomResponseLine }      from '../../core/models/bom-generation.model';
     ButtonModule,
     InputTextModule,
     InputNumberModule,
-    DropdownModule,
+    SelectModule,
     MultiSelectModule,
     FileUploadModule,
     TableModule,

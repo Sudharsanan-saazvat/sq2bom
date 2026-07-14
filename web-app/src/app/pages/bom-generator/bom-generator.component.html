@@ -205,14 +205,14 @@
             <!-- Refrigerant -->
             <div class="field">
               <label>Refrigerant</label>
-              <p-dropdown
-                formControlName="refrigerant"
-                [options]="refrigerantOptions"
-                optionLabel="label"
-                optionValue="value"
-                placeholder="Select Refrigerant"
-                styleClass="w-full"
-              />
+              <p-select
+  formControlName="refrigerant"
+  [options]="refrigerantOptions"
+  optionLabel="label"
+  optionValue="value"
+  placeholder="Select Refrigerant"
+  styleClass="w-full"
+/>
             </div>
 
             <!-- Active Flags -->
@@ -287,7 +287,7 @@
             <!-- Sections Accordion -->
             <p-accordion [multiple]="true" styleClass="specs-accordion">
               @for (section of getSections(); track section.name) {
-                <p-accordionTab [header]="section.name">
+                <!-- <p-accordionTab [header]="section.name">
                   <div class="spec-fields">
                     @for (field of section.fields; track field.label) {
                       <div class="spec-row">
@@ -299,7 +299,7 @@
                       <p class="no-fields">No fields in this section</p>
                     }
                   </div>
-                </p-accordionTab>
+                </p-accordionTab> -->
               }
             </p-accordion>
           } @else {

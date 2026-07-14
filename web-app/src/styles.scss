@@ -53,3 +53,32 @@ body {
     margin-top: 0.25rem;
   }
 }
+
+:root {
+  --primary-color: #3b82f6;       /* Default Blue */
+  --primary-hover: #1d4ed8;
+  --background-color: #ffffff;
+  --text-color: #1f2937;
+}
+
+/* Custom Theme Overrides mapped dynamically */
+:root[data-theme="emerald"] {
+  --primary-color: #10b981;
+  --primary-hover: #047857;
+}
+
+:root[data-theme="amber"] {
+  --primary-color: #f59e0b;
+  --primary-hover: #b45309;
+}
+
+:root[data-theme="rose"] {
+  --primary-color: #f43f5e;
+  --primary-hover: #be123c;
+}
+
+/* Bind Tailwind classes directly to these properties */
+@theme {
+  --color-brand-primary: var(--primary-color);
+  --color-brand-hover: var(--primary-hover);
+}
