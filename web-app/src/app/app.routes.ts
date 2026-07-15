@@ -1,4 +1,4 @@
-import { Routes } from '@angular/router';
+  import { Routes } from '@angular/router';
 
 import { MainLayoutComponent } from './core/layout/main-layout/main-layout.component';
 import { PlaceholderComponent } from './pages/features/placeholder/placeholder.component';
@@ -21,6 +21,14 @@ export const routes: Routes = [
             m => m.TEMPLATE_MANAGEMENT_ROUTES
           )
       },
+       {
+          path: 'jobs',
+          loadChildren: () => import('./pages/features/jobs/jobs.routes').then(m => m.JOBS_ROUTES)
+        },
+        {
+          path: 'job-history',
+          loadChildren: () => import('./pages/features/job-history/job-history.routes').then(m => m.JOB_HISTORY_ROUTES)
+        },
       { path: 'field-mapping', component: PlaceholderComponent, data: { title: 'Field Mapping' } },
       { path: 'data-extraction-logs', component: PlaceholderComponent, data: { title: 'Data Extraction Logs' } },
       { path: 'users-roles', component: PlaceholderComponent, data: { title: 'Users & Roles' } },

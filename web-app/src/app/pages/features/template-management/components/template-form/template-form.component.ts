@@ -16,7 +16,6 @@ import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { TemplateService } from '../../services/template.service';
 import { DocTemplate, DocumentType } from '../../models/template.model';
 
-import { TemplateListComponent } from '../template-list/template-list.component';
 import { PdfFieldSelectionComponent } from '../tabs/pdf-field-selection/pdf-field-selection.component';
 import { FieldConfigurationComponent } from '../tabs/field-configuration/field-configuration.component';
 import { ReviewSaveComponent } from '../tabs/review-save/review-save.component';
@@ -42,7 +41,6 @@ const EMPTY_TEMPLATE: DocTemplate = {
     CommonModule,
     FormsModule,
     RouterModule,
-    TemplateListComponent,
     PdfFieldSelectionComponent,
     FieldConfigurationComponent,
     ReviewSaveComponent
