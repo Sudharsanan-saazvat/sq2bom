@@ -1,0 +1,219 @@
+<div class="min-h-screen bg-slate-50/50 p-6 font-sans text-slate-800">
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+    <div
+      class="bg-white rounded-xl border border-slate-200 p-6 flex flex-col justify-between shadow-sm"
+    >
+      <div class="flex justify-between items-start mb-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-slate-500"
+          >TOTAL BOMS GENERATED</span
+        >
+        <span
+          class="bg-green-50 text-green-600 text-xs font-semibold px-2 py-0.5 rounded-full border border-green-200 flex items-center gap-1"
+        >
+          ↑ 12%
+        </span>
+      </div>
+      <h2 class="text-4xl font-bold text-slate-900 mb-4">1,248</h2>
+      <p-progressBar [value]="65" [showValue]="false" styleClass="h-1.5"></p-progressBar>
+    </div>
+
+    <div
+      class="bg-white rounded-xl border border-slate-200 p-6 flex flex-col justify-between shadow-sm"
+    >
+      <span class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2"
+        >ACTIVE PRODUCT SERIES</span
+      >
+      <h2 class="text-4xl font-bold text-slate-900 mb-4">12</h2>
+      <div class="text-sm italic text-slate-400">e.g., A2L, Sound Analyzer</div>
+    </div>
+
+    <div
+      class="bg-white rounded-xl border border-slate-200 p-6 flex flex-col justify-between shadow-sm"
+    >
+      <span class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2"
+        >UNIQUE MECHANICAL PARTS</span
+      >
+      <h2 class="text-4xl font-bold text-slate-900 mb-4">450</h2>
+      <div class="text-sm text-slate-500">Active in assemblies</div>
+    </div>
+
+    <div
+      class="bg-white rounded-xl border border-slate-200 p-6 flex flex-col justify-between shadow-sm"
+    >
+      <span class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2"
+        >UNIQUE ELECTRICAL PARTS</span
+      >
+      <h2 class="text-4xl font-bold text-slate-900 mb-4">1,820</h2>
+      <div class="text-sm text-slate-500">Active in schematics</div>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-xl border border-slate-200 p-4 mb-6 flex flex-col gap-4 shadow-sm">
+    <div class="flex flex-wrap gap-4 items-center">
+      <span class="p-input-icon-left flex-1 min-w-[260px]">
+        <i class="pi pi-search text-slate-400"></i>
+        <input
+          type="text"
+          pInputText
+          [(ngModel)]="searchQuery"
+          (input)="onFilterChange()"
+          placeholder="Search components or part numbers..."
+          class="w-full bg-slate-50 border border-slate-200 rounded-lg py-2 text-sm"
+        />
+      </span>
+
+      <button
+        class="flex items-center gap-2 border border-slate-200 rounded-lg px-4 py-2 text-sm font-medium text-slate-700 bg-white hover:bg-slate-50"
+      >
+        <i class="pi pi-calendar text-slate-400"></i>
+        {{ selectedTimeframe }}
+      </button>
+    </div>
+
+    <div class="flex flex-wrap gap-6 border-t border-slate-100 pt-3">
+      <div class="flex flex-col gap-1.5">
+        <span class="text-xxs font-bold text-slate-400 uppercase tracking-wider"
+          >Product Series</span
+        >
+        <div class="flex bg-slate-100 p-1 rounded-lg max-w-max">
+          @for (option of seriesOptions; track option.value) {
+            <button
+              (click)="selectedSeries = option.value; onFilterChange()"
+              [ngClass]="
+                selectedSeries === option.value
+                  ? 'bg-white text-blue-600 shadow-sm font-semibold'
+                  : 'text-slate-600 hover:text-slate-900'
+              "
+              class="px-4 py-1.5 text-xs rounded-md transition-all"
+            >
+              {{ option.label }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <span class="text-xxs font-bold text-slate-400 uppercase tracking-wider"
+          >Config Variant</span
+        >
+        <div class="flex bg-slate-100 p-1 rounded-lg max-w-max">
+          @for (option of variantOptions; track option.value) {
+            <button
+              (click)="selectedVariant = option.value; onFilterChange()"
+              [ngClass]="
+                selectedVariant === option.value
+                  ? 'bg-white text-blue-600 shadow-sm font-semibold'
+                  : 'text-slate-600 hover:text-slate-900'
+              "
+              class="px-4 py-1.5 text-xs rounded-md transition-all"
+            >
+              {{ option.label }}
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <div class="lg:col-span-2 flex flex-col gap-6">
+      <div
+        class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm h-[380px] flex flex-col"
+      >
+        <div class="flex justify-between items-center mb-6">
+          <h3 class="text-base font-bold text-slate-900">BOM Generation Volume Trend</h3>
+          <div class="flex items-center gap-2 text-xs font-semibold text-slate-500">
+            <span class="w-2.5 h-2.5 rounded-full bg-blue-600 inline-block"></span> Volume
+          </div>
+        </div>
+        <div class="flex-1 relative">
+          <p-chart type="bar" [data]="chartData" [options]="chartOptions" height="100%"></p-chart>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+        <h3 class="text-base font-bold text-slate-900 mb-6">BOM Volume by Product Series</h3>
+
+        <div class="flex flex-col gap-5">
+          @for (series of seriesData; track series.name) {
+            <div class="flex flex-col gap-2 series-row">
+              <div class="flex justify-between text-sm font-medium">
+                <span class="text-slate-700">{{ series.name }}</span>
+                <span class="text-slate-900 font-bold">
+                  {{ series.bomCount }} BOMs
+                  <span class="text-slate-400 font-normal ml-1">({{ series.percentage }}%)</span>
+                </span>
+              </div>
+
+              <p-progressBar
+                [value]="series.percentage"
+                [showValue]="false"
+                [style]="{ height: '12px' }"
+                [styleClass]="series.colorCode"
+              >
+              </p-progressBar>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between min-h-[500px]"
+    >
+      <div>
+        <div class="flex items-center gap-2 mb-6">
+          <i class="pi pi-chart-bar text-blue-600 font-bold text-lg"></i>
+          <h3 class="text-base font-bold text-slate-900">Component Utilization</h3>
+        </div>
+
+        <div class="flex flex-col gap-4">
+          <div
+            *ngFor="let component of topComponents"
+            class="border border-slate-200 rounded-xl p-4 bg-white hover:shadow-sm"
+          >
+            <div class="flex justify-between items-start mb-3">
+              <div>
+                <h4 class="font-bold text-sm text-slate-900">{{ component.partNumber }}</h4>
+                <p class="text-xs text-slate-500 mt-0.5">({{ component.name }})</p>
+              </div>
+              <span
+                class="text-[10px] font-bold tracking-wider px-2 py-0.5 rounded"
+                [ngClass]="
+                  component.type === 'MECH'
+                    ? 'bg-orange-50 text-orange-600 border border-orange-200'
+                    : 'bg-amber-50 text-amber-700 border border-amber-200'
+                "
+              >
+                {{ component.type }}
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 border-t border-slate-100 pt-3">
+              <div>
+                <span class="text-[10px] uppercase font-bold text-slate-400 block tracking-wider"
+                  >USED IN</span
+                >
+                <span class="text-sm font-bold text-slate-800"
+                  >{{ component.usedInBoms }} BOMs</span
+                >
+              </div>
+              <div>
+                <span class="text-[10px] uppercase font-bold text-slate-400 block tracking-wider"
+                  >TOTAL QTY</span
+                >
+                <span class="text-sm font-bold text-slate-800">{{ component.totalQty }} Units</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button
+        class="w-full border border-dashed border-slate-300 text-slate-600 text-sm font-semibold rounded-xl py-3 mt-6 hover:bg-slate-50 hover:border-slate-400 transition-all text-center"
+      >
+        View All Components
+      </button>
+    </div>
+  </div>
+</div>

@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 
 import { MainLayoutComponent } from './core/layout/main-layout/main-layout.component';
 import { PlaceholderComponent } from './pages/features/placeholder/placeholder.component';
+import { BomDashboard } from './pages/features/template-management/components/bom-dashboard/bom-dashboard';
 
 export const routes: Routes = [
   {
@@ -9,7 +10,7 @@ export const routes: Routes = [
     component: MainLayoutComponent,
     children: [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
-      { path: 'dashboard', component: PlaceholderComponent, data: { title: 'Dashboard' } },
+            { path: 'dashboard', component: BomDashboard, data: { title: 'Dashboard' } },
       { path: 'document-processing', component: PlaceholderComponent, data: { title: 'Document Processing' } },
       { path: 'bom-generation', component: PlaceholderComponent, data: { title: 'BOM Generation' } },
       { path: 'misys-lookup', component: PlaceholderComponent, data: { title: 'MISYS Lookup' } },
@@ -24,7 +25,8 @@ export const routes: Routes = [
       { path: 'data-extraction-logs', component: PlaceholderComponent, data: { title: 'Data Extraction Logs' } },
       { path: 'users-roles', component: PlaceholderComponent, data: { title: 'Users & Roles' } },
       { path: 'settings', component: PlaceholderComponent, data: { title: 'Settings' } },
-      { path: 'audit-logs', component: PlaceholderComponent, data: { title: 'Audit Logs' } }
+      { path: 'audit-logs', component: PlaceholderComponent, data: { title: 'Audit Logs' } },
+
     ]
   },
   { path: '**', redirectTo: '' }

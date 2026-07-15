@@ -1,0 +1,19 @@
+/* Base Track Settings */
+::ng-deep .p-progressbar {
+  background-color: #f1f5f9 !important;
+  border-radius: 9999px !important;
+  overflow: hidden;
+}
+
+/* Domain Color Mapping Blocks */
+::ng-deep .bar-blue .p-progressbar-value {
+  background-color: #2563eb !important; /* Blue fill */
+}
+
+::ng-deep .bar-orange .p-progressbar-value {
+  background-color: #92400e !important; /* Amber/Orange fill */
+}
+
+::ng-deep .bar-slate .p-progressbar-value {
+  background-color: #334155 !important; /* Slate fill */
+}
