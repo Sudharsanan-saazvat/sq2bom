@@ -1,0 +1,140 @@
+<div class="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 flex items-center justify-center px-4">
+
+  <!-- Background subtle grid -->
+  <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width=%2260%22 height=%2260%22 viewBox=%220 0 60 60%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cg fill=%22none%22 fill-rule=%22evenodd%22%3E%3Cg fill=%22%239C92AC%22 fill-opacity=%220.04%22%3E%3Cpath d=%22M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-40 pointer-events-none"></div>
+
+  <div class="relative w-full max-w-md">
+
+    <!-- Brand -->
+    <div class="text-center mb-8">
+      <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-blue-600 mb-4 shadow-lg shadow-blue-600/30">
+        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+      </div>
+      <h1 class="text-2xl font-bold text-white tracking-tight">DocEngine</h1>
+      <p class="text-slate-400 text-sm mt-1">BOM Automation Platform</p>
+    </div>
+
+    <!-- Card -->
+    <div class="bg-slate-800/60 backdrop-blur-sm border border-slate-700/50 rounded-2xl p-8 shadow-2xl">
+
+      <h2 class="text-lg font-semibold text-white mb-1">Sign in to your account</h2>
+      <p class="text-slate-400 text-sm mb-6">Enter your credentials to continue</p>
+
+      <!-- Error Alert -->
+      @if (errorMessage()) {
+        <div class="flex items-start gap-3 bg-red-500/10 border border-red-500/30 rounded-xl px-4 py-3 mb-5">
+          <svg class="w-5 h-5 text-red-400 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <p class="text-red-400 text-sm">{{ errorMessage() }}</p>
+        </div>
+      }
+
+      <div class="space-y-4">
+
+        <!-- Username -->
+        <div>
+          <label class="block text-sm font-medium text-slate-300 mb-1.5">Username</label>
+          <input
+            type="text"
+            [value]="username()"
+            (input)="username.set($any($event.target).value)"
+            (blur)="usernameTouched.set(true)"
+            (keyup.enter)="onLogin()"
+            placeholder="Enter your username"
+            autocomplete="username"
+            class="w-full bg-slate-900/60 border rounded-xl px-4 py-3 text-white placeholder-slate-500 text-sm
+                   transition-all duration-200 outline-none
+                   focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50
+                   disabled:opacity-50 disabled:cursor-not-allowed"
+            [class.border-red-500]="usernameTouched() && !isUsernameValid()"
+            [class.border-slate-700]="!(usernameTouched() && !isUsernameValid())"
+            [disabled]="isLoading()"
+          />
+          @if (usernameTouched() && !isUsernameValid()) {
+            <p class="text-red-400 text-xs mt-1.5">Username is required</p>
+          }
+        </div>
+
+        <!-- Password -->
+        <div>
+          <label class="block text-sm font-medium text-slate-300 mb-1.5">Password</label>
+          <div class="relative">
+            <input
+              [type]="showPassword() ? 'text' : 'password'"
+              [value]="password()"
+              (input)="password.set($any($event.target).value)"
+              (blur)="passwordTouched.set(true)"
+              (keyup.enter)="onLogin()"
+              placeholder="••••••••"
+              autocomplete="current-password"
+              class="w-full bg-slate-900/60 border rounded-xl px-4 py-3 pr-12 text-white placeholder-slate-500 text-sm
+                     transition-all duration-200 outline-none
+                     focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50
+                     disabled:opacity-50 disabled:cursor-not-allowed"
+              [class.border-red-500]="passwordTouched() && !isPasswordValid()"
+              [class.border-slate-700]="!(passwordTouched() && !isPasswordValid())"
+              [disabled]="isLoading()"
+            />
+            <button
+              type="button"
+              (click)="showPassword.set(!showPassword())"
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200 transition-colors p-1"
+            >
+              @if (showPassword()) {
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 4.411m0 0L21 21" />
+                </svg>
+              } @else {
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+              }
+            </button>
+          </div>
+          @if (passwordTouched() && !isPasswordValid()) {
+            <p class="text-red-400 text-xs mt-1.5">Password is required</p>
+          }
+        </div>
+
+        <!-- Submit -->
+        <button
+          (click)="onLogin()"
+          [disabled]="isLoading()"
+          class="w-full bg-blue-600 hover:bg-blue-500 active:bg-blue-700 text-white font-semibold
+                 py-3 px-4 rounded-xl transition-all duration-200 text-sm mt-2
+                 disabled:opacity-60 disabled:cursor-not-allowed
+                 shadow-lg shadow-blue-600/25 hover:shadow-blue-500/30
+                 flex items-center justify-center gap-2"
+        >
+          @if (isLoading()) {
+            <svg class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
+            </svg>
+            <span>Signing in…</span>
+          } @else {
+            <span>Sign in</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          }
+        </button>
+
+      </div>
+    </div>
+
+    <p class="text-center text-slate-500 text-xs mt-6">
+      Q2B Engine &copy; {{ currentYear }} &mdash; AboveAir Technologies
+    </p>
+
+  </div>
+</div>

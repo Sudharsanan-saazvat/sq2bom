@@ -22,7 +22,7 @@ public class User {
     private UUID id;
 
     @Column(nullable = false, unique = true)
-    private String email;
+    private String username;
 
     @Column(nullable = false)
     private String password;
@@ -33,4 +33,8 @@ public class User {
 
     @Column(name = "full_name")
     private String fullName;
+
+    // Optional — for display / notifications
+    @Column(unique = true)
+    private String email;
 }

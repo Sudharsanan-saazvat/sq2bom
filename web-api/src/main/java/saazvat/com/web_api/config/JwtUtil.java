@@ -22,34 +22,28 @@ public class JwtUtil {
     @Value("${jwt.expiration-ms}")
     private long expirationMs;
 
-    // ── Key ──────────────────────────────────────────────────────────────────
-
     private SecretKey getSigningKey() {
         return Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
     }
 
-    // ── Generate ─────────────────────────────────────────────────────────────
+    // ── Generate ──────────────────────────────────────────────────────────────
 
-    public String generateToken(String email, String role) {
+    public String generateToken(String username, String role) {
         Map<String, Object> claims = new HashMap<>();
         claims.put("role", role);
-        return buildToken(claims, email);
-    }
-
-    private String buildToken(Map<String, Object> extraClaims, String subject) {
         return Jwts.builder()
-                .claims(extraClaims)
-                .subject(subject)
+                .claims(claims)
+                .subject(username)
                 .issuedAt(new Date())
                 .expiration(new Date(System.currentTimeMillis() + expirationMs))
                 .signWith(getSigningKey())
                 .compact();
     }
 
-    // ── Validate ─────────────────────────────────────────────────────────────
+    // ── Validate ──────────────────────────────────────────────────────────────
 
-    public boolean isTokenValid(String token, String email) {
-        return extractEmail(token).equals(email) && !isTokenExpired(token);
+    public boolean isTokenValid(String token, String username) {
+        return extractUsername(token).equals(username) && !isTokenExpired(token);
     }
 
     public boolean isTokenExpired(String token) {
@@ -58,7 +52,7 @@ public class JwtUtil {
 
     // ── Extract ───────────────────────────────────────────────────────────────
 
-    public String extractEmail(String token) {
+    public String extractUsername(String token) {
         return extractClaim(token, Claims::getSubject);
     }
 
@@ -70,8 +64,8 @@ public class JwtUtil {
         return extractClaim(token, Claims::getExpiration);
     }
 
-    public <T> T extractClaim(String token, Function<Claims, T> claimsResolver) {
-        return claimsResolver.apply(extractAllClaims(token));
+    public <T> T extractClaim(String token, Function<Claims, T> resolver) {
+        return resolver.apply(extractAllClaims(token));
     }
 
     private Claims extractAllClaims(String token) {

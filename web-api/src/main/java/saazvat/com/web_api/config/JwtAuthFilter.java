@@ -30,29 +30,26 @@ public class JwtAuthFilter extends OncePerRequestFilter {
 
         final String authHeader = request.getHeader("Authorization");
 
-        // Skip if no Bearer token
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {
             filterChain.doFilter(request, response);
             return;
         }
 
         final String token = authHeader.substring(7);
-        final String email;
+        final String username;
 
         try {
-            email = jwtUtil.extractEmail(token);
+            username = jwtUtil.extractUsername(token);
         } catch (Exception e) {
             filterChain.doFilter(request, response);
             return;
         }
 
-        // Set authentication if valid and not already set
-        if (email != null && SecurityContextHolder.getContext().getAuthentication() == null) {
+        if (username != null && SecurityContextHolder.getContext().getAuthentication() == null) {
             if (!jwtUtil.isTokenExpired(token)) {
                 String role = jwtUtil.extractRole(token);
-
                 UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(
-                        email,
+                        username,
                         null,
                         List.of(new SimpleGrantedAuthority("ROLE_" + role)));
                 authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));

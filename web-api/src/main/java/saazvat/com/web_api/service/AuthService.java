@@ -21,24 +21,22 @@ public class AuthService {
 
     public UserLoginResponse login(UserLoginRequest request) {
         try {
-            // Authenticate credentials
             authenticationManager.authenticate(
                     new UsernamePasswordAuthenticationToken(
-                            request.getEmail(),
+                            request.getUsername(),
                             request.getPassword()));
         } catch (AuthenticationException e) {
-            throw new RuntimeException("Invalid email or password");
+            throw new RuntimeException("Invalid username or password");
         }
 
-        // Load user and generate token
-        User user = userRepository.findByEmail(request.getEmail())
+        User user = userRepository.findByUsername(request.getUsername())
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
-        String token = jwtUtil.generateToken(user.getEmail(), user.getRole().name());
+        String token = jwtUtil.generateToken(user.getUsername(), user.getRole().name());
 
         return UserLoginResponse.builder()
                 .token(token)
-                .email(user.getEmail())
+                .username(user.getUsername())
                 .role(user.getRole().name())
                 .fullName(user.getFullName())
                 .build();

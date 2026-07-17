@@ -18,11 +18,11 @@
       </button>
       <div class="flex items-center gap-3 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1.5">
         <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-600 text-sm font-semibold text-white">
-          {{ auth.currentUser().initials }}
+          {{ auth.currentUserForHeader().initials }}
         </div>
         <div class="min-w-0">
-          <p class="text-sm font-semibold text-slate-800">{{ auth.currentUser().name }}</p>
-          <p class="text-xs text-slate-400">{{ auth.currentUser().role }}</p>
+          <p class="text-sm font-semibold text-slate-800">{{ auth.currentUserForHeader().name }}</p>
+          <p class="text-xs text-slate-400">{{ auth.currentUserForHeader().role }}</p>
         </div>
       </div>
     </div>

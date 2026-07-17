@@ -4,7 +4,7 @@
     [jobNumber]="job()?.jobNumber || 'JB-2024-000001'"
     [jobStatus]="jobStatus"
     [currentStep]="currentStep"
-    [user]="auth.currentUser()"
+    [user]="auth.currentUserForHeader()"
   />
 
   <!-- ── MAIN CONTENT ── -->
