@@ -3,6 +3,8 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { BomCompileService, BomCompileResponse, BomCompileRequest } from '../../services/bom-compile.service';
 
+type InputMode = 'json' | 'upload';
+
 @Component({
   selector: 'app-bom-compile',
   standalone: true,
@@ -12,10 +14,12 @@ import { BomCompileService, BomCompileResponse, BomCompileRequest } from '../../
 export class BomCompileComponent {
   private service = inject(BomCompileService);
 
+  readonly inputMode = signal<InputMode>('json');
   readonly jsonInput = signal('');
   readonly error = signal('');
   readonly loading = signal(false);
   readonly result = signal<BomCompileResponse | null>(null);
+  readonly fileName = signal('');
 
   readonly totalComponents = computed(() => this.result()?.resolvedDatabaseBom.length ?? 0);
   readonly totalQuantity = computed(() =>
@@ -38,7 +42,7 @@ export class BomCompileComponent {
     this.service.compile(parsed).subscribe({
       next: (res) => {
         this.loading.set(false);
-        if (res.status === 'success') {
+        if (res.status === 'SUCCESS') {
           this.result.set(res);
         } else {
           this.error.set(res.message || 'Compilation failed.');
@@ -51,7 +55,39 @@ export class BomCompileComponent {
     });
   }
 
+  onFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    if (!file) return;
+
+    if (!file.name.toLowerCase().endsWith('.pdf')) {
+      this.error.set('Only PDF files accepted.');
+      return;
+    }
+
+    this.fileName.set(file.name);
+    this.error.set('');
+    this.result.set(null);
+    this.loading.set(true);
+
+    this.service.uploadPdf(file).subscribe({
+      next: (res) => {
+        this.loading.set(false);
+        if (res.status === 'SUCCESS') {
+          this.result.set(res);
+        } else {
+          this.error.set(res.message || 'Compilation failed.');
+        }
+      },
+      error: (err) => {
+        this.loading.set(false);
+        this.error.set(err.message ?? 'Upload failed.');
+      },
+    });
+  }
+
   loadSample(): void {
+    this.inputMode.set('json');
     this.jsonInput.set(JSON.stringify({
       jobNumber: 'SAMPLE-001',
       unitTag: 'AHU-01',

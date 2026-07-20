@@ -68,4 +68,10 @@ export class BomCompileService {
   compile(data: BomCompileRequest): Observable<BomCompileResponse> {
     return this.http.post<BomCompileResponse>('/api/bom-compile', data);
   }
+
+  uploadPdf(file: File): Observable<BomCompileResponse> {
+    const form = new FormData();
+    form.append('file', file);
+    return this.http.post<BomCompileResponse>('/api/bom-compile/upload-pdf', form);
+  }
 }
