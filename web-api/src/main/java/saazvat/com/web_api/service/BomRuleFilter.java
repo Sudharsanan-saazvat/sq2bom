@@ -105,10 +105,10 @@ public class BomRuleFilter {
             if (!keep && (compLower.startsWith("merv") || category.contains("filter"))) {
                 if (!compLower.contains("spare") && !compLower.contains("drier") && !compLower.contains("switch")) {
                     String targetMerv = null;
-                    if (filterOptions.contains("merv 8") || filterOptions.contains("merv-8")) {
-                        targetMerv = "merv 8";
-                    } else if (filterOptions.contains("merv 13") || filterOptions.contains("merv-13")) {
+                    if (filterOptions.contains("merv 13") || filterOptions.contains("merv-13")) {
                         targetMerv = "merv 13";
+                    } else if (filterOptions.contains("merv 8") || filterOptions.contains("merv-8")) {
+                        targetMerv = "merv 8";
                     }
                     String airPatternClean = airPattern.replace("-", "").replace(":", "");
                     String targetAirflow = null;
@@ -204,10 +204,10 @@ public class BomRuleFilter {
                         && !spareFilters.contains("no spare");
                 if (hasSpare) {
                     String targetMerv = null;
-                    if (spareFilters.contains("merv 8") || filterOptions.contains("merv 8")) {
-                        targetMerv = "merv 8";
-                    } else if (spareFilters.contains("merv 13") || filterOptions.contains("merv 13")) {
+                    if (spareFilters.contains("merv 13") || filterOptions.contains("merv 13")) {
                         targetMerv = "merv 13";
+                    } else if (spareFilters.contains("merv 8") || filterOptions.contains("merv 8")) {
+                        targetMerv = "merv 8";
                     }
 
                     if (targetMerv != null) {
