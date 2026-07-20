@@ -1,0 +1,1806 @@
+[
+    [
+        {
+            "type": "table",
+            "content": {
+                "image_source": {
+                    "path": "images/818c90074f9cdafeca6f97eacc913fc79eeed0b7a842b675498ec6f5b3762612.jpg"
+                },
+                "table_caption": [
+                    {
+                        "type": "text",
+                        "content": "Equipment Detail"
+                    }
+                ],
+                "table_footnote": [],
+                "html": "<table><tr><td colspan=\"2\">MCC-035R-3-0000-****-0FC0C0-BA-AAD-0 -|CT001A0C00000000001</td></tr><tr><td>Model Family</td><td>MissionCritical Vertical</td></tr><tr><td>Cooling Configuration</td><td>Chilled Water Air Handling Unit</td></tr><tr><td>Cooling Capacity</td><td>Nominal Capacity 35 kW (10.0 tons)</td></tr><tr><td>Cooling Capacity Control</td><td>Electronic 2-Way Chilled Water Control Valve</td></tr><tr><td>Main Power</td><td>208/3/60</td></tr><tr><td>Unit Mounted Heat Type</td><td>No Unit Mounted Heat</td></tr><tr><td>Humidification</td><td>No Humidifier</td></tr><tr><td>Economizer</td><td>No Dual-Cool / Economizer Options</td></tr><tr><td>AHU MCA (rounded up)</td><td>MCA (BY FACTORY)</td></tr><tr><td>AHU MOP</td><td>MOP (BY FACTORY)</td></tr><tr><td>Head Pressure Control</td><td>Chilled Water or Split Unit</td></tr><tr><td>Control</td><td>MC-Series Controller, Unit-Mounted Temp/Humidity Sensor, Supply Air Temperature Sensor, &amp; 7” Display</td></tr><tr><td>BMS</td><td>RS-485 &amp; Ethernet: BACnet, Modbus</td></tr><tr><td>Addional Outputs</td><td>Standard Configuration</td></tr><tr><td>Additional Inputs</td><td>Factory Installed Smoke Detector &amp; Firestat</td></tr><tr><td>Remote Sensors AHU Main Power Options</td><td>None Selected</td></tr><tr><td>AHU Power Options</td><td>Factory-Installed Fused Disconnect (65 kA SCCR)</td></tr><tr><td>Unit Mounted Condensate Pump</td><td>Phase Monitor</td></tr><tr><td>AHU Construction Options</td><td>Factory Mounted Condensate Pump</td></tr><tr><td>Filter Options</td><td>Single Wall, Insulated, Factory Standard Paint</td></tr><tr><td>Refrigerant Type</td><td>4” Merv-8 Filter</td></tr><tr><td>Condenser Family</td><td>Chilled Water</td></tr><tr><td>Condenser Configuration</td><td>No Split Condensing Section</td></tr><tr><td>Condenser Capacity</td><td>No Split Condensing Section</td></tr><tr><td>Condenser Cooling Control</td><td>No Split Condenser</td></tr><tr><td>Condenser Power</td><td>No Split Condenser</td></tr><tr><td>Condenser MCA (Rounded Up)</td><td>No Split Condenser</td></tr><tr><td>Condenser MOP</td><td>No Split Condenser</td></tr><tr><td>Condenser Head Pressure Control</td><td>No Split Condenser</td></tr><tr><td></td><td>No Split Condenser</td></tr><tr><td>Condenser Main Power Options</td><td>No Split Condenser</td></tr><tr><td>Condenser Power Options</td><td>No Split Condenser</td></tr><tr><td>Condenser Construction Options</td><td>No Split Condenser</td></tr><tr><td>Refrigerant Type</td><td>No Split Condenser</td></tr><tr><td>Air Handling Air Pattern</td><td>Up-Flow: Free Front Return, Top Ducted or Free Discharge</td></tr><tr><td>Piping Connection Location</td><td>Top Piping Connections</td></tr><tr><td>Supply Air Plenums</td><td>None Selected</td></tr><tr><td>Floor Stands</td><td>No Floor Stand</td></tr><tr><td>Air Handling Section Disconnect Options</td><td>Factory Mounted</td></tr><tr><td>Air Handling Section Vibration Isolators</td><td>Neoprene Floor Mounted Vibration Isolators</td></tr><tr><td>Compressor Sound Jackets</td><td>None Selected</td></tr><tr><td>Water-Leak Detectors</td><td>Remote Water-Leak Detector - Cable Type (25FT)</td></tr><tr><td>Field Installed Condensate Pump options</td><td>None Selected</td></tr><tr><td>Flexible Hose Kits</td><td>None Selected</td></tr><tr><td>Field-Installed Smoke Detector &amp; Firestat</td><td>None Selected</td></tr><tr><td>Spare Filters</td><td>None Selected</td></tr><tr><td>Air Handling Section Coil Coatings</td><td>None Selected</td></tr><tr><td>Condenser Section Air Pattern</td><td>No Split Condenser</td></tr><tr><td>Condenser Disconnect Options</td><td>None Selected or No Split Condensing Section</td></tr><tr><td>Condenser Vibration Isolators</td><td>None Selected</td></tr><tr><td>Condenser Coil Coatings</td><td>None Selected</td></tr><tr><td>Warranty Options</td><td>1 Year Limited Parts Only Warranty (18 Months from Date on Bill of Lading)</td></tr></table>",
+                "table_type": "complex_table",
+                "table_nest_level": 1
+            },
+            "bbox": [
+                55,
+                121,
+                924,
+                800
+            ]
+        },
+        {
+            "type": "page_header",
+            "content": {
+                "page_header_content": [
+                    {
+                        "type": "text",
+                        "content": "14905"
+                    }
+                ]
+            },
+            "bbox": [
+                887,
+                7,
+                955,
+                25
+            ]
+        },
+        {
+            "type": "page_header",
+            "content": {
+                "page_header_content": [
+                    {
+                        "type": "text",
+                        "content": "AboveAir"
+                    }
+                ]
+            },
+            "bbox": [
+                55,
+                53,
+                233,
+                92
+            ]
+        },
+        {
+            "type": "page_header",
+            "content": {
+                "page_header_content": [
+                    {
+                        "type": "text",
+                        "content": "Sales Quote"
+                    }
+                ]
+            },
+            "bbox": [
+                614,
+                51,
+                748,
+                69
+            ]
+        },
+        {
+            "type": "page_footer",
+            "content": {
+                "page_footer_content": [
+                    {
+                        "type": "text",
+                        "content": "This estimate is based on equipment listed on this sales quote. If you have any questions, please feel free to contact me"
+                    }
+                ]
+            },
+            "bbox": [
+                233,
+                943,
+                766,
+                954
+            ]
+        },
+        {
+            "type": "page_number",
+            "content": {
+                "page_number_content": [
+                    {
+                        "type": "text",
+                        "content": "Page 2 of 2"
+                    }
+                ]
+            },
+            "bbox": [
+                856,
+                943,
+                913,
+                954
+            ]
+        }
+    ],
+    [
+        {
+            "type": "table",
+            "content": {
+                "image_source": {
+                    "path": "images/0ed43b2fbf117b8517f9b241763b73a3cffa762fa14abc55263f4e104a87178b.jpg"
+                },
+                "table_caption": [],
+                "table_footnote": [],
+                "html": "<table><tr><td>Unit Tag</td><td>CRAC-1</td><td>Rep</td><td>Norman S. Wright (Travis Pereira)</td></tr><tr><td>Project</td><td>UCM MEB</td><td>Date</td><td>26-Feb-26</td></tr><tr><td>Evap Model, Qty (1)</td><td>MCC-035X1-3-00000-EC-00-UF0-1B</td><td></td><td></td></tr></table>",
+                "table_type": "simple_table",
+                "table_nest_level": 1
+            },
+            "bbox": [
+                80,
+                80,
+                880,
+                128
+            ]
+        },
+        {
+            "type": "table",
+            "content": {
+                "image_source": {
+                    "path": "images/d79e2f641867f4952d1946738309e27b678f14b70e4e74404e7f7c26c756129a.jpg"
+                },
+                "table_caption": [],
+                "table_footnote": [],
+                "html": "<table><tr><td>Unit Type 35 kW/10.0 Ton Nom. MC Chilled Water Air Handling Unit</td></tr></table>",
+                "table_type": "simple_table",
+                "table_nest_level": 1
+            },
+            "bbox": [
+                81,
+                143,
+                635,
+                161
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Electrical Data"
+                    }
+                ],
+                "level": 2
+            },
+            "bbox": [
+                81,
+                189,
+                184,
+                204
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Unit Power 208/3/60"
+                    }
+                ]
+            },
+            "bbox": [
+                81,
+                204,
+                313,
+                219
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Unit Nameplate 7.0 FLA | 8.8 MCA | 15 MOP"
+                    }
+                ]
+            },
+            "bbox": [
+                81,
+                218,
+                437,
+                236
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Design Ambient Conditions"
+                    }
+                ],
+                "level": 2
+            },
+            "bbox": [
+                81,
+                250,
+                272,
+                263
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Summer 95.0°F DB / 78.0°F WB Winter 0.0°F DB"
+                    }
+                ]
+            },
+            "bbox": [
+                81,
+                265,
+                398,
+                295
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Design Space/Return Conditions"
+                    }
+                ],
+                "level": 2
+            },
+            "bbox": [
+                81,
+                309,
+                307,
+                324
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Cooling 75.0°F DB / 61.0°F WB Heating 75.0°F DB"
+                    }
+                ]
+            },
+            "bbox": [
+                81,
+                324,
+                398,
+                356
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Supply Air Fan Data"
+                    }
+                ],
+                "level": 2
+            },
+            "bbox": [
+                81,
+                369,
+                220,
+                383
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Total Airflow Rate 5,000 cfm ESP / TSP 0.50 in w.g. / 1.60 in w.g. Fan Type, Qty (1) EC DD Backward-Inclined Impeller Motor kW / FLA 3.1 kW / 7.0 FLA Fan Speed Control Space Temperature"
+                    }
+                ]
+            },
+            "bbox": [
+                80,
+                383,
+                475,
+                462
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Cooling Coil Data"
+                    }
+                ],
+                "level": 2
+            },
+            "bbox": [
+                81,
+                474,
+                202,
+                491
+            ]
+        },
+        {
+            "type": "list",
+            "content": {
+                "list_type": "text_list",
+                "attribute": "unordered",
+                "list_items": [
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "Gross Capacity 116.1 TMBh / 115.5 SMBh"
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "Net Capacity 109.7 TMBh / 109.2 SMBh"
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "Mixed EAT 75.0°F DB / 61.0°F WB"
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "Coil LAT 53.8°F DB / 52.6°F WB"
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "Condensate Flow 2.2 lb/hr"
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "Face Area / Rows / FPI 9.1 ft² / 4 / 12"
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "Construction Aluminum Finned, Copper Tube"
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "EWT / LWT 44.0°F / 53.7°F"
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "GPM @ Ft Hd 24.0 @ 5.5 FT WG"
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "Fluid Water"
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "Control Valve 2-Way, Modulating (400 psig)"
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "Valve Size (Cv) 1-1/4\" (29.2)"
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "Valve Mounting Factory Mounted"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "bbox": [
+                80,
+                491,
+                460,
+                691
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Unit Mounted Heat Data"
+                    }
+                ],
+                "level": 2
+            },
+            "bbox": [
+                81,
+                704,
+                256,
+                719
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Type N/A"
+                    }
+                ]
+            },
+            "bbox": [
+                81,
+                719,
+                277,
+                734
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Capacity / FLA N/A"
+                    }
+                ]
+            },
+            "bbox": [
+                81,
+                734,
+                276,
+                750
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Operation N/A"
+                    }
+                ]
+            },
+            "bbox": [
+                81,
+                750,
+                277,
+                763
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "EAT / LAT N/A"
+                    }
+                ]
+            },
+            "bbox": [
+                83,
+                765,
+                276,
+                779
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "EWT / LWT N/A"
+                    }
+                ]
+            },
+            "bbox": [
+                81,
+                780,
+                276,
+                794
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "GPM @ Ft Hd N/A"
+                    }
+                ]
+            },
+            "bbox": [
+                81,
+                795,
+                276,
+                809
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Fluid N/A"
+                    }
+                ]
+            },
+            "bbox": [
+                83,
+                810,
+                276,
+                824
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Control Valve N/A"
+                    }
+                ]
+            },
+            "bbox": [
+                81,
+                824,
+                276,
+                839
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Control Valve Cv N/A"
+                    }
+                ]
+            },
+            "bbox": [
+                81,
+                840,
+                277,
+                854
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Humidification Data"
+                    }
+                ],
+                "level": 2
+            },
+            "bbox": [
+                486,
+                189,
+                629,
+                204
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Type N/A Steam Capacity / FLA N/A Operation N/A"
+                    }
+                ]
+            },
+            "bbox": [
+                486,
+                204,
+                684,
+                250
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Unit Configuration & Airflow Patterns"
+                    }
+                ],
+                "level": 2
+            },
+            "bbox": [
+                486,
+                263,
+                750,
+                279
+            ]
+        },
+        {
+            "type": "list",
+            "content": {
+                "list_type": "text_list",
+                "attribute": "unordered",
+                "list_items": [
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "● Upflow: Free Front Return/Top Ducted Discharge"
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "● Top Piping Connections"
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "● No Plenum Box"
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "● No Floor Stand"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "bbox": [
+                486,
+                279,
+                830,
+                340
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Connection Data"
+                    }
+                ],
+                "level": 2
+            },
+            "bbox": [
+                488,
+                369,
+                607,
+                383
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Condensate Drain 1/2\" Chilled Water 1-3/8\" OD IN/OUT Humidifier Supply N/A Hot Water or Steam N/A"
+                    }
+                ]
+            },
+            "bbox": [
+                486,
+                385,
+                779,
+                445
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Air Filtration Data Filter Qty (1) 37x33 (4\" MERV 8)"
+                    }
+                ]
+            },
+            "bbox": [
+                486,
+                459,
+                830,
+                493
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Physical Data Dimensions See attached cut sheet Unit Weight 600 lb"
+                    }
+                ]
+            },
+            "bbox": [
+                486,
+                554,
+                808,
+                601
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "System Notes"
+                    }
+                ]
+            },
+            "bbox": [
+                486,
+                614,
+                586,
+                631
+            ]
+        },
+        {
+            "type": "page_header",
+            "content": {
+                "page_header_content": [
+                    {
+                        "type": "text",
+                        "content": "AboveAir TECHNOLOGIES"
+                    }
+                ]
+            },
+            "bbox": [
+                78,
+                23,
+                254,
+                64
+            ]
+        },
+        {
+            "type": "page_header",
+            "content": {
+                "page_header_content": [
+                    {
+                        "type": "text",
+                        "content": "Submittal Data Sheet MC™ MissionCritical AC Equipment"
+                    }
+                ]
+            },
+            "bbox": [
+                364,
+                25,
+                633,
+                59
+            ]
+        },
+        {
+            "type": "page_header",
+            "content": {
+                "page_header_content": [
+                    {
+                        "type": "text",
+                        "content": "14905 1 of 2 2/26/2026 Rev 7"
+                    }
+                ]
+            },
+            "bbox": [
+                794,
+                7,
+                954,
+                58
+            ]
+        },
+        {
+            "type": "page_footer",
+            "content": {
+                "page_footer_content": [
+                    {
+                        "type": "text",
+                        "content": "Ph: 301-874-1130 Fax: 301-874-1131"
+                    }
+                ]
+            },
+            "bbox": [
+                803,
+                931,
+                919,
+                958
+            ]
+        },
+        {
+            "type": "page_footer",
+            "content": {
+                "page_footer_content": [
+                    {
+                        "type": "text",
+                        "content": "www.aboveair.com sales@aboveair.com"
+                    }
+                ]
+            },
+            "bbox": [
+                76,
+                928,
+                205,
+                957
+            ]
+        },
+        {
+            "type": "page_footer",
+            "content": {
+                "page_footer_content": [
+                    {
+                        "type": "text",
+                        "content": "AboveAir Technologies 5179 Mountville Road Frederick, Maryland 21703 USA"
+                    }
+                ]
+            },
+            "bbox": [
+                401,
+                931,
+                594,
+                972
+            ]
+        }
+    ],
+    [
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Select Standard Design Features"
+                    }
+                ],
+                "level": 2
+            },
+            "bbox": [
+                80,
+                66,
+                305,
+                82
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "● Heavy Duty Galvanized Steel Construction"
+                    }
+                ]
+            },
+            "bbox": [
+                81,
+                82,
+                379,
+                97
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "● Powder-Coat Painted Cabinet"
+                    }
+                ]
+            },
+            "bbox": [
+                81,
+                97,
+                297,
+                111
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "● Stainless Steel Drain Pan with Overflow Safety Switch"
+                    }
+                ]
+            },
+            "bbox": [
+                81,
+                112,
+                450,
+                126
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "● Intertek (ETL) UL STD 1995 Listed/Labeled"
+                    }
+                ]
+            },
+            "bbox": [
+                81,
+                127,
+                379,
+                143
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "● Factory installed and tested controls"
+                    }
+                ]
+            },
+            "bbox": [
+                81,
+                145,
+                343,
+                159
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "● Each unit factory tested per UL 1995 Requirements"
+                    }
+                ]
+            },
+            "bbox": [
+                81,
+                159,
+                437,
+                174
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Coil Coatings"
+                    }
+                ],
+                "level": 2
+            },
+            "bbox": [
+                81,
+                189,
+                176,
+                204
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "● Supply Air Coils: No Coatings"
+                    }
+                ]
+            },
+            "bbox": [
+                81,
+                204,
+                331,
+                220
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Chilled Water Options"
+                    }
+                ],
+                "level": 2
+            },
+            "bbox": [
+                81,
+                234,
+                238,
+                250
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "● Flexible Hose Kit: Not Provided"
+                    }
+                ]
+            },
+            "bbox": [
+                81,
+                250,
+                338,
+                265
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Power Options"
+                    }
+                ],
+                "level": 2
+            },
+            "bbox": [
+                81,
+                280,
+                189,
+                295
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "● Disconnect: Fused, Unit Mounted (65 kA SCCR)"
+                    }
+                ]
+            },
+            "bbox": [
+                81,
+                295,
+                478,
+                310
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "● Power Connection: Standard Connections"
+                    }
+                ]
+            },
+            "bbox": [
+                81,
+                310,
+                398,
+                325
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "● Phase Monitor: Included"
+                    }
+                ]
+            },
+            "bbox": [
+                81,
+                325,
+                310,
+                340
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Condensate Management Options"
+                    }
+                ],
+                "level": 2
+            },
+            "bbox": [
+                81,
+                354,
+                320,
+                369
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "● Condensate Pump: Included, Factory Installed"
+                    }
+                ]
+            },
+            "bbox": [
+                81,
+                371,
+                426,
+                386
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "● Water Detector: Cable Type (25'), Field Installed"
+                    }
+                ]
+            },
+            "bbox": [
+                81,
+                386,
+                455,
+                401
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Life Safety Options"
+                    }
+                ],
+                "level": 2
+            },
+            "bbox": [
+                81,
+                414,
+                215,
+                429
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "● Smoke Detector: Included, Factory Mounted"
+                    }
+                ]
+            },
+            "bbox": [
+                81,
+                430,
+                431,
+                445
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "● Firestat: Included, Factory Mounted"
+                    }
+                ]
+            },
+            "bbox": [
+                81,
+                445,
+                431,
+                462
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Factory Warranties (Labor Not Included)"
+                    }
+                ],
+                "level": 2
+            },
+            "bbox": [
+                81,
+                474,
+                361,
+                491
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "● Standard Terms: 18 Months Limited Parts"
+                    }
+                ]
+            },
+            "bbox": [
+                81,
+                492,
+                413,
+                508
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Extra Filters"
+                    }
+                ],
+                "level": 2
+            },
+            "bbox": [
+                81,
+                523,
+                169,
+                539
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "● Spare Sets: Not Included"
+                    }
+                ]
+            },
+            "bbox": [
+                81,
+                540,
+                336,
+                556
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Control Type"
+                    }
+                ],
+                "level": 2
+            },
+            "bbox": [
+                488,
+                68,
+                581,
+                82
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "● MC-Series Advanced Microprocessor w/ Alarms"
+                    }
+                ]
+            },
+            "bbox": [
+                488,
+                83,
+                821,
+                99
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Control Sequence"
+                    }
+                ],
+                "level": 2
+            },
+            "bbox": [
+                486,
+                111,
+                614,
+                127
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "● MC-6000S, BACnet/Modbus Enabled Controller for"
+                    }
+                ]
+            },
+            "bbox": [
+                488,
+                128,
+                843,
+                143
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Computer-Room CHW"
+                    }
+                ]
+            },
+            "bbox": [
+                486,
+                145,
+                642,
+                161
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Sensors & Displays"
+                    }
+                ],
+                "level": 2
+            },
+            "bbox": [
+                486,
+                204,
+                620,
+                219
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "● Display: 7\" Unit Mounted Touchscreen"
+                    }
+                ]
+            },
+            "bbox": [
+                488,
+                219,
+                859,
+                236
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "● Chilled Water Supply and Return Temperature Sensors"
+                    }
+                ]
+            },
+            "bbox": [
+                488,
+                234,
+                866,
+                251
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "● Unit Mtd Sensor: Temperature & Humidity Supply Temperature"
+                    }
+                ]
+            },
+            "bbox": [
+                488,
+                251,
+                823,
+                282
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "BMS Connection"
+                    }
+                ],
+                "level": 2
+            },
+            "bbox": [
+                488,
+                309,
+                606,
+                324
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "● Select (BACnet MSTP / BACnet IP / Modbus)"
+                    }
+                ]
+            },
+            "bbox": [
+                488,
+                325,
+                797,
+                342
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Multi-Unit Sequencing"
+                    }
+                ]
+            },
+            "bbox": [
+                488,
+                354,
+                647,
+                369
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "● Not Included"
+                    }
+                ]
+            },
+            "bbox": [
+                488,
+                372,
+                593,
+                387
+            ]
+        },
+        {
+            "type": "title",
+            "content": {
+                "title_content": [
+                    {
+                        "type": "text",
+                        "content": "Control Options"
+                    }
+                ],
+                "level": 2
+            },
+            "bbox": [
+                488,
+                398,
+                602,
+                415
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "● Programmable Lockout Input"
+                    }
+                ]
+            },
+            "bbox": [
+                488,
+                415,
+                700,
+                430
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "● Life Safety Input"
+                    }
+                ]
+            },
+            "bbox": [
+                488,
+                430,
+                616,
+                445
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "Vibration Isolation Option"
+                    }
+                ]
+            },
+            "bbox": [
+                486,
+                459,
+                671,
+                474
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "● Neoprene Pad Isolators"
+                    }
+                ]
+            },
+            "bbox": [
+                488,
+                477,
+                663,
+                492
+            ]
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "The data contained in this document is provided by AboveAir Technologies for the sole use of the Owner or their designated representative (consulting engineer, contractor, or facilities personnel) in confirming the suitability of the product for their proposed application. Before using the information in this document as a basis for materials specification or releasing this unit to production, the Owner or their designated representative should review this document and satisfy themselves that the specified unit fulfills their requirements. AboveAir Technologies assumes no responsibility and disclaims all liability for damages resulting from the use of this information or for any errors or omissions."
+                    }
+                ]
+            },
+            "bbox": [
+                93,
+                752,
+                883,
+                869
+            ]
+        },
+        {
+            "type": "page_header",
+            "content": {
+                "page_header_content": [
+                    {
+                        "type": "text",
+                        "content": "AboveAir TECHNOLOGIES"
+                    }
+                ]
+            },
+            "bbox": [
+                78,
+                23,
+                254,
+                63
+            ]
+        },
+        {
+            "type": "page_header",
+            "content": {
+                "page_header_content": [
+                    {
+                        "type": "text",
+                        "content": "Submittal Data Sheet MC™ MissionCritical AC Equipment"
+                    }
+                ]
+            },
+            "bbox": [
+                366,
+                26,
+                633,
+                59
+            ]
+        },
+        {
+            "type": "page_header",
+            "content": {
+                "page_header_content": [
+                    {
+                        "type": "text",
+                        "content": "14905 2 of 2 2/26/2026 Rev 7"
+                    }
+                ]
+            },
+            "bbox": [
+                794,
+                7,
+                954,
+                58
+            ]
+        },
+        {
+            "type": "page_footer",
+            "content": {
+                "page_footer_content": [
+                    {
+                        "type": "text",
+                        "content": "Ph: 301-874-1130 Fax: 301-874-1131"
+                    }
+                ]
+            },
+            "bbox": [
+                803,
+                931,
+                919,
+                958
+            ]
+        },
+        {
+            "type": "page_footer",
+            "content": {
+                "page_footer_content": [
+                    {
+                        "type": "text",
+                        "content": "www.aboveair.com sales@aboveair.com"
+                    }
+                ]
+            },
+            "bbox": [
+                78,
+                928,
+                205,
+                955
+            ]
+        },
+        {
+            "type": "page_footer",
+            "content": {
+                "page_footer_content": [
+                    {
+                        "type": "text",
+                        "content": "AboveAir Technologies 5179 Mountville Road Frederick, Maryland 21703 USA"
+                    }
+                ]
+            },
+            "bbox": [
+                401,
+                933,
+                594,
+                972
+            ]
+        }
+    ],
+    [
+        {
+            "type": "image",
+            "content": {
+                "image_source": {
+                    "path": "images/2b3bb5517d63b10c9acc585035d37c916a37f3afd40dcd3d0fdb3a2510c13c3f.jpg"
+                },
+                "image_caption": [],
+                "image_footnote": []
+            },
+            "bbox": [
+                22,
+                16,
+                978,
+                970
+            ]
+        }
+    ]
+]

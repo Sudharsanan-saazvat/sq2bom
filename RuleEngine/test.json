@@ -1,0 +1,70 @@
+🏆 INGESTION MATRIX FOR MC1.pdf SUCCESSFUL:
+1. Target unit_families Context Filters:
+{
+  "model_number": "MCC-035X1-3-00000-EC-00-UF0-1B",
+  "main_power": "208/3/60",
+  "refrigerant_character": "No Split Condenser",
+  "cooling_capacity": "Nominal Capacity 35 kW (10.0 tons)"
+}
+
+2. Target bom_configs Relational Database Database Rows:
+[
+  {
+    "id": "d8a6c12e-bdda-4c39-b00c-ac484c7059ae",
+    "component_name": "Chilled Water Coil Assembly",
+    "category_uuid": "c1a2b3c4-d5e6-4f7a-8b9c-0d1e2f3a4b5c",
+    "quantity_value": 1,
+    "is_active": true,
+    "is_deleted": false
+  },
+  {
+    "id": "56adf140-3e6d-4e55-a4b6-871b1a488900",
+    "component_name": "Electronic 2-Way Modulating Valve",
+    "category_uuid": "b2c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d6e",
+    "quantity_value": 1,
+    "is_active": true,
+    "is_deleted": false
+  },
+  {
+    "id": "bb3ab796-e8fa-4112-a2ff-01bd021ffafb",
+    "component_name": "EC DD Backward-Inclined Impeller Fan",
+    "category_uuid": "a3b4c5d6-e7f8-4a9b-0c1d-2e3f4a5b6c7d",
+    "quantity_value": 1,
+    "is_active": true,
+    "is_deleted": false
+  },
+  {
+    "id": "90174f11-bcfd-4f1d-87d9-cf2ee1b36e87",
+    "component_name": "Factory Mounted Condensate Pump Kit",
+    "category_uuid": "b2c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d6e",
+    "quantity_value": 1,
+    "is_active": true,
+    "is_deleted": false
+  },
+  {
+    "id": "eb627854-9b92-4004-8146-15462c89834e",
+    "component_name": "Remote Conductive Leak Detection Cable System",
+    "category_uuid": "8c7b6a5e-4f3d-4c2b-1a0e-9f8e7d6c5b4a",
+    "quantity_value": 1,
+    "is_active": true,
+    "is_deleted": false
+  },
+  {
+    "id": "d6169fb2-2a97-4c3b-9d93-fd3b89c235d6",
+    "component_name": "Factory-Installed Smoke Detector System",
+    "category_uuid": "8c7b6a5e-4f3d-4c2b-1a0e-9f8e7d6c5b4a",
+    "quantity_value": 1,
+    "is_active": true,
+    "is_deleted": false
+  },
+  {
+    "id": "da5f8289-6205-43e4-8315-08d1bf181b3f",
+    "component_name": "High-Limit Safety Firestat Protection Switch",
+    "category_uuid": "8c7b6a5e-4f3d-4c2b-1a0e-9f8e7d6c5b4a",
+    "quantity_value": 1,
+    "is_active": true,
+    "is_deleted": false
+  }
+]
+
+🏁 Complete Runtime: 17.29 seconds

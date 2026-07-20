@@ -1,9 +1,0 @@
-pymupdf
-pdfplumber
-pytesseract
-pdf2image
-ollama
-pydantic
-pyyaml
-flask
-flask-cors

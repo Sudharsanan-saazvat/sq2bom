@@ -1,466 +1,364 @@
 import re
-from typing import Dict, Any, List
-from nomenclature import NomenclatureParser
-from evaluator import evaluate_predicate
+from typing import List, Dict, Any
 
-class UnmappedModelError(Exception):
-    """Raised when a model, size, power supply, or unit family cannot be mapped in the database."""
-    pass
-
-class BOMCompiler:
-    """
-    Manufacturing Order Core Compiler Engine (Strict Mode)
-    Lazy-fetches pre-saved submittal specifications and applies strict whitelisting.
-    """
-
-    def __init__(self, conn):
-        self.conn = conn
-
-    def compile(self, payload: Any, total_quantity: float = None) -> List[Dict[str, Any]]:
+class DatabaseBOMRuleEngine:
+    def __init__(self, db_connection, extracted_data: Dict[str, Any]):
         """
-        Executes the compiled pipeline.
-        Supports both direct job_number strings and backward-compatible payload dicts.
+        Initializes the engine with an active relational database connection handle.
         """
-        if isinstance(payload, dict):
-            # Stage 1 Ingestion Fallback (Backward compatibility)
-            from ingestion_service import IngestionService
-            ingester = IngestionService(self.conn)
-            job_number = ingester.ingest(payload)
-            total_quantity = payload.get("total_quantity") or payload.get("quantity") or 1.0
-            total_quantity = float(total_quantity)
-        else:
-            job_number = str(payload)
-            # strip 'JN ' prefix if present
-            if job_number.startswith("JN "):
-                job_number = job_number[3:]
-            total_quantity = float(total_quantity) if total_quantity is not None else 1.0
-
-        if total_quantity <= 0:
-            raise ValueError(f"total_quantity must be positive, got {total_quantity}")
-
-        # Stage 2: Lazy Fetch stateful specifications from database
-        with self.conn.cursor() as cur:
-            cur.execute("""
-                SELECT model_string, size, power_supply, model, specifications
-                FROM public.job_specifications
-                WHERE job_number = %s;
-            """, (job_number,))
-            row = cur.fetchone()
-            if not row:
-                raise UnmappedModelError(f"No stateful specifications found in database for Job Number '{job_number}'.")
-            model_string, contract_size, contract_power, contract_model, specifications = row
-
-        # Resolve footprint coordinates using specifications
-        unit_family_id, baseline_assembly = self._resolve_grid_coordinates(
-            contract_size, contract_power, contract_model, specifications
-        )
-
-        # Strict Whitelisting of Active Attributes required by logic predicates
-        active_fields = self._get_active_rule_fields(unit_family_id)
-        whitelisted_features = {k: v for k, v in specifications.items() if k in active_fields}
-
-        # Retrieve component config rows
-        raw_components = self._fetch_components_for_family(unit_family_id)
-
-        # Batch Allocation Splitting (The Split Engine)
-        batches = self._split_batches(job_number, total_quantity)
-
-        is_chilled_water = whitelisted_features.get("cooling_config") == "C" or whitelisted_features.get("cooling") == "C"
-
-        # Phase C.2: Step 7 Dynamic Exclusions for Chilled Water Units (Zero Hardcoding)
-        exclude_categories = set()
-        if is_chilled_water:
-            with self.conn.cursor() as cur:
-                exclude_query = """
-                    SELECT DISTINCT cat.name 
-                    FROM public.bom_configs bc
-                    JOIN public.components c ON bc.component_id = c.id
-                    JOIN public.categories cat ON c.category_id = cat.id
-                    WHERE bc.rule_predicate_json->>'field' = 'cooling_config' 
-                      AND bc.rule_predicate_json->>'operator' = 'NOT_CONTAINS'
-                      AND bc.rule_predicate_json->>'value' = 'C';
-                """
-                cur.execute(exclude_query)
-                exclude_categories = {row[0].lower() for row in cur.fetchall()}
-
-        # Phase D: Dynamic Scale & Redundancy Aggregation Map Loop
-        compiled_mos = []
-        for batch in batches:
-            mo_number = batch["mo_number"]
-            current_batch_qty = batch["quantity"]
-            
-            # Local compilation dictionary grouped by unique composite key: (part_number, routing_category)
-            base_unit_blueprint: Dict[tuple, Dict[str, Any]] = {}
-            
-            has_28_io = False
-            has_ec_fan = False
-            
-            for comp in raw_components:
-                is_base = comp.get("is_base_feature")
-                pred = comp.get("rule_predicate_json")
-                comp_name = comp.get("component_name") or ""
-                part_no = comp.get("part_number")
-                routing_name = comp.get("routing_name") or "General"
-                cat_name = (comp.get("category_name") or "").lower()
-                routing_type = comp.get("routing_type") or "mechanical"
-                
-                # Step 7 Safeguard: Block refrigeration parts dynamically from chilled water units
-                if is_chilled_water:
-                    if cat_name in exclude_categories:
-                        continue
-                    # Forcefully catch and drop leak detection variation tokens (r454b, rld, gas sensor)
-                    comp_lbl = comp_name.lower()
-                    if any(t in comp_lbl for t in ["r454b", "rld", "gas sensor"]):
-                        continue
-
-                # Amperage Layout Controls: Override disconnect for 12 kW frame capacity matrix
-                capacity = whitelisted_features.get('nominal_capacity_kw')
-                is_12_kw = (capacity == "012" or capacity == "12")
-                
-                # Spreadsheet-Driven Electrical Sizing: Main Disconnect
-                sccr = whitelisted_features.get("sccr")
-                mop = whitelisted_features.get("mop")
-                if sccr == "5kA" or sccr == "5":
-                    mop_val = None
-                    if mop:
-                        mop_str = str(mop).upper().replace("A", "").strip()
-                        if mop_str.isdigit():
-                            mop_val = int(mop_str)
-                    if mop_val is not None and mop_val <= 20:
-                        if part_no == "DISC-TD-NF-600/3-025A" or "Disconnect" in comp_name:
-                            part_no = "DISC-TD-NF-600/3-020A_4H"
-                            comp_name = "Disconnect (20A non-fused thru-door)"
-                            comp["part_number"] = part_no
-                            comp["part_description"] = "20A UL_600V 3P_NF_Thru-Door Indoor_(VCCF0_SQD)_4 Hole"
-
-                # If standard 12A/25A disconnect remains for 12 kW
-                if is_12_kw and part_no == "DISC-TD-NF-600/3-025A":
-                    part_no = "DISC-TD-NF-600/3-020A_4H"
-                    comp_name = "Disconnect (20A non-fused thru-door)"
-                    comp["part_number"] = part_no
-                    comp["part_description"] = "20A UL_600V 3P_NF_Thru-Door Indoor_(VCCF0_SQD)_4 Hole"
-
-                # Spreadsheet-Driven Electrical Sizing: Fan Contactor
-                fla = whitelisted_features.get("fla")
-                if fla:
-                    fla_str = str(fla).upper().replace("A", "").strip()
-                    try:
-                        fla_val = float(fla_str)
-                        if fla_val <= 9.0:
-                            if "Contactor" in comp_name or part_no == "CONT-NR-3P-025A-24V":
-                                part_no = "CONT-NR-3P-009A-24V"
-                                comp_name = "Supply Fan Contactor (9A)"
-                                comp["part_number"] = part_no
-                                comp["part_description"] = "Contactor 3P 9A 24V"
-                    except ValueError:
-                        pass
-
-                # Flag blind microprocessor controller selection
-                if part_no == "MC-M172-CNTRL-28":
-                    has_28_io = True
-
-                # EC Fan Mapping
-                if "Supply Fan" in comp_name and ("Motor" in comp_name or part_no == "BLWBD-EC280-CIB-2" or part_no == "BLWBD-EC315-CIB-3-2"):
-                    part_no = "BLWBD-EC315-CIB-3-2"
-                    comp_name = "Supply Fan (EC Fan carcass)"
-                    comp["part_number"] = part_no
-                    comp["part_description"] = "Supply Fan Motor carcass"
-                    has_ec_fan = True
-
-                # JSON Logic Predicate Evaluation using STRICT whitelisted features
-                included = False
-                if is_base is True:
-                    included = True
-                elif pred and isinstance(pred, dict) and pred:
-                    if evaluate_predicate(pred, whitelisted_features):
-                        included = True
-                
-                if not included:
-                    continue
-
-                # Accumulate raw foundational base quantities
-                base_unit_qty = comp.get("base_quantity") or 1.0
-                raw_cell_qty = float(base_unit_qty) if str(base_unit_qty).replace('.', '', 1).isdigit() else 1.0
-                
-                # composite key combining part_number (or component_name if None) and routing category
-                key = (part_no, routing_name) if part_no else (comp_name, routing_name)
-                
-                if key in base_unit_blueprint:
-                    base_unit_blueprint[key]["total_base_qty"] = max(base_unit_blueprint[key]["total_base_qty"], raw_cell_qty)
-                    
-                    if "controller" in comp_name.lower() and "terminal" not in comp_name.lower():
-                        base_unit_blueprint[key]["component_name"] = comp_name
-                        base_unit_blueprint[key]["description"] = comp.get("part_description")
-                else:
-                    base_unit_blueprint[key] = {
-                        "category": comp.get("category_name"),
-                        "component_name": comp_name,
-                        "part_number": part_no,
-                        "description": comp.get("part_description"),
-                        "uom": comp.get("uom"),
-                        "total_base_qty": raw_cell_qty,
-                        "routing": routing_name,
-                        "routing_type": routing_type
-                    }
-            
-            # Inject matching Inlet Cone if EC Fan is present
-            if has_ec_fan:
-                key = ("BLWBD-EC315-Q51-31542", "Assembly")
-                if key not in base_unit_blueprint:
-                    base_unit_blueprint[key] = {
-                        "category": "Assembly",
-                        "component_name": "Supply Fan Cone",
-                        "part_number": "BLWBD-EC315-Q51-31542",
-                        "description": "EC Fan Inlet Cone",
-                        "uom": "EACH",
-                        "total_base_qty": 1.0,
-                        "routing": "Assembly",
-                        "routing_type": "mechanical"
-                    }
-
-            # DIN Rail Infrastructure overrides for blind microprocessor controller (28 I/O)
-            if has_28_io or is_chilled_water:
-                aux_parts = [
-                    ("TERMB-30A600V", "Terminal Block (30A 600V)", "Standard Terminal Block (30A 600V)", 31.0),
-                    ("TERMB-ENDPLATE-1", "Terminal Block Endplate 1", "Terminal Block Endplate 1", 1.0),
-                    ("TERMB-ENDPLATE-2", "Terminal Block Endplate 2", "Terminal Block Endplate 2", 1.0),
-                    ("TERMB-ENDSTOP", "Terminal Block Endstop", "Terminal Block Endstop", 8.0),
-                    ("FUSH-WDM-1014", "Fuse Holder Bracket", "Auxiliary Fuse Holder Bracket", 1.0)
-                ]
-                for part_no, comp_name, desc, qty in aux_parts:
-                    key = (part_no, "Panel")
-                    if key not in base_unit_blueprint:
-                        base_unit_blueprint[key] = {
-                            "category": "Panel",
-                            "component_name": comp_name,
-                            "part_number": part_no,
-                            "description": desc,
-                            "uom": "EACH",
-                            "total_base_qty": qty,
-                            "routing": "Panel",
-                            "routing_type": "electrical"
-                        }
-
-            # Group consolidated items by routing_name
-            mo_routings: Dict[str, List[Dict[str, Any]]] = {}
-            compiled_line_items = []
-            mechanical_components = []
-            electrical_components = []
-            
-            for item in base_unit_blueprint.values():
-                base_qty = item["total_base_qty"]
-                # Apply order batch size multiplier ONLY ONCE to final sum of base items
-                final_scaled_quantity = float(base_qty) * float(current_batch_qty)
-                
-                comment = self._render_comment(item["component_name"])
-                
-                item_detail = {
-                    "category": item["category"],
-                    "component_name": item["component_name"],
-                    "component": item["component_name"], # compatibility key
-                    "part_number": item["part_number"],
-                    "description": item["description"] or "",
-                    "uom": item["uom"],
-                    "units": item["uom"], # compatibility key
-                    "base_quantity": round(float(base_qty), 4),
-                    "scaled_quantity": round(float(final_scaled_quantity), 4),
-                    "scaled_qty": round(float(final_scaled_quantity), 4), # compatibility key
-                    "routing": item["routing"],
-                    "routing_type": item.get("routing_type"),
-                    "comment": comment
-                }
-                
-                routing_name = item["routing"]
-                if routing_name not in mo_routings:
-                    mo_routings[routing_name] = []
-                mo_routings[routing_name].append(item_detail)
-                compiled_line_items.append(item_detail)
-                
-                # Partition output dynamically based on routing_type
-                if item.get("routing_type") == "electrical":
-                    electrical_components.append(item_detail)
-                else:
-                    mechanical_components.append(item_detail)
-                
-            compiled_mos.append({
-                "mo_number": mo_number,
-                "mfg_order_number": mo_number, # compatibility key
-                "batch_quantity": current_batch_qty,
-                "order_quantity": current_batch_qty, # compatibility key
-                "assembly": baseline_assembly,
-                "routings": mo_routings,
-                "line_items": compiled_line_items, # compatibility key
-                "mechanical_components": mechanical_components,
-                "electrical_components": electrical_components
-            })
-            
-        return compiled_mos
-
-    def _split_batches(self, base_order: str, total_qty: float) -> List[Dict[str, Any]]:
-        """Splits quantity into sequential batches of max 4.00 units."""
-        cap = 4.00
-        batches = []
+        self.conn = db_connection
+        self.data = extracted_data
         
-        # Calculate full batches and remainder
-        full_batches = int(total_qty // cap)
-        remainder = round(total_qty % cap, 4)
+        self.model_number = self.data.get("model_number")
+        self.cooling_capacity = self.data.get("cooling_capacity") or ""
+        self.main_power = self.data.get("main_power") or ""
+        self.refrigerant = self.data.get("refrigerant_type") or "None Selected"
         
-        batch_idx = 1
+        print("\n🔍 [STEP 1: TEXT PARAMETER EXTRACTION]")
+        self.tonnage = self._parse_tonnage()
+        self.voltage_phase = self._parse_voltage_phase()
         
-        for _ in range(full_batches):
-            mo_no = f"{base_order}-{batch_idx}A"
-            batches.append({
-                "mo_number": mo_no,
-                "quantity": cap
-            })
-            batch_idx += 1
-            
-        if remainder > 0:
-            mo_no = f"{base_order}-{batch_idx}A"
-            batches.append({
-                "mo_number": mo_no,
-                "quantity": remainder
-            })
-            
-        return batches
+        print(f"  ├── Raw Capacity Input: '{self.cooling_capacity}'")
+        print(f"  │   └── Reconstructed Size (Target size.name) -> '{self.tonnage}'")
+        print(f"  ├── Raw Power Input:    '{self.main_power}'")
+        print(f"  │   └── Aligned Power String (Target power_supplies.name) -> '{self.voltage_phase}'")
+        print(f"  └── Model Extracted:    '{self.model_number}'")
 
-    def _resolve_grid_coordinates(self, size_name: str, power_name: str, model_name: str, features: Dict[str, Any]) -> tuple:
-        """Resolves unit_family_id based on names or raises UnmappedModelError."""
-        # Resolve size_pat
-        capacity = features.get('nominal_capacity_kw')
-        if not capacity:
-            match = re.search(r'-(\d+)', model_name)
-            capacity = match.group(1) if match else size_name
+    def _parse_tonnage(self) -> str:
+        match = re.search(r'(\d+\.\d+|\d+)\s*tons?', self.cooling_capacity, re.IGNORECASE)
+        kw_match = re.search(r'(\d+)\s*kW', self.cooling_capacity, re.IGNORECASE)
         
-        # strip leading zero for size match (e.g. '012' -> '12' to match '3.5-Ton / 12 kW')
-        capacity_clean = str(capacity).lstrip('0')
-        size_pat = f"%/%{capacity_clean}%"
+        kw_val = kw_match.group(1) if kw_match else "35"
+        tons_val = match.group(1) if match else "10.0"
         
-        # Resolve power_pat
-        power_digit = features.get('digit_8_power')
-        if not power_digit or power_digit not in ('1', '3', '4', '5', '7') or power_digit == '0':
-            power_map = {
-                "208/1/60": "1",
-                "208/3/60": "3",
-                "460/3/60": "4",
-                "575/3/60": "5",
-                "277/1/60": "7"
-            }
-            power_digit = power_map.get(power_name)
-            if not power_digit:
-                match = re.search(r'-(\d+)$', model_name)
-                power_digit = match.group(1) if match else "4"
-        power_pat = f"%{power_digit}%"
-        
-        # Resolve model_pat
-        cabinet = features.get('cabinet_style')
-        if not cabinet:
-            cabinet = model_name[:2]
-        model_pat = f"%{cabinet}%"
-        
-        with self.conn.cursor() as cur:
-            family_query = """
-                SELECT uf.id, m.name as baseline_assembly
-                FROM public.unit_families uf
-                JOIN public.sizes s ON uf.size_id = s.id
-                JOIN public.power_supplies p ON uf.power_supply_id = p.id
-                JOIN public.models m ON uf.model_id = m.id
-                WHERE s.name ILIKE %(size_pat)s AND p.name LIKE %(power_pat)s AND m.name LIKE %(model_pat)s
-                  AND uf.is_active = true AND uf.is_deleted = false
-            """
-            cur.execute(family_query, {
-                "size_pat": size_pat,
-                "power_pat": power_pat,
-                "model_pat": model_pat
-            })
-            row = cur.fetchone()
-            if not row:
-                raise UnmappedModelError(
-                    f"No matching unit family found for Size '{size_name}', "
-                    f"Power Supply '{power_name}', and Model '{model_name}' combo."
+        if '.' not in tons_val:
+            tons_val = f"{float(tons_val):.1f}"
+            
+        return f"{tons_val}-Ton / {kw_val} kW"
+
+    def _parse_voltage_phase(self) -> str:
+        if self.main_power:
+            return self.main_power.strip()
+        return "208/3/60"
+
+    def _evaluate_level_2_rules(self, max_bom_records: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+        """
+        LEVEL 2 DYNAMIC FILTERING ENGINE:
+        Filters the maximum BOM component set based on explicit sales quote rules.
+        """
+        print("\n⚡ [STEP 3: RUNNING LEVEL 2 DYNAMIC COMPONENT FILTER RULES]")
+        filtered_bom = []
+
+        # Pull quote settings strings
+        cooling_config = (self.data.get("cooling_configuration") or "").lower()
+        capacity_control = (self.data.get("cooling_capacity_control") or "").lower()
+        fan_type = (self.data.get("fan_type") or "").lower()
+        filter_options = (self.data.get("filter_options") or "").lower()
+        air_pattern = (self.data.get("air_handling_air_pattern") or "").lower()
+        humidification = (self.data.get("humidification") or "").lower()
+        condensate_pump = (self.data.get("unit_mounted_condensate_pump") or "").lower()
+        leak_detector = (self.data.get("water_leak_detectors") or "").lower()
+        spare_filters = (self.data.get("spare_filters") or "").lower()
+        life_safety = (self.data.get("life_safety_options") or "").lower()
+        floor_stand_option = (self.data.get("floor_stands") or "").lower()
+
+        print(f"  ├── Quote Cooling Configuration:     '{self.data.get('cooling_configuration')}'")
+        print(f"  ├── Quote Cooling Capacity Control:  '{self.data.get('cooling_capacity_control')}'")
+        print(f"  ├── Quote Supply Fan Type:           '{self.data.get('fan_type')}'")
+        print(f"  ├── Quote Filter Option:             '{self.data.get('filter_options')}'")
+        print(f"  ├── Quote Air Pattern:               '{self.data.get('air_handling_air_pattern')}'")
+        print(f"  ├── Quote Humidification:            '{self.data.get('humidification')}'")
+        print(f"  ├── Quote Condensate Pump:           '{self.data.get('unit_mounted_condensate_pump')}'")
+        print(f"  ├── Quote Water Leak Detector:       '{self.data.get('water_leak_detectors')}'")
+        print(f"  ├── Quote Spare Filters Specified:   '{self.data.get('spare_filters')}'")
+        print(f"  ├── Quote Life Safety Configuration: '{self.data.get('life_safety_options')}'")
+        print(f"  ├── Quote Floor Stand Configuration: '{self.data.get('floor_stands')}'")
+
+        for item in max_bom_records:
+            comp_name = item["component_name"].strip()
+            comp_name_lower = comp_name.lower()
+            category = (item["category"] or "").lower()
+            keep_component = False
+            rule_reason = ""
+
+            # -----------------------------------------------------------------
+            # RULE 1: CHILLED WATER COOLING COIL RULE
+            # -----------------------------------------------------------------
+            is_target_cooling_coil = (
+                ("chilled water" in comp_name_lower and "coil" in comp_name_lower) or
+                ("cooling" in comp_name_lower and "coil" in comp_name_lower)
+            ) and not any(exclude in comp_name_lower for exclude in ["hot water", "reheat", "freecooling", "electrical", "stator", "dc coil"])
+
+            if is_target_cooling_coil:
+                is_standard_chilled_water_category = "chilled water" in category and not any(
+                    exclude in category for exclude in ["dual cool", "free cool", "freecooling"]
                 )
-            return row[0], row[1]
+                if "chilled water" in cooling_config and is_standard_chilled_water_category:
+                    keep_component = True
+                    rule_reason = "Matched Target Chilled Water Cooling Coil"
 
-    def _get_active_rule_fields(self, unit_family_id: str) -> set:
-        """
-        Scans rule predicates for the given unit family and extracts
-        all fields actively used in logic evaluations.
-        """
-        fields = set()
-        
-        with self.conn.cursor() as cur:
-            cur.execute("""
-                SELECT bc.rule_predicate_json
-                FROM bom_patterns bp
-                JOIN bom_configs bc ON bp.bom_config_id = bc.id
-                WHERE bp.unit_family_id = %s
-                  AND bp.is_active = True AND bp.is_deleted = False
-                  AND bc.is_active = True AND bc.is_deleted = False;
-            """, (unit_family_id,))
-            rows = cur.fetchall()
-            
-        def extract_fields(rule_dict):
-            if not isinstance(rule_dict, dict):
-                return
-            if "field" in rule_dict:
-                fields.add(rule_dict["field"])
-            for key in ("rules", "AND", "OR"):
-                if key in rule_dict and isinstance(rule_dict[key], list):
-                    for sub_rule in rule_dict[key]:
-                        extract_fields(sub_rule)
+            # -----------------------------------------------------------------
+            # RULE 2: CHILLED WATER CAPACITY CONTROL VALVE RULE
+            # -----------------------------------------------------------------
+            elif "valve" in comp_name_lower:
+                is_standard_chilled_water_valve = "chilled water" in category and not any(
+                    exclude in category for exclude in ["condenser", "freecooling", "dual cool", "free cool", "heating"]
+                ) and not any(
+                    exclude in comp_name_lower for exclude in ["fc valve", "dc valve", "hot water"]
+                )
+
+                if is_standard_chilled_water_valve:
+                    is_generic_valve_requested = "chilled water valve" in capacity_control or "control valve" in capacity_control
+                    
+                    if "3-way" in comp_name_lower or "3 way" in comp_name_lower:
+                        if "3-way" in capacity_control or "3 way" in capacity_control:
+                            keep_component = True
+                            rule_reason = "Selected Chilled Water 3-Way Control Valve"
+                    else:
+                        if "2-way" in capacity_control or "2 way" in capacity_control or (is_generic_valve_requested and "3-way" not in capacity_control):
+                            keep_component = True
+                            rule_reason = "Selected Chilled Water 2-Way Control Valve (Direct Match/Fallback)"
+
+            # -----------------------------------------------------------------
+            # RULE 3: SUPPLY AIR FAN TYPE RULE
+            # -----------------------------------------------------------------
+            elif any(keyword in comp_name_lower for keyword in ["fan", "motor", "impeller", "wheel", "cone"]):
+                is_supply_fan_candidate = "supply" in comp_name_lower or "air-handling" in category or "ec fan" in comp_name_lower
+                if is_supply_fan_candidate:
+                    if any(x in fan_type for x in ["ec dd backward-inclined", "backward-inclined", "backward inclined", "ec dd backward"]):
+                        if any(x in comp_name_lower for x in ["ec", "backward", "impeller", "cone", "fan", "contactor"]):
+                            keep_component = True
+                            rule_reason = "Selected EC Backward-Inclined Fan Component Assembly"
+
+            # -----------------------------------------------------------------
+            # RULE 4: AIR FILTER DYNAMIC SELECTION (EXPLICIT SEGREGATION)
+            # -----------------------------------------------------------------
+            elif comp_name_lower.startswith("merv") or "filter" in category:
+                if not any(x in comp_name_lower for x in ["spare", "drier", "switch"]):
+                    target_merv = "merv 8" if ("merv 8" in filter_options or "merv-8" in filter_options) else ("merv 13" if ("merv 13" in filter_options or "merv-13" in filter_options) else None)
+                    air_pattern_clean = air_pattern.replace("-", "").replace(":", "")
+                    
+                    target_airflow = "downflow" if ("downflow" in air_pattern_clean or "down flow" in air_pattern_clean) else ("upflow front return" if ("upflow" in air_pattern_clean and "front" in air_pattern_clean) else ("upflow rear return" if ("upflow" in air_pattern_clean and "rear" in air_pattern_clean) else None))
+
+                    if target_merv and target_airflow:
+                        expected_merv_prefix = "merv 8" if target_merv == "merv 8" else "merv 13"
+                        merv_match = expected_merv_prefix in comp_name_lower
                         
-        for row in rows:
-            pred = row[0]
-            if pred:
-                extract_fields(pred)
+                        if "downflow" in target_airflow:
+                            airflow_match = "downflow" in comp_name_lower or "down flow" in comp_name_lower
+                        elif "front" in target_airflow:
+                            airflow_match = "front" in comp_name_lower or "ufr" in comp_name_lower
+                        elif "rear" in target_airflow:
+                            airflow_match = "rear" in comp_name_lower or "urr" in comp_name_lower
+                        else:
+                            airflow_match = False
+
+                        if merv_match and airflow_match:
+                            keep_component = True
+                            rule_reason = f"Selected precise functional filter variant: {comp_name}"
+
+            # -----------------------------------------------------------------
+            # RULE 5: DYNAMIC CONDENSATE PUMP SELECTION
+            # -----------------------------------------------------------------
+            elif "pump" in comp_name_lower or "condensate" in comp_name_lower or " cp" in comp_name_lower:
+                is_auxiliary_switch = "switch" in comp_name_lower or "float" in comp_name_lower
+                is_large_profile_requested = "large profile" in condensate_pump or "large" in condensate_pump
+                has_humidifier = "no humidifier" not in humidification and ("humidifier" in humidification or "steam" in humidification)
+                is_plenum_rated_requested = "plenum" in condensate_pump
+
+                if is_auxiliary_switch:
+                    if is_large_profile_requested:
+                        keep_component = True
+                        rule_reason = "Selected Condensate Pan Safety Float Switch"
                 
-        # Base coordinate and guard attributes are always whitelisted
-        fields.update(["nominal_capacity_kw", "digit_8_power", "cabinet_style", "cooling_config", "cooling", "fla", "mop", "sccr", "unit_name", "unit_description", "electrical_specs"])
-        return fields
+                elif is_large_profile_requested:
+                    is_comp_high_temp = any(x in comp_name_lower for x in ["high temp", "hi temp", "hi-temp", "hight temp"])
+                    is_comp_plenum = "plenum" in comp_name_lower
 
-    def _fetch_components_for_family(self, unit_family_id: str) -> List[Dict[str, Any]]:
-        """Queries components and their configurations for a unit family."""
-        with self.conn.cursor() as cur:
-            cur.execute("""
-                SELECT 
-                    bp.id AS bom_pattern_id,
-                    mpn.name AS part_number,
-                    mpn.description AS part_description,
-                    bc.uom,
-                    bc.rule_predicate_json,
-                    bc.is_base_feature,
-                    c.component_name,
-                    cat.name AS category_name,
-                    q.name AS base_quantity,
-                    r.name AS routing_name,
-                    r.routing_type
-                FROM bom_patterns bp
-                JOIN bom_configs bc ON bp.bom_config_id = bc.id
-                JOIN components c ON bc.component_id = c.id
-                LEFT JOIN categories cat ON c.category_id = cat.id
-                LEFT JOIN quantities q ON bc.quantity_id = q.id
-                LEFT JOIN routings r ON bc.routing_id = r.id
-                LEFT JOIN misys_part_numbers mpn ON bp.misys_part_number_id = mpn.id
-                WHERE bp.unit_family_id = %s
-                  AND bp.is_active = True AND bp.is_deleted = False
-                  AND bc.is_active = True AND bc.is_deleted = False;
-            """, (unit_family_id,))
+                    if has_humidifier and is_plenum_rated_requested:
+                        if is_comp_high_temp and is_comp_plenum:
+                            keep_component = True
+                            rule_reason = "Selected Large Profile, Plenum Rated, High Temp Condensate Pump"
+                    elif has_humidifier and not is_plenum_rated_requested:
+                        if is_comp_high_temp and not is_comp_plenum:
+                            keep_component = True
+                            rule_reason = "Selected Large Profile, High Temp Condensate Pump"
+                    else:
+                        if not is_comp_high_temp and not is_comp_plenum:
+                            keep_component = True
+                            rule_reason = "Selected Standard Large Profile Condensate Pump"
+
+            # -----------------------------------------------------------------
+            # RULE 6: WATER LEAK DETECTION SYSTEM RULE
+            # -----------------------------------------------------------------
+            elif "leak" in comp_name_lower or "water detector" in comp_name_lower or "leak detection" in comp_name_lower:
+                is_leak_detector_requested = leak_detector and leak_detector != "none"
+                
+                if is_leak_detector_requested:
+                    is_probe_type = "probe" in leak_detector or "spot" in leak_detector
+                    is_cable_type = "cable" in leak_detector or "25ft" in leak_detector or "25' lift" in leak_detector
+
+                    is_comp_probe = "probe" in comp_name_lower or "spot" in comp_name_lower
+                    is_comp_cable = "cable" in comp_name_lower or "25ft" in comp_name_lower or "rope" in comp_name_lower
+
+                    if is_probe_type:
+                        if is_comp_probe and not is_comp_cable:
+                            keep_component = True
+                            rule_reason = "Selected Probe/Spot Type Water Leak Detector"
+                    elif is_cable_type:
+                        if is_comp_cable and not is_comp_probe:
+                            keep_component = True
+                            rule_reason = "Selected 25FT Cable Type Water Leak Detector"
+                    else:
+                        keep_component = True
+                        rule_reason = "Selected General Water Leak Detection Component"
+
+            # -----------------------------------------------------------------
+            # RULE 7: DYNAMIC SPARE FILTER MATRIX MATCH
+            # -----------------------------------------------------------------
+            elif "spare" in comp_name_lower or "extra filter" in comp_name_lower:
+                is_spare_specified = spare_filters and spare_filters != "none" and "no spare" not in spare_filters
+                
+                if is_spare_specified:
+                    target_merv = "merv 8" if ("merv 8" in spare_filters or "merv 8" in filter_options) else ("merv 13" if ("merv 13" in spare_filters or "merv 13" in filter_options) else None)
+                    
+                    if target_merv:
+                        merv_label = "merv 8" if target_merv == "merv 8" else "merv 13"
+                        if merv_label in comp_name_lower:
+                            keep_component = True
+                            rule_reason = f"Selected dynamic Spare Filter media pack matching: {comp_name}"
+                    else:
+                        keep_component = True
+                        rule_reason = "Selected baseline customized Spare Filter kit"
+
+            # -----------------------------------------------------------------
+            # RULE 8: FIRESTAT PROTECTION MODULE
+            # -----------------------------------------------------------------
+            elif "firestat" in comp_name_lower or "fire stat" in comp_name_lower:
+                is_firestat_requested = "firestat" in life_safety or "fire stat" in life_safety
+                
+                if is_firestat_requested:
+                    keep_component = True
+                    rule_reason = "Selected Life Safety Firestat Switch Assembly"
+
+            # -----------------------------------------------------------------
+            # RULE 9: DYNAMIC FLOOR STAND MODULE (STRICT MUTUAL EXCLUSION)
+            # -----------------------------------------------------------------
+            elif "floor stand" in comp_name_lower or "base stand" in comp_name_lower:
+                is_stand_requested = floor_stand_option and floor_stand_option != "none" and "no floor stand" not in floor_stand_option
+                
+                if is_stand_requested:
+                    height_match = re.search(r'(\d+)\s*(?:"|in|inch|H)', floor_stand_option, re.IGNORECASE)
+                    target_height = f'{height_match.group(1)}"' if height_match else None
+                    
+                    has_turning_vane_requested = "turning vane" in floor_stand_option or " vane" in floor_stand_option or "tv" in floor_stand_option
+                    comp_has_turning_vane = "vane" in comp_name_lower or "tv" in comp_name_lower
+                    
+                    if target_height and target_height in comp_name:
+                        if has_turning_vane_requested:
+                            if comp_has_turning_vane:
+                                keep_component = True
+                                rule_reason = f"Selected exact matching Floor Stand Height + Turning Vane package: {comp_name}"
+                        else:
+                            if not comp_has_turning_vane:
+                                keep_component = True
+                                rule_reason = f"Selected precise standalone Floor Stand Height option: {comp_name}"
+
+            if keep_component:
+                print(f"  ✅ [KEEP] {item['component_name']} ({rule_reason})")
+                filtered_bom.append(item)
+
+        print(f"  └── Filtering complete. Kept {len(filtered_bom)} out of {len(max_bom_records)} components.")
+        return filtered_bom
+
+    def resolve_level_1_from_db(self) -> Dict[str, Any]:
+        cursor = self.conn.cursor()
+        
+        print("\n⚙️  [STEP 2: EXECUTING UNIT FAMILY LOOKUP FILTER]")
+        family_query = """
+            SELECT a.id, d.name, b.name, c.name 
+            FROM public.unit_families a
+            INNER JOIN public.models d ON a.model_id = d.id
+            INNER JOIN public.sizes b ON a.size_id = b.id
+            INNER JOIN public.power_supplies c ON a.power_supply_id = c.id
+            WHERE b.name = %s AND c.name = %s
+            LIMIT 1;
+        """
+        
+        cursor.execute(family_query, (self.tonnage, self.voltage_phase))
+        family_row = cursor.fetchone()
+        
+        if not family_row:
+            print("  ❌ Result: No match found inside public.unit_families.")
+            cursor.close()
+            return {
+                "status": "FAILURE",
+                "message": f"No matching unit family found in database for Size: '{self.tonnage}' and Power Supply: '{self.voltage_phase}'."
+            }
             
-            colnames = [desc[0] for desc in cur.description]
-            rows = cur.fetchall()
-            return [dict(zip(colnames, r)) for r in rows]
+        unit_family_uuid = family_row[0]
+        matched_model_name = family_row[1]
+        matched_size_name = family_row[2]
+        matched_power_name = family_row[3]
 
-    def _render_comment(self, component_name: str) -> str:
-        """Generates localized operations comment based on keywords in component_name."""
-        name_lower = component_name.lower()
-        if any(kw in name_lower for kw in ["stand", "leak", "detector", "cable", "shipped loose"]):
-            return "Shipped Loose"
-        elif "fan" in name_lower:
-            return "Supply Fan"
-        elif "pump" in name_lower:
-            return "Condensate Pump"
-        elif any(kw in name_lower for kw in ["transformer", "xfmr"]):
-            return "TRF-CC"
-        elif "phase" in name_lower:
-            return "Phase Monitor"
-        return ""
+        print("  ✅ Result: Unit Family Located successfully!")
+        print(f"  ├── unit_family_id: {unit_family_uuid}")
+        print(f"  ├── model.name:     {matched_model_name}")
+
+        bom_query = """
+            SELECT 
+                bp.id AS pattern_id,
+                c.name AS component_name,
+                cat.name AS category_name,
+                q.name AS quantity_label,
+                r.name AS routing_step,
+                mpn.id AS misys_part_uuid,
+                mpn.name AS misys_part_number,
+                mpn.description AS misys_description
+            FROM public.bom_patterns bp
+            INNER JOIN public.bom_configs bc ON bp.bom_config_id = bc.id
+            INNER JOIN public.components c ON bc.component_id = c.id
+            LEFT JOIN public.categories cat ON c.category_id = cat.id
+            LEFT JOIN public.quantities q ON bc.quantity_id = q.id
+            LEFT JOIN public.routings r ON bc.routing_id = r.id
+            INNER JOIN public.misys_part_numbers mpn ON bp.misys_part_number_id = mpn.id
+            WHERE bp.unit_family_id = %s
+              AND bp.is_active = true 
+              AND bp.is_deleted = false;
+        """
+        
+        cursor.execute(bom_query, (unit_family_uuid,))
+        records = cursor.fetchall()
+        
+        max_bom_items = []
+        for row in records:
+            max_bom_items.append({
+                "bom_pattern_id": row[0],
+                "component_name": row[1],
+                "category": row[2],
+                "quantity": row[3],
+                "routing": row[4],
+                "misys_part_id": row[5],
+                "misys_part_number": row[6],
+                "misys_description": row[7]
+            })
+            
+        cursor.close()
+
+        dynamic_filtered_bom = self._evaluate_level_2_rules(max_bom_items)
+
+        return {
+            "status": "SUCCESS",
+            "unit_family_context": {
+                "unit_family_id": unit_family_uuid,
+                "model_name": matched_model_name,
+                "size_name": matched_size_name,
+                "power_supply_name": matched_power_name,
+                "searched_criteria": {
+                    "tonnage_size": self.tonnage,
+                    "voltage_phase": self.voltage_phase,
+                    "refrigerant": self.refrigerant
+                }
+            },
+            "resolved_database_bom": dynamic_filtered_bom
+        }

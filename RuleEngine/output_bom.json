@@ -1,0 +1,136 @@
+{
+  "status": "SUCCESS",
+  "unit_family_context": {
+    "unit_family_id": "00e650d8-7c15-4a64-9e50-c6a0de287b18",
+    "model_name": "MC_-012__-3",
+    "size_name": "3.5-Ton / 12 kW",
+    "power_supply_name": "208/3/60",
+    "searched_criteria": {
+      "tonnage_size": "3.5-Ton / 12 kW",
+      "voltage_phase": "208/3/60",
+      "refrigerant": "None"
+    }
+  },
+  "resolved_database_bom": [
+    {
+      "bom_pattern_id": "3884b601-fc59-4a80-ba26-90cc7262a766",
+      "component_name": "Condensate Pan Float Switch",
+      "category": "Air-Handling",
+      "quantity": "1",
+      "routing": "Wiring",
+      "misys_part_id": "5d78a5e9-c5ce-40a8-ba21-0dec663f9816",
+      "misys_part_number": "SWT-FLOAT",
+      "misys_description": "1502UR - Condensate Pan Overflow Safety Float Switch"
+    },
+    {
+      "bom_pattern_id": "592ea647-9a49-42c3-a7eb-01a4f5c2d3d4",
+      "component_name": "Supply Fan",
+      "category": "Air-Handling",
+      "quantity": "1",
+      "routing": "Assembly",
+      "misys_part_id": "0fad5ba8-3aaf-4872-8b53-59d4ab262df3",
+      "misys_part_number": "BLWBD-EC315-CIB-3-2",
+      "misys_description": "GKHR 315-CIB.100.5FA IE_GEN3_200-480VAC_3P_N86-31817"
+    },
+    {
+      "bom_pattern_id": "fe846595-8366-49e5-ac77-6bc7a5e9f782",
+      "component_name": "Supply Fan Cone",
+      "category": "Air-Handling",
+      "quantity": "1",
+      "routing": "Assembly",
+      "misys_part_id": "ff9a5332-aa45-4a2b-b793-964d4e850d51",
+      "misys_part_number": "BLWBD-EC315-Q51-31542",
+      "misys_description": "Inlet Cone w/o Pressure Tube_Used with N86-31808,31817,31809"
+    },
+    {
+      "bom_pattern_id": "52b30894-5b94-46b6-b97d-db9067c4fcd1",
+      "component_name": "Supply Fan Contactor",
+      "category": "Air-Handling",
+      "quantity": "1",
+      "routing": "Electical/Panel",
+      "misys_part_id": "42a3498f-2375-49ca-b29b-d2deed54c65a",
+      "misys_part_number": "CONT-NR-3P-009A-24V",
+      "misys_description": "Contactor_9A_24V_LC1D09B7"
+    },
+    {
+      "bom_pattern_id": "f8526553-f8dd-476b-82d5-b11db35712f5",
+      "component_name": "Supply Fan Inlet Cone",
+      "category": "Air-Handling",
+      "quantity": "1",
+      "routing": "Assembly",
+      "misys_part_id": "ff9a5332-aa45-4a2b-b793-964d4e850d51",
+      "misys_part_number": "BLWBD-EC315-Q51-31542",
+      "misys_description": "Inlet Cone w/o Pressure Tube_Used with N86-31808,31817,31809"
+    },
+    {
+      "bom_pattern_id": "db894088-3070-4b86-a3af-64c8121511b0",
+      "component_name": "3-Way Valve",
+      "category": "Chilled Water",
+      "quantity": "1",
+      "routing": "Piping",
+      "misys_part_id": "5ead6817-de6b-4ac0-b3ec-a265d793ffe1",
+      "misys_part_number": "VLVCW-VGM3-075-117TA",
+      "misys_description": "3/4\"_3W-580 PSIG CW/HW_MOD_0-10Vdc_11.7 Cv_w/o End Swt"
+    },
+    {
+      "bom_pattern_id": "6d4c2520-f6dc-451b-ba07-a152c239bb3d",
+      "component_name": "Chilled Water Coil",
+      "category": "Chilled Water",
+      "quantity": "1",
+      "routing": "Assembly",
+      "misys_part_id": "66d97020-4e46-4a8d-b522-8288eb1e1b94",
+      "misys_part_number": "COLW3-1002",
+      "misys_description": "COLW3382412-18-12-RH_(BC7454)"
+    },
+    {
+      "bom_pattern_id": "0c239182-a06f-4bd5-827c-8e3d49446079",
+      "component_name": "Large Profile CP",
+      "category": "Condensate Pump",
+      "quantity": "1",
+      "routing": "Assembly",
+      "misys_part_id": "8b109016-9089-46d0-ab87-eb1d25858c81",
+      "misys_part_number": "CP-LG-208",
+      "misys_description": "CB502UL_230/1/60_LG Profile Cond Pump 50 w/o Tube"
+    },
+    {
+      "bom_pattern_id": "89c54602-808f-43e6-bbc6-af5dde69f63d",
+      "component_name": "Merv 13 (Downflow Top Piping)",
+      "category": "Filters",
+      "quantity": "1",
+      "routing": "Cleanup",
+      "misys_part_id": "845bbc8d-da22-4a4b-9b9e-5131b69bf081",
+      "misys_part_number": "FILT16204M13",
+      "misys_description": "FILTER - 16X20X4 - MERV 13"
+    },
+    {
+      "bom_pattern_id": "5297f964-7c0c-4e20-9cf9-b743256cf55c",
+      "component_name": "12\" Floor Stand w/ Turning Vane",
+      "category": "Floor Stands",
+      "quantity": "1",
+      "routing": "Assembly",
+      "misys_part_id": "f15383d2-cb74-4e54-811b-b32fb06e1f7a",
+      "misys_part_number": "SM_ARL1040-4-TV",
+      "misys_description": "Assembly_Floor Stand - MC Small (12\" Nominal) w/Turning Van"
+    },
+    {
+      "bom_pattern_id": "7aecd3e5-70bd-4324-bc7a-ce78b047f1fd",
+      "component_name": "Firestat (Unit Mounted)",
+      "category": "Life Safety Options",
+      "quantity": "1",
+      "routing": "Wiring",
+      "misys_part_id": "ffe5521c-26e0-4aa0-9af6-fb061a52ac76",
+      "misys_part_number": "FIRESTAT",
+      "misys_description": "Firestat_(A25AN-1C) - SPST_25°F to 215°F_Set at 125°F"
+    },
+    {
+      "bom_pattern_id": "22394ea6-593c-4ce7-9f5b-79019e90449d",
+      "component_name": "Remote Water-Leak Detector - Cable Type (25FT)",
+      "category": "Water-Leak Detectors",
+      "quantity": "1",
+      "routing": "Wiring",
+      "misys_part_id": "8e012b0a-a4e2-4b9d-a468-913ccb1a3e63",
+      "misys_part_number": "WD-CABLE25",
+      "misys_description": "Water-Detector (Cable-Type 25 FT)_(LD310-25KIT)"
+    }
+  ]
+}
