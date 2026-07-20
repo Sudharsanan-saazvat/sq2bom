@@ -17,7 +17,7 @@ public interface MisysPartNumberRepository extends JpaRepository<MisysPartNumber
 
     boolean existsByName(String name);
 
-    boolean existsByPartNumberAndIsDeletedFalse(String partNumber); // ✅
+    boolean existsByNameAndIsDeletedFalse(String name);
 
-    Optional<MisysPartNumber> findByPartNumberAndIsDeletedFalse(String partNumber); // ✅
+    Optional<MisysPartNumber> findByNameAndIsDeletedFalse(String name);
 }
