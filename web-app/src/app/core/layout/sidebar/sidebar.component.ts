@@ -31,6 +31,7 @@ export class SidebarComponent {
     },
     { label: 'BOM Generation', icon: 'bom', route: '/bom-generation' },
     { label: 'MISYS Lookup', icon: 'lookup', route: '/misys-lookup' },
+    { label: 'BOM Compilation', icon: 'bom', route: '/bom-compile' },
     {
       label: 'Template Management',
       icon: 'template',

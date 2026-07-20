@@ -15,6 +15,10 @@ export const routes: Routes = [
       { path: 'bom-generation', component: PlaceholderComponent, data: { title: 'BOM Generation' } },
       { path: 'misys-lookup', component: PlaceholderComponent, data: { title: 'MISYS Lookup' } },
       {
+        path: 'bom-compile',
+        loadChildren: () => import('./pages/features/rule-bom/bom-compile.routes').then(m => m.BOM_COMPILE_ROUTES)
+      },
+      {
         path: 'template-management',
         loadChildren: () =>
           import('./pages/features/template-management/template-management.routes').then(
