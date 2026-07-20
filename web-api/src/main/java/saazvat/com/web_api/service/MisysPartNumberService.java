@@ -30,14 +30,14 @@ public class MisysPartNumberService {
     }
 
     public List<MisysPartNumberDto.Response> getAll() {
-        return repository.findByIsDeletedFalse()
+        return repository.findByDeletedFalse()
                 .stream()
                 .map(this::mapToDTO)
                 .toList();
     }
 
     public MisysPartNumberDto.Response getById(UUID id) {
-        MisysPartNumber entity = repository.findByIdAndIsDeletedFalse(id)
+        MisysPartNumber entity = repository.findByIdAndDeletedFalse(id)
                 .orElseThrow(() -> new RuntimeException("Misys Part Number not found with id: " + id));
 
         return mapToDTO(entity);
@@ -45,7 +45,7 @@ public class MisysPartNumberService {
 
     public MisysPartNumberDto.Response update(UUID id, MisysPartNumberDto.Request request) {
 
-        MisysPartNumber entity = repository.findByIdAndIsDeletedFalse(id)
+        MisysPartNumber entity = repository.findByIdAndDeletedFalse(id)
                 .orElseThrow(() -> new RuntimeException("Misys Part Number not found with id: " + id));
 
         entity.setName(request.getName());
@@ -57,7 +57,7 @@ public class MisysPartNumberService {
 
     public void delete(UUID id, String deletedBy) {
 
-        MisysPartNumber entity = repository.findByIdAndIsDeletedFalse(id)
+        MisysPartNumber entity = repository.findByIdAndDeletedFalse(id)
                 .orElseThrow(() -> new RuntimeException("Misys Part Number not found with id: " + id));
 
         entity.setDeleted(true);

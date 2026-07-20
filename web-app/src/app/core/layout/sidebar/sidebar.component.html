@@ -1,40 +1,45 @@
 <aside class="h-screen bg-[#0b1437] text-slate-200 flex flex-col transition-all duration-200"
        [class.w-64]="!collapsed()" [class.w-16]="collapsed()">
 
+  <!-- Logo -->
   <div class="flex items-center gap-2 px-4 h-16 border-b border-white/10 shrink-0">
-    <div class="w-8 h-8 rounded bg-blue-600 flex items-center justify-center font-bold text-white shrink-0">D</div>
+    <div class="w-8 h-8 rounded bg-blue-600 flex items-center justify-center font-bold text-white shrink-0">Q</div>
     @if (!collapsed()) {
-      <span class="font-semibold tracking-wide text-white text-sm">DocEngine</span>
+      <span class="font-semibold tracking-wide text-white text-sm">QuoteEngine</span>
     }
   </div>
 
-  <nav class="flex-1 overflow-y-auto py-3 px-2 space-y-1">
+  <!-- Nav -->
+  <nav class="flex-1 overflow-y-auto py-3 px-2 space-y-0.5">
     @for (item of navItems(); track item.label) {
       <div>
         @if (!item.children) {
-          <a [routerLink]="item.route" routerLinkActive="bg-blue-600 text-white"
-             [routerLinkActiveOptions]="{ exact: false }"
-             class="flex items-center gap-3 px-3 py-2 rounded-md text-sm hover:bg-white/5 transition-colors">
-            <span class="w-4 h-4 inline-block rounded-sm bg-slate-400/40 shrink-0"></span>
+          <a [routerLink]="item.route"
+             routerLinkActive="bg-blue-600/80 text-white"
+             [routerLinkActiveOptions]="{ exact: true }"
+             class="flex items-center gap-3 px-3 py-2 rounded-md text-sm text-slate-300 hover:bg-white/5 hover:text-white transition-colors">
+            <span class="w-4 h-4 inline-block rounded-sm bg-slate-400/30 shrink-0"></span>
             @if (!collapsed()) { <span>{{ item.label }}</span> }
           </a>
         } @else {
           <button type="button"
-                  class="w-full flex items-center justify-between gap-3 px-3 py-2 rounded-md text-sm hover:bg-white/5 transition-colors"
+                  class="w-full flex items-center justify-between gap-3 px-3 py-2 rounded-md text-sm text-slate-300 hover:bg-white/5 hover:text-white transition-colors"
                   (click)="toggleGroup(item)">
             <span class="flex items-center gap-3">
-              <span class="w-4 h-4 inline-block rounded-sm bg-slate-400/40 shrink-0"></span>
+              <span class="w-4 h-4 inline-block rounded-sm bg-slate-400/30 shrink-0"></span>
               @if (!collapsed()) { <span>{{ item.label }}</span> }
             </span>
             @if (!collapsed()) {
-              <span class="text-xs transition-transform" [class.rotate-90]="item.expanded">›</span>
+              <span class="text-xs transition-transform duration-200"
+                    [class.rotate-90]="isExpanded(item)">›</span>
             }
           </button>
 
-          @if (item.expanded && !collapsed()) {
-            <div class="ml-6 mt-1 space-y-1 border-l border-white/10 pl-3">
+          @if (isExpanded(item) && !collapsed()) {
+            <div class="ml-6 mt-0.5 space-y-0.5 border-l border-white/10 pl-3">
               @for (child of item.children; track child.label) {
-                <a [routerLink]="child.route" routerLinkActive="text-white font-medium"
+                <a [routerLink]="child.route"
+                   routerLinkActive="text-white font-medium"
                    class="block px-2 py-1.5 rounded text-sm text-slate-400 hover:text-white transition-colors">
                   {{ child.label }}
                 </a>
@@ -46,8 +51,27 @@
     }
   </nav>
 
+  <!-- ── Sign Out Button (Above Collapse) ────────────────────────────────── -->
+  <div class="px-2 py-2 border-t border-white/10 shrink-0">
+    <button type="button"
+            (click)="onSignOut()"
+            title="Sign Out"
+            class="w-full flex items-center gap-3 px-3 py-2 rounded-md text-sm text-red-400 hover:bg-red-500/10 hover:text-red-300 transition-colors">
+      <span class="w-4 h-4 flex items-center justify-center shrink-0">
+        <!-- Sign Out Icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="w-4 h-4">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15M12 9l3 3m0 0-3 3m3-3H8.25" />
+        </svg>
+      </span>
+      @if (!collapsed()) {
+        <span>Sign Out</span>
+      }
+    </button>
+  </div>
+
+  <!-- Collapse toggle -->
   <button type="button"
-          class="h-10 border-t border-white/10 text-xs text-slate-400 hover:text-white transition-colors"
+          class="h-10 border-t border-white/10 text-xs text-slate-400 hover:text-white transition-colors shrink-0"
           (click)="toggleCollapsed()">
     {{ collapsed() ? '»' : '« Collapse' }}
   </button>

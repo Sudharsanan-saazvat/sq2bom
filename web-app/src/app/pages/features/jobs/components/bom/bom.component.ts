@@ -141,11 +141,13 @@ export class BomComponent implements OnInit {
     this.router.navigate(['/jobs/review']);
   }
 
-  onFinalize(): void {
+ onFinalize(): void {
     this.jobService.setDraftBomItems(this.items());
     const saved = this.jobService.finalizeDraftJob();
     if (saved) {
-      this.router.navigate(['/job-history', saved.id]);
+      // ⬇️ Updated from '/job-history' to '/quote-history'
+      this.router.navigate(['/quote-history', saved.id]); 
     }
+  
   }
 }

@@ -22,6 +22,8 @@ public class MisysPartNumber {
     @Column(nullable = false)
     private String name;
 
+    @Column(name = "part_number") // Database column name
+    private String partNumber; // Java field name (must match repository method)
 
     private String description;
 
