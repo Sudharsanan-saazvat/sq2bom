@@ -3,7 +3,7 @@
   <app-job-header
     [currentStep]="'DETAILS'"
     [jobStatus]="jobStatus"
-    [user]="auth.currentUser()"
+    [user]="auth.currentUserForHeader()"
     [pageTitle]="'New Job'"
     [pageSubtitle]="'Fill in the details to get started'"
   />

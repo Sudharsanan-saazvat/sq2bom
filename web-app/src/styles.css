@@ -34,3 +34,15 @@ select {
 button {
   cursor: pointer;
 }
+
+/* Hide Microsoft Edge / Internet Explorer password reveal button */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+    display: none;
+}
+
+/* Hide the browser's built-in reveal button (Chromium/Edge) */
+input::-webkit-credentials-auto-fill-button,
+input::-webkit-textfield-decoration-container {
+    display: none !important;
+}

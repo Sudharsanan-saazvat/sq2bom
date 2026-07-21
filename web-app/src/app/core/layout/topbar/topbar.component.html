@@ -1,26 +1,40 @@
 <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-5 shrink-0">
 
+  <div class="flex items-center gap-2">
+    <p class="text-sm text-slate-400">Welcome back,
+      <span class="font-medium text-slate-700">{{ fullName() }}</span>
+    </p>
+  </div>
 
-  <div class="flex items-center gap-5">
+  <div class="relative">
+    <button type="button"
+            class="flex items-center gap-2.5"
+            (click)="toggleUserMenu()">
+      <div class="text-right hidden sm:block">
+        <p class="text-xs text-slate-400 leading-tight capitalize">{{ role() | lowercase }}</p>
+      </div>
+      <div class="w-9 h-9 rounded-full bg-blue-600 text-white flex items-center justify-center text-sm font-semibold shrink-0">
+        {{ initials() }}
+      </div>
+    </button>
+
+    @if (userMenuOpen()) {
+      <!-- Backdrop -->
+      <div class="fixed inset-0 z-10" (click)="userMenuOpen.set(false)"></div>
+
+      <!-- Dropdown -->
+      <div class="absolute right-0 mt-2 w-44 bg-white border border-slate-200 rounded-lg shadow-lg py-1 z-20">
+        <div class="px-4 py-2 border-b border-slate-100 mb-1">
    
-
-    <div class="relative">
-      <button type="button" class="flex items-center gap-2" (click)="toggleUserMenu()">
-        <div class="text-right hidden sm:block">
-          <p class="text-sm font-medium text-slate-800 leading-tight">{{ currentUser().name }}</p>
-          <p class="text-xs text-slate-400 leading-tight">{{ currentUser().role }}</p>
+          <p class="text-xs text-slate-400 capitalize">{{ role() | lowercase }}</p>
         </div>
-        <div class="w-9 h-9 rounded-full bg-blue-600 text-white flex items-center justify-center text-sm font-semibold">
-          {{ currentUser().initials }}
-        </div>
-      </button>
-
-      @if (userMenuOpen()) {
-        <div class="absolute right-0 mt-2 w-44 bg-white border border-slate-200 rounded-md shadow-lg py-1 z-20">
-          <a class="block px-4 py-2 text-sm text-slate-600 hover:bg-slate-50">Profile</a>
-          <a class="block px-4 py-2 text-sm text-slate-600 hover:bg-slate-50">Sign out</a>
-        </div>
-      }
-    </div>
+        <a class="block px-4 py-2 text-sm text-slate-600 hover:bg-slate-50 cursor-pointer">Profile</a>
+        <button type="button"
+                (click)="signOut()"
+                class="w-full text-left block px-4 py-2 text-sm text-red-500 hover:bg-red-50 transition-colors">
+          Sign out
+        </button>
+      </div>
+    }
   </div>
 </header>

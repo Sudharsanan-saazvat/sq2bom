@@ -1,32 +1,5 @@
 <div>
-  <div class="mb-6 flex items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white px-5 py-4 shadow-sm">
-    <div>
-      <h1 class="text-xl font-semibold text-slate-800">Job History</h1>
-      <p class="text-sm text-slate-500 mt-1">Search, filter and review all past jobs</p>
-    </div>
-    <div class="flex items-center gap-3">
-      <button class="rounded-full p-2 text-slate-500 hover:bg-slate-100" type="button">
-        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6 6 0 10-12 0v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0a3 3 0 11-6 0"/>
-        </svg>
-      </button>
-      <button class="rounded-full p-2 text-slate-500 hover:bg-slate-100" type="button">
-        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-          <circle cx="12" cy="12" r="10"/>
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01"/>
-        </svg>
-      </button>
-      <div class="flex items-center gap-3 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1.5">
-        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-600 text-sm font-semibold text-white">
-          {{ auth.currentUser().initials }}
-        </div>
-        <div class="min-w-0">
-          <p class="text-sm font-semibold text-slate-800">{{ auth.currentUser().name }}</p>
-          <p class="text-xs text-slate-400">{{ auth.currentUser().role }}</p>
-        </div>
-      </div>
-    </div>
-  </div>
+
 
   <div class="bg-white rounded-lg border border-slate-200 p-4 mb-5 flex flex-wrap gap-3 items-end">
     <div class="flex-1 min-w-[220px]">
@@ -103,7 +76,10 @@
                   {{ job.status }}
                 </span>
               </td>
-              <td class="px-4 py-2.5 text-slate-600">{{ job.createdBy }}</td>
+       <!-- AFTER -->
+<td class="px-4 py-2.5 text-slate-600">
+  {{ (job.createdBy === 'Current User' || !job.createdBy) ? (currentUserName() || 'System User') : job.createdBy }}
+</td>
               <td class="px-4 py-2.5 text-slate-500">{{ job.createdAt | date: 'medium' }}</td>
               <td class="px-4 py-2.5 text-right space-x-3 whitespace-nowrap">
                 <a [routerLink]="['/job-history', job.id]" class="text-blue-600 hover:text-blue-700 text-xs font-medium">View</a>

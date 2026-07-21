@@ -1,6 +1,7 @@
-import { Component, signal } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterModule, RouterLinkActive } from '@angular/router';
+import { RouterModule } from '@angular/router';
+import { AuthService } from '../../services/auth.service';
 import { NavItem } from '../../models/nav-item.model';
 
 @Component({
@@ -11,50 +12,62 @@ import { NavItem } from '../../models/nav-item.model';
   styleUrl: './sidebar.component.css'
 })
 export class SidebarComponent {
+
   readonly collapsed = signal(false);
 
-  readonly navItems = signal<NavItem[]>([
-    { label: 'Dashboard', icon: 'grid', route: '/dashboard' },
+  private readonly allNavItems: NavItem[] = [
+    { label: 'Dashboard',       icon: 'grid',    route: '/dashboard' },
     {
-      label: 'Job Management',
-      icon: 'job',
+      label: 'Job Creation',    icon: 'job',
       expanded: false,
       children: [
-        { label: 'New Job', icon: 'dot', route: '/jobs/new' }
+        { label: 'New Job',     icon: 'dot', route: '/jobs/new' },
       ]
     },
-    { label: 'Job History', icon: 'history', route: '/job-history' },
+    { label: 'Quote History',   icon: 'history', route: '/quote-history' },
+
+    // ADMIN only below
     {
-      label: 'Document Processing',
-      icon: 'file',
-      children: [{ label: 'Inbox', icon: 'dot', route: '/document-processing' }]
-    },
-    { label: 'BOM Generation', icon: 'bom', route: '/bom-generation' },
-    { label: 'MISYS Lookup', icon: 'lookup', route: '/misys-lookup' },
-    {
-      label: 'Template Management',
-      icon: 'template',
-      expanded: true,
+      label: 'Template Management', icon: 'template', roles: ['ADMIN'],
+      expanded: false,
       children: [
         { label: 'Template List', icon: 'dot', route: '/template-management/templates' },
-        { label: 'Add Template', icon: 'dot', route: '/template-management/templates/add' }
+        { label: 'Add Template',  icon: 'dot', route: '/template-management/templates/add' },
       ]
     },
-    { label: 'Field Mapping', icon: 'map', route: '/field-mapping' },
-    { label: 'Data Extraction Logs', icon: 'logs', route: '/data-extraction-logs' },
-    { label: 'Users & Roles', icon: 'users', route: '/users-roles' },
-    { label: 'Settings', icon: 'settings', route: '/settings' },
-    { label: 'Audit Logs', icon: 'audit', route: '/audit-logs' }
-  ]);
+    { label: 'Create User',     icon: 'users',   route: '/admin/create-user',   roles: ['ADMIN'] },
+    { label: 'Rule Settings',   icon: 'settings', route: '/admin/rule-settings', roles: ['ADMIN'] },
+  ];
+
+  readonly navItems = computed<NavItem[]>(() => {
+    const role = this.auth.userRole();
+    return this.allNavItems.filter(item =>
+      !item['roles'] || (role && item['roles'].includes(role))
+    );
+  });
+
+  readonly expandedLabels = signal<Set<string>>(new Set());
+
+  constructor(private auth: AuthService) {}
+
+  isExpanded(item: NavItem): boolean {
+    return this.expandedLabels().has(item.label);
+  }
 
   toggleGroup(item: NavItem): void {
-    if (!item.children) return;
-    this.navItems.update(items =>
-      items.map(i => (i === item ? { ...i, expanded: !i.expanded } : i))
-    );
+    this.expandedLabels.update(set => {
+      const next = new Set(set);
+      next.has(item.label) ? next.delete(item.label) : next.add(item.label);
+      return next;
+    });
   }
 
   toggleCollapsed(): void {
     this.collapsed.update(v => !v);
+  }
+
+  // Handle Logout
+  onSignOut(): void {
+    this.auth.logout();
   }
 }

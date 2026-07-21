@@ -16,7 +16,13 @@ const PAGE_SIZE = 5;
 })
 export class JobHistoryListComponent {
   readonly auth = inject(AuthService);
-  
+
+  // Getter for the logged-in user's display name
+  currentUserName = computed(() => {
+    const user = this.auth.currentUser();
+    return user?.fullName || user?.username || 'Current User';
+  });
+
   // Convert plain properties to reactive Signals
   search = signal('');
   status = signal<JobStatus | 'All'>('All');

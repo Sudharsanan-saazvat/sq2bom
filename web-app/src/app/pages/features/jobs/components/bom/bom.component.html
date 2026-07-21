@@ -4,7 +4,7 @@
     [jobNumber]="job()?.jobNumber || 'JB-2024-000001'"
     [jobStatus]="jobStatus"
     [currentStep]="currentStep"
-    [user]="auth.currentUser()"
+    [user]="auth.currentUserForHeader()"
   />
 
   <div class="w-full px-6 py-6 space-y-5 flex-1 flex flex-col">

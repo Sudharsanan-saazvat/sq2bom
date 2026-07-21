@@ -4,7 +4,7 @@
     [jobNumber]="job()?.jobNumber || 'JB-45654'"
     [jobStatus]="jobStatus"
     [currentStep]="currentStep"
-    [user]="auth.currentUser()"
+    [user]="auth.currentUserForHeader()"
   />
 
   <div class="mx-auto max-w-5xl px-4 py-8 space-y-8">
