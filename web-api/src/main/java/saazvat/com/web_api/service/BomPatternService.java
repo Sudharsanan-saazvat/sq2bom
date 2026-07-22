@@ -1,6 +1,7 @@
 package saazvat.com.web_api.service;
 
 import saazvat.com.web_api.dto.BomPatternDto;
+import saazvat.com.web_api.exception.DuplicateRecordException;
 import saazvat.com.web_api.model.BomConfig;
 import saazvat.com.web_api.model.BomPattern;
 import saazvat.com.web_api.model.MisysPartNumber;
@@ -19,101 +20,131 @@ import java.util.UUID;
 @Service
 public class BomPatternService {
 
-    private final BomPatternRepository repository;
-    private final UnitFamilyRepository unitFamilyRepository;
-    private final BomConfigRepository bomConfigRepository;
-    private final MisysPartNumberRepository misysPartNumberRepository;
+        private final BomPatternRepository repository;
+        private final UnitFamilyRepository unitFamilyRepository;
+        private final BomConfigRepository bomConfigRepository;
+        private final MisysPartNumberRepository misysPartNumberRepository;
 
-    public BomPatternService(BomPatternRepository repository, UnitFamilyRepository unitFamilyRepository, BomConfigRepository bomConfigRepository, MisysPartNumberRepository misysPartNumberRepository) {
-        this.repository = repository;
-        this.unitFamilyRepository = unitFamilyRepository;
-        this.bomConfigRepository = bomConfigRepository;
-        this.misysPartNumberRepository = misysPartNumberRepository;
-    }
+        public BomPatternService(BomPatternRepository repository, UnitFamilyRepository unitFamilyRepository,
+                        BomConfigRepository bomConfigRepository, MisysPartNumberRepository misysPartNumberRepository) {
+                this.repository = repository;
+                this.unitFamilyRepository = unitFamilyRepository;
+                this.bomConfigRepository = bomConfigRepository;
+                this.misysPartNumberRepository = misysPartNumberRepository;
+        }
 
-    // ✅ Create
-    public BomPatternDto.Response create(BomPatternDto.Request request) {
-        UnitFamily unitFamily = unitFamilyRepository.findById(request.getUnitFamilyId())
-                .orElseThrow(() -> new RuntimeException("Unit Family not found with id: " + request.getUnitFamilyId()));    
+        // ✅ Create
+        // ✅ Create with Composite Duplicate Check
+        public BomPatternDto.Response create(BomPatternDto.Request request) {
 
-        BomConfig bomConfig = bomConfigRepository.findById(request.getBomConfigId())
-                .orElseThrow(() -> new RuntimeException("BOM Config not found with id: " + request.getBomConfigId()));  
-        MisysPartNumber misysPartNumber = misysPartNumberRepository.findById(request.getMisysPartNumberId())
-                .orElseThrow(() -> new RuntimeException("Misys Part Number not found with id: " + request.getMisysPartNumberId()));
-        BomPattern entity = BomPattern.builder()
-                .unitFamily(unitFamily)
-                .bomConfig(bomConfig)
-                .misysPartNumber(misysPartNumber)
-                .createdBy(request.getRequestedBy())
-                .build();
-    
+                UnitFamily unitFamily = unitFamilyRepository.findByIdAndIsDeletedFalse(request.getUnitFamilyId())
+                                .orElseThrow(() -> new RuntimeException(
+                                                "Unit Family not found with id: " + request.getUnitFamilyId()));
 
-        return mapToDTO(repository.save(entity));
-    }
+                BomConfig bomConfig = bomConfigRepository.findByIdAndIsDeletedFalse(request.getBomConfigId())
+                                .orElseThrow(() -> new RuntimeException(
+                                                "BOM Config not found with id: " + request.getBomConfigId()));
 
-    // ✅ Get All
-    public List<BomPatternDto.Response> getAll() {
-        return repository.findByIsDeletedFalse()
-                .stream()
-                .map(this::mapToDTO)
-                .toList();
-    }
+                MisysPartNumber misysPartNumber = misysPartNumberRepository
+                                .findByIdAndIsDeletedFalse(request.getMisysPartNumberId())
+                                .orElseThrow(() -> new RuntimeException("Misys Part Number not found with id: "
+                                                + request.getMisysPartNumberId()));
 
-    // ✅ Get By Id
-    public BomPatternDto.Response getById(UUID id) {
+                if (repository.existsByUnitFamilyAndBomConfigAndMisysPartNumberAndIsDeletedFalse(unitFamily, bomConfig,
+                                misysPartNumber)) {
+                        throw new IllegalArgumentException(
+                                        "A BOM Pattern with this exact combination of Unit Family, BOM Config, and Misys Part Number already exists.");
+                }
 
-        BomPattern entity = repository.findByIdAndIsDeletedFalse(id)
-                .orElseThrow(() -> new RuntimeException("BOM Pattern not found with id: " + id));
+                BomPattern entity = BomPattern.builder()
+                                .unitFamily(unitFamily)
+                                .bomConfig(bomConfig)
+                                .misysPartNumber(misysPartNumber)
+                                .createdBy(request.getRequestedBy())
+                                .build();
 
-        return mapToDTO(entity);
-    }
+                return mapToDTO(repository.save(entity));
+        }
 
-    // ✅ Update
-    public BomPatternDto.Response update(UUID id, BomPatternDto.Request request) {
+        // ✅ Get All
+        public List<BomPatternDto.Response> getAll() {
+                return repository.findByIsDeletedFalse()
+                                .stream()
+                                .map(this::mapToDTO)
+                                .toList();
+        }
 
-        BomPattern entity = repository.findByIdAndIsDeletedFalse(id)
-                .orElseThrow(() -> new RuntimeException("BOM Pattern not found with id: " + id));
-        UnitFamily unitFamily = unitFamilyRepository.findById(request.getUnitFamilyId())
-                .orElseThrow(() -> new RuntimeException("Unit Family not found with id: " + request.getUnitFamilyId()));
-        BomConfig bomConfig = bomConfigRepository.findById(request.getBomConfigId())
-                .orElseThrow(() -> new RuntimeException("BOM Config not found with id: " + request.getBomConfigId()));
-        MisysPartNumber misysPartNumber = misysPartNumberRepository.findById(request.getMisysPartNumberId())
-                .orElseThrow(() -> new RuntimeException("Misys Part Number not found with id: " + request.getMisysPartNumberId()));
-        entity.setUnitFamily(unitFamily);
-        entity.setBomConfig(bomConfig);
-        entity.setMisysPartNumber(misysPartNumber);
-        entity.setModifiedBy(request.getRequestedBy());
+        // ✅ Get By Id
+        public BomPatternDto.Response getById(UUID id) {
 
-        return mapToDTO(repository.save(entity));
-    }
+                BomPattern entity = repository.findByIdAndIsDeletedFalse(id)
+                                .orElseThrow(() -> new RuntimeException("BOM Pattern not found with id: " + id));
 
-    // ✅ Soft Delete
-    public void delete(UUID id, String deletedBy) {
+                return mapToDTO(entity);
+        }
 
-        BomPattern entity = repository.findByIdAndIsDeletedFalse(id)
-                .orElseThrow(() -> new RuntimeException("BOM Pattern not found with id: " + id));
+        // ✅ Update
+        public BomPatternDto.Response update(UUID id, BomPatternDto.Request request) {
 
-        entity.setDeleted(true);
-        entity.setDeletedBy(deletedBy);
-        entity.setDeletedOn(LocalDateTime.now());
+                BomPattern entity = repository.findByIdAndIsDeletedFalse(id)
+                                .orElseThrow(() -> new RuntimeException("BOM Pattern not found with id: " + id));
 
-        repository.save(entity);
-    }
+                UnitFamily unitFamily = unitFamilyRepository.findByIdAndIsDeletedFalse(request.getUnitFamilyId())
+                                .orElseThrow(() -> new RuntimeException(
+                                                "Unit Family not found with id: " + request.getUnitFamilyId()));
 
-    private BomPatternDto.Response mapToDTO(BomPattern entity) {
-        return BomPatternDto.Response.builder()
-                .id(entity.getId())
-                .unitFamilyId(entity.getUnitFamily() != null ? entity.getUnitFamily().getId() : null)
-                .bomConfigId(entity.getBomConfig() != null ? entity.getBomConfig().getId() : null)
-                .misysPartNumberId(entity.getMisysPartNumber() != null ? entity.getMisysPartNumber().getId() : null)
-                .isActive(entity.isActive())
-                .isDeleted(entity.isDeleted())
-                .createdBy(entity.getCreatedBy())
-                .modifiedBy(entity.getModifiedBy())
-                .deletedBy(entity.getDeletedBy())
-                .createdOn(entity.getCreatedOn() != null ? entity.getCreatedOn().toString() : null)
-                .modifiedOn(entity.getModifiedOn() != null ? entity.getModifiedOn().toString() : null)
-                .deletedOn(entity.getDeletedOn() != null ? entity.getDeletedOn().toString() : null)
-                .build();
-    }
+                BomConfig bomConfig = bomConfigRepository.findByIdAndIsDeletedFalse(request.getBomConfigId())
+                                .orElseThrow(() -> new RuntimeException(
+                                                "BOM Config not found with id: " + request.getBomConfigId()));
+
+                MisysPartNumber misysPartNumber = misysPartNumberRepository
+                                .findByIdAndIsDeletedFalse(request.getMisysPartNumberId())
+                                .orElseThrow(() -> new RuntimeException("Misys Part Number not found with id: "
+                                                + request.getMisysPartNumberId()));
+
+                if (repository.existsByUnitFamilyAndBomConfigAndMisysPartNumberAndIsDeletedFalseAndIdNot(unitFamily,
+                                bomConfig, misysPartNumber, id)) {
+                        throw new DuplicateRecordException(
+                                        "Another BOM Pattern with this exact combination of Unit Family, BOM Config, and Misys Part Number already exists.");
+                }
+
+                entity.setUnitFamily(unitFamily);
+                entity.setBomConfig(bomConfig);
+                entity.setMisysPartNumber(misysPartNumber);
+                entity.setModifiedBy(request.getRequestedBy());
+
+                return mapToDTO(repository.save(entity));
+        }
+
+        // ✅ Soft Delete
+        public void delete(UUID id, String deletedBy) {
+
+                BomPattern entity = repository.findByIdAndIsDeletedFalse(id)
+                                .orElseThrow(() -> new RuntimeException("BOM Pattern not found with id: " + id));
+
+                entity.setDeleted(true);
+                entity.setDeletedBy(deletedBy);
+                entity.setDeletedOn(LocalDateTime.now());
+
+                repository.save(entity);
+        }
+
+        private BomPatternDto.Response mapToDTO(BomPattern entity) {
+                return BomPatternDto.Response.builder()
+                                .id(entity.getId())
+                                .unitFamilyId(entity.getUnitFamily() != null ? entity.getUnitFamily().getId() : null)
+                                .bomConfigId(entity.getBomConfig() != null ? entity.getBomConfig().getId() : null)
+                                .misysPartNumberId(entity.getMisysPartNumber() != null
+                                                ? entity.getMisysPartNumber().getId()
+                                                : null)
+                                .isActive(entity.isActive())
+                                .isDeleted(entity.isDeleted())
+                                .createdBy(entity.getCreatedBy())
+                                .modifiedBy(entity.getModifiedBy())
+                                .deletedBy(entity.getDeletedBy())
+                                .createdOn(entity.getCreatedOn() != null ? entity.getCreatedOn().toString() : null)
+                                .modifiedOn(entity.getModifiedOn() != null ? entity.getModifiedOn().toString() : null)
+                                .deletedOn(entity.getDeletedOn() != null ? entity.getDeletedOn().toString() : null)
+                                .build();
+        }
 }

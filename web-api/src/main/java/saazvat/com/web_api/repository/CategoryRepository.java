@@ -11,4 +11,10 @@ public interface CategoryRepository extends JpaRepository<Category, UUID> {
     List<Category> findByIsDeletedFalse();
 
     Optional<Category> findByIdAndIsDeletedFalse(UUID id);
+
+    // Check duplicate by name on create
+    boolean existsByNameIgnoreCaseAndIsDeletedFalse(String name);
+
+    // Check duplicate by name on update (excluding current record ID)
+    boolean existsByNameIgnoreCaseAndIsDeletedFalseAndIdNot(String name, UUID id);
 }

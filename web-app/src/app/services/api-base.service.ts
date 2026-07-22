@@ -2,10 +2,11 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
+import { environment } from '../../environment/environment';
 
 @Injectable({ providedIn: 'root' })
 export class ApiBaseService {
-  protected readonly javaApi = '/api';
+  protected readonly javaApi = environment.apiUrl;
   protected readonly bomExtApi = '/bom-ext';
 
   constructor(protected http: HttpClient) {}

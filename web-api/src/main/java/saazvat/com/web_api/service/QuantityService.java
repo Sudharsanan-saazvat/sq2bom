@@ -3,6 +3,7 @@ package saazvat.com.web_api.service;
 import org.springframework.stereotype.Service;
 
 import saazvat.com.web_api.dto.QuantityDto;
+import saazvat.com.web_api.exception.DuplicateRecordException;
 import saazvat.com.web_api.model.Quantity;
 import saazvat.com.web_api.repository.QuantityRepository;
 
@@ -19,11 +20,18 @@ public class QuantityService {
         this.repository = repository;
     }
 
-    // ✅ Create
     public QuantityDto.Response create(QuantityDto.Request request) {
 
+        String trimmedName = request.getName() != null ? request.getName().trim() : null;
+
+        if (trimmedName != null && repository.existsByNameIgnoreCaseAndIsDeletedFalse(trimmedName)) {
+            // Throws DuplicateRecordException -> Triggers HTTP 409 Conflict via
+            // GlobalExceptionHandler
+            throw new DuplicateRecordException("Quantity with name '" + trimmedName + "' already exists.");
+        }
+
         Quantity entity = Quantity.builder()
-                .name(request.getName())
+                .name(trimmedName)
                 .createdBy(request.getRequestedBy())
                 .build();
 
@@ -53,7 +61,13 @@ public class QuantityService {
         Quantity entity = repository.findByIdAndIsDeletedFalse(id)
                 .orElseThrow(() -> new RuntimeException("Quantity not found with id: " + id));
 
-        entity.setName(request.getName());
+        String trimmedName = request.getName() != null ? request.getName().trim() : null;
+
+        if (trimmedName != null && repository.existsByNameIgnoreCaseAndIsDeletedFalseAndIdNot(trimmedName, id)) {
+            throw new IllegalArgumentException("Another quantity with name '" + trimmedName + "' already exists.");
+        }
+
+        entity.setName(trimmedName);
         entity.setModifiedBy(request.getRequestedBy());
 
         return mapToDTO(repository.save(entity));

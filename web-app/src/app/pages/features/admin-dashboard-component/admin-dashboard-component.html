@@ -1,0 +1,102 @@
+<app-toast-container></app-toast-container>
+
+<div class="admin-container">
+  <header class="admin-header">
+    <h1>BOM Master Configurator Control Center</h1>
+    <p>Unified data management across manufacturing and configuration dependencies</p>
+  </header>
+
+  <!-- Navigation Tab Matrix -->
+  <nav class="tabs-bar">
+    <button *ngFor="let schema of schemas" 
+            [class.active]="activeTab() === schema.id"
+            (click)="switchTab(schema.id)">
+      {{ schema.label }}
+    </button>
+  </nav>
+
+  <!-- Main Workspace -->
+  <main class="workspace shadow-sm">
+    <div class="workspace-actions">
+      <h2>Active Records: {{ currentSchema().label }}</h2>
+      <button class="btn btn-primary" (click)="openCreateModal()">
+        + Add New {{ currentSchema().label.slice(0, -1) }}
+      </button>
+    </div>
+
+    <div *ngIf="isLoading()" class="loading-spinner">
+      <p>Synchronizing operational database entities...</p>
+    </div>
+
+    <div *ngIf="!isLoading()" class="table-responsive">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th *ngFor="let field of currentSchema().fields">{{ field.label }}</th>
+            <th class="text-right">Management Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let record of currentRecords()">
+            <td *ngFor="let field of currentSchema().fields">
+              <ng-container *ngIf="field.optionsSource; else rawText">
+                <span class="badge badge-secondary">
+                  {{ getRelationLabel(field.optionsSource, record[field.key]) }}
+                </span>
+              </ng-container>
+              <ng-template #rawText>{{ record[field.key] }}</ng-template>
+            </td>
+            <td class="text-right actions-cell">
+              <button class="btn-action edit" (click)="openEditModal(record)">Modify</button>
+              <button class="btn-action delete" (click)="deleteRecord(record.id)">Delete</button>
+            </td>
+          </tr>
+          <tr *ngIf="currentRecords().length === 0">
+            <td [attr.colspan]="currentSchema().fields.length + 1" class="text-center empty-state">
+              No configurations recorded matching this engineering class.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- Unified Mutation Modal -->
+  <div class="modal-backdrop" *ngIf="showModal()">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3>{{ isEditing() ? 'Modify' : 'Create' }} {{ currentSchema().label.slice(0, -1) }}</h3>
+        <button class="close-btn" (click)="closeModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form (ngSubmit)="saveRecord()" #recordForm="ngForm">
+          <div class="form-group" *ngFor="let field of currentSchema().fields">
+            <label>{{ field.label }}</label>
+            
+            <input *ngIf="field.type === 'text'" 
+                   type="text" 
+                   [(ngModel)]="currentRecord()[field.key]" 
+                   [name]="field.key" 
+                   required
+                   class="form-control" />
+
+            <select *ngIf="field.type === 'select'" 
+                    [(ngModel)]="currentRecord()[field.key]" 
+                    [name]="field.key" 
+                    required
+                    class="form-control">
+              <option value="" disabled selected>Select corresponding entity relationship...</option>
+              <option *ngFor="let opt of recordsMap()[field.optionsSource!]" [value]="opt.id">
+                {{ opt.name || opt.abbreviation }}
+              </option>
+            </select>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" (click)="closeModal()">Abort</button>
+            <button type="submit" class="btn btn-primary" [disabled]="!recordForm.form.valid">Commit Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

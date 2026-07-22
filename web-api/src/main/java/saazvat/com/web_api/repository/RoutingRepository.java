@@ -9,4 +9,10 @@ public interface RoutingRepository extends JpaRepository<Routing, UUID> {
     List<Routing> findByIsDeletedFalse();
 
     Optional<Routing> findByIdAndIsDeletedFalse(UUID id);
+
+    // Check duplicate by name on create
+    boolean existsByNameIgnoreCaseAndIsDeletedFalse(String name);
+
+    // Check duplicate by name on update (excluding current record ID)
+    boolean existsByNameIgnoreCaseAndIsDeletedFalseAndIdNot(String name, UUID id);
 }

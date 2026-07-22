@@ -1,6 +1,7 @@
 package saazvat.com.web_api.service;
 
 import saazvat.com.web_api.dto.MisysPartNumberDto;
+import saazvat.com.web_api.exception.DuplicateRecordException;
 import saazvat.com.web_api.model.MisysPartNumber;
 import saazvat.com.web_api.repository.MisysPartNumberRepository;
 import org.springframework.stereotype.Service;
@@ -18,11 +19,18 @@ public class MisysPartNumberService {
         this.repository = repository;
     }
 
+    // ✅ Create with Duplicate Check
     public MisysPartNumberDto.Response create(MisysPartNumberDto.Request request) {
 
+        String trimmedName = request.getName() != null ? request.getName().trim() : null;
+
+        if (trimmedName != null && repository.existsByNameIgnoreCaseAndIsDeletedFalse(trimmedName)) {
+            throw new DuplicateRecordException("Misys Part Number '" + trimmedName + "' already exists.");
+        }
+
         MisysPartNumber entity = MisysPartNumber.builder()
-                .name(request.getName())
-                .description(request.getDescription())
+                .name(trimmedName)
+                .description(request.getDescription() != null ? request.getDescription().trim() : null)
                 .createdBy(request.getRequestedBy())
                 .build();
 
@@ -48,8 +56,14 @@ public class MisysPartNumberService {
         MisysPartNumber entity = repository.findByIdAndIsDeletedFalse(id)
                 .orElseThrow(() -> new RuntimeException("Misys Part Number not found with id: " + id));
 
-        entity.setName(request.getName());
-        entity.setDescription(request.getDescription());
+        String trimmedName = request.getName() != null ? request.getName().trim() : null;
+
+        if (trimmedName != null && repository.existsByNameIgnoreCaseAndIsDeletedFalseAndIdNot(trimmedName, id)) {
+            throw new IllegalArgumentException("Another Misys Part Number '" + trimmedName + "' already exists.");
+        }
+
+        entity.setName(trimmedName);
+        entity.setDescription(request.getDescription() != null ? request.getDescription().trim() : null);
         entity.setModifiedBy(request.getRequestedBy());
 
         return mapToDTO(repository.save(entity));

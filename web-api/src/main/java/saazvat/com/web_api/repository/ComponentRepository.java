@@ -1,5 +1,6 @@
 package saazvat.com.web_api.repository;
 
+import saazvat.com.web_api.model.Category;
 import saazvat.com.web_api.model.Component;
 import org.springframework.data.jpa.repository.JpaRepository;
 
@@ -14,4 +15,10 @@ public interface ComponentRepository extends JpaRepository<Component, UUID> {
     Optional<Component> findByIdAndIsDeletedFalse(UUID id);
 
     List<Component> findByCategoryIdAndIsDeletedFalse(UUID categoryId);
+
+    // Check duplicate name within the same category on create
+    boolean existsByNameIgnoreCaseAndCategoryAndIsDeletedFalse(String name, Category category);
+
+    // Check duplicate name within the same category on update (excluding current record ID)
+    boolean existsByNameIgnoreCaseAndCategoryAndIsDeletedFalseAndIdNot(String name, Category category, UUID id);
 }

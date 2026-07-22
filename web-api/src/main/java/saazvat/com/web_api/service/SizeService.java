@@ -1,6 +1,7 @@
 package saazvat.com.web_api.service;
 
 import saazvat.com.web_api.dto.SizeDto;
+import saazvat.com.web_api.exception.DuplicateRecordException;
 import saazvat.com.web_api.model.Size;
 import saazvat.com.web_api.repository.SizeRepository;
 import org.springframework.stereotype.Service;
@@ -18,8 +19,18 @@ public class SizeService {
     }
 
     public SizeDto.Response createSize(SizeDto.Request request) {
+
+        String trimmedName = request.getName() != null ? request.getName().trim() : null;
+
+        // Validate uniqueness on create
+        if (trimmedName != null && sizeRepository.existsByNameIgnoreCaseAndIsDeletedFalse(trimmedName)) {
+            // Throws DuplicateRecordException -> Triggers HTTP 409 Conflict via
+            // GlobalExceptionHandler
+            throw new DuplicateRecordException("Size with name '" + trimmedName + "' already exists.");
+        }
+
         Size entity = Size.builder()
-                .name(request.getName())
+                .name(trimmedName)
                 .createdBy(request.getRequestedBy())
                 .build();
 
@@ -43,7 +54,13 @@ public class SizeService {
         Size entity = sizeRepository.findByIdAndIsDeletedFalse(id)
                 .orElseThrow(() -> new RuntimeException("Size not found with id: " + id));
 
-        entity.setName(request.getName());
+        String trimmedName = request.getName() != null ? request.getName().trim() : null;
+
+        if (trimmedName != null && sizeRepository.existsByNameIgnoreCaseAndIsDeletedFalseAndIdNot(trimmedName, id)) {
+            throw new IllegalArgumentException("Another size with name '" + trimmedName + "' already exists.");
+        }
+
+        entity.setName(trimmedName);
         entity.setModifiedBy(request.getRequestedBy());
 
         return mapToResponseDTO(sizeRepository.save(entity));

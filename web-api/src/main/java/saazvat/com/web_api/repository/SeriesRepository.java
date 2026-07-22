@@ -12,4 +12,15 @@ public interface SeriesRepository extends JpaRepository<Series, UUID> {
     List<Series> findByIsDeletedFalse();
 
     Optional<Series> findByIdAndIsDeletedFalse(UUID id);
+
+    // Check duplicate by name among active records
+    boolean existsByNameIgnoreCaseAndIsDeletedFalse(String name);
+
+    // Check duplicate by abbreviation among active records
+    boolean existsByAbbreviationIgnoreCaseAndIsDeletedFalse(String abbreviation);
+
+    // Check duplicate for updates (excluding current record ID)
+    boolean existsByNameIgnoreCaseAndIsDeletedFalseAndIdNot(String name, UUID id);
+
+    boolean existsByAbbreviationIgnoreCaseAndIsDeletedFalseAndIdNot(String abbreviation, UUID id);
 }

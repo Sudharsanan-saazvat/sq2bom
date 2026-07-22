@@ -21,8 +21,9 @@ public class Model {
     @Column(nullable = false)
     private String name;
 
-    @Column(name = "series_id")
-    private UUID seriesId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "series_id", nullable = false)
+    private Series seriesId;
 
     @Column(name = "is_active")
     @Builder.Default

@@ -1,6 +1,7 @@
 package saazvat.com.web_api.service;
 
 import saazvat.com.web_api.dto.SeriesDto;
+import saazvat.com.web_api.exception.DuplicateRecordException;
 import saazvat.com.web_api.model.Series;
 import saazvat.com.web_api.repository.SeriesRepository;
 import org.springframework.stereotype.Service;
@@ -21,9 +22,20 @@ public class SeriesService {
     // ✅ Create
     public SeriesDto.Response create(SeriesDto.Request request) {
 
+        // Validate uniqueness on Create
+        if (repository.existsByNameIgnoreCaseAndIsDeletedFalse(request.getName().trim())) {
+            throw new DuplicateRecordException("Series with name '" + request.getName().trim() + "' already exists.");
+        }
+
+        if (request.getAbbreviation() != null &&
+                repository.existsByAbbreviationIgnoreCaseAndIsDeletedFalse(request.getAbbreviation().trim())) {
+            throw new DuplicateRecordException(
+                    "Series with abbreviation '" + request.getAbbreviation().trim() + "' already exists.");
+        }
+
         Series entity = Series.builder()
-                .name(request.getName())
-                .abbreviation(request.getAbbreviation())
+                .name(request.getName().trim())
+                .abbreviation(request.getAbbreviation() != null ? request.getAbbreviation().trim() : null)
                 .createdBy(request.getRequestedBy())
                 .build();
 

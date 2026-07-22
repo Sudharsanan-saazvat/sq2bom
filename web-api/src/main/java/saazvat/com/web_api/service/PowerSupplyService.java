@@ -19,8 +19,15 @@ public class PowerSupplyService {
     }
 
     public PowerSupplyDto.Response create(PowerSupplyDto.Request request) {
+
+        String trimmedName = request.getName() != null ? request.getName().trim() : null;
+
+        if (trimmedName != null && repository.existsByNameIgnoreCaseAndIsDeletedFalse(trimmedName)) {
+            throw new IllegalArgumentException("Power Supply with name '" + trimmedName + "' already exists.");
+        }
+
         PowerSupply entity = PowerSupply.builder()
-                .name(request.getName())
+                .name(trimmedName)
                 .createdBy(request.getRequestedBy())
                 .build();
 
@@ -45,7 +52,13 @@ public class PowerSupplyService {
         PowerSupply entity = repository.findByIdAndIsDeletedFalse(id)
                 .orElseThrow(() -> new RuntimeException("Power Supply not found with id: " + id));
 
-        entity.setName(request.getName());
+        String trimmedName = request.getName() != null ? request.getName().trim() : null;
+
+        if (trimmedName != null && repository.existsByNameIgnoreCaseAndIsDeletedFalseAndIdNot(trimmedName, id)) {
+            throw new IllegalArgumentException("Another Power Supply with name '" + trimmedName + "' already exists.");
+        }
+
+        entity.setName(trimmedName);
         entity.setModifiedBy(request.getRequestedBy());
 
         return mapToDTO(repository.save(entity));

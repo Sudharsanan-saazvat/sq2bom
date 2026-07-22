@@ -1,7 +1,7 @@
 export interface CategoryRequest {
   name: string;
   description?: string;
-  createdBy?: string;
+
 }
 
 export interface CategoryResponse {

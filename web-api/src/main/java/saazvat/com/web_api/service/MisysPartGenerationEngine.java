@@ -104,8 +104,8 @@ public class MisysPartGenerationEngine {
                 .trim();
     }
 
-    private BomGenerationDto.ResponseLine buildLine(String cat, String name, String part, 
-                                                   String uom, double qty) {
+    private BomGenerationDto.ResponseLine buildLine(String cat, String name, String part,
+                                                String uom, double qty) {
         return BomGenerationDto.ResponseLine.builder()
                 .category(cat)
                 .componentName(name)

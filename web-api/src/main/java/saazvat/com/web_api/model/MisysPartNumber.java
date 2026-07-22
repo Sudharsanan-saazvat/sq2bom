@@ -19,12 +19,10 @@ public class MisysPartNumber {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    @Column(nullable = false)
+    @Column(name = "name", nullable = false)
     private String name;
 
-    @Column(name = "part_number", nullable = false, unique = true)
-    private String partNumber;
-
+    @Column(name = "description")
     private String description;
 
     @Column(name = "is_active")

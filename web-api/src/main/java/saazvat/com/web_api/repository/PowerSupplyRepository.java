@@ -14,4 +14,10 @@ public interface PowerSupplyRepository extends JpaRepository<PowerSupply, UUID> 
     List<PowerSupply> findByIsDeletedFalse();
 
     Optional<PowerSupply> findByIdAndIsDeletedFalse(UUID id);
+
+    // Check duplicate by name on create
+    boolean existsByNameIgnoreCaseAndIsDeletedFalse(String name);
+
+    // Check duplicate by name on update (excluding current record ID)
+    boolean existsByNameIgnoreCaseAndIsDeletedFalseAndIdNot(String name, UUID id);
 }

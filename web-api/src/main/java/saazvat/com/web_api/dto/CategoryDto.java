@@ -9,7 +9,6 @@ public class CategoryDto {
     public static class Request {
         private String name;
         private String description;
-        private String requestedBy;
     }
 
     @Data

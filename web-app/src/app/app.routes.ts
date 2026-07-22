@@ -2,6 +2,7 @@
 
   import { MainLayoutComponent } from './core/layout/main-layout/main-layout.component';
   import { PlaceholderComponent } from './pages/features/placeholder/placeholder.component';
+import { AdminDashboardComponent } from './pages/features/admin-dashboard-component/admin-dashboard-component';
 
   export const routes: Routes = [
     {
@@ -31,7 +32,7 @@
         { path: 'data-extraction-logs', component: PlaceholderComponent, data: { title: 'Data Extraction Logs' } },
         { path: 'users-roles', component: PlaceholderComponent, data: { title: 'Users & Roles' } },
         { path: 'settings', component: PlaceholderComponent, data: { title: 'Settings' } },
-        { path: 'audit-logs', component: PlaceholderComponent, data: { title: 'Audit Logs' } }
+        { path: 'audit-logs', component: AdminDashboardComponent, data: { title: 'Audit Logs' } }
       ]
     },
     { path: '**', redirectTo: '' }

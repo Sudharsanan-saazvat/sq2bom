@@ -1,6 +1,7 @@
 package saazvat.com.web_api.service;
 
 import saazvat.com.web_api.dto.RoutingDto;
+import saazvat.com.web_api.exception.DuplicateRecordException;
 import saazvat.com.web_api.model.Routing;
 import saazvat.com.web_api.repository.RoutingRepository;
 import org.springframework.stereotype.Service;
@@ -18,8 +19,17 @@ public class RoutingService {
     }
 
     public RoutingDto.Response create(RoutingDto.Request request) {
+
+        String trimmedName = request.getName() != null ? request.getName().trim() : null;
+
+        if (trimmedName != null && repository.existsByNameIgnoreCaseAndIsDeletedFalse(trimmedName)) {
+            // Throws DuplicateRecordException -> Triggers HTTP 409 Conflict via
+            // GlobalExceptionHandler
+            throw new DuplicateRecordException("Routing with name '" + trimmedName + "' already exists.");
+        }
+
         Routing entity = Routing.builder()
-                .name(request.getName())
+                .name(trimmedName)
                 .createdBy(request.getRequestedBy())
                 .build();
 
@@ -41,9 +51,15 @@ public class RoutingService {
 
     public RoutingDto.Response update(UUID id, RoutingDto.Request request) {
         Routing entity = repository.findByIdAndIsDeletedFalse(id)
-                .orElseThrow(() -> new RuntimeException("Routing not found"));
+                .orElseThrow(() -> new RuntimeException("Routing not found with id: " + id));
 
-        entity.setName(request.getName());
+        String trimmedName = request.getName() != null ? request.getName().trim() : null;
+
+        if (trimmedName != null && repository.existsByNameIgnoreCaseAndIsDeletedFalseAndIdNot(trimmedName, id)) {
+            throw new IllegalArgumentException("Another routing with name '" + trimmedName + "' already exists.");
+        }
+
+        entity.setName(trimmedName);
         entity.setModifiedBy(request.getRequestedBy());
 
         return mapToDTO(repository.save(entity));

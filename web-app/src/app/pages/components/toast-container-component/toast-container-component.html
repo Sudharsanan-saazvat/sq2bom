@@ -1,0 +1,9 @@
+<div class="toast-wrapper">
+      <div 
+        *ngFor="let toast of toastService.toasts()" 
+        class="toast-item" 
+        [ngClass]="toast.type">
+        <span class="toast-message">{{ toast.message }}</span>
+        <button class="toast-close" (click)="toastService.remove(toast.id)">&times;</button>
+      </div>
+    </div>
